@@ -142,6 +142,8 @@ header{background:#fff}
 #news,#writer{width:min(620px,94%);padding:34px 26px}#posts article{padding:20px 0;border-top:1px solid #ddd;overflow-wrap:anywhere}#posts h3{font-size:18px}#posts small,#writer small{color:#637083}#posts p{white-space:pre-wrap;color:#27374d;margin:10px 0}#posts button{font-size:14px;color:#b32021}#writer textarea{font:inherit;padding:12px;border:1px solid #aaaab1;border-radius:12px;width:100%;display:block;margin:6px 0 12px;resize:vertical}
 @media(max-width:700px){.bulletin{padding:14px 16px;gap:12px;flex-wrap:wrap;justify-content:space-between}#ticker{order:3;flex-basis:100%}#compose{padding:6px 14px}}
 @media(prefers-reduced-motion:reduce){.track{overflow-x:auto}}
+#tasks{margin:0 0 26px}.tasktop,.barline{display:flex;align-items:center;justify-content:space-between;gap:12px}.tasktop a,#tasks p,.tasktop select,.tasktop label{font-size:14px}#tasks p{color:#606675;margin:6px 0 16px}.metrics,.taskcharts{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.metrics>div,.taskpanel{background:white;border-radius:22px;padding:22px 26px}.metrics strong{display:block;font-size:38px;line-height:1.25;font-variant-numeric:tabular-nums}#running{color:#0673df}#risk{color:#c23337}.taskpanel{margin-top:16px;min-width:0}.taskpanel h3{font-size:19px}.tasktop select{padding:8px;background:#f5f5f7;border:0;border-radius:9px}.taskscroll{overflow:auto}#tasks table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;line-height:1.65}#tasks th,#tasks td{padding:14px 10px;border-bottom:1px solid #e8edf2;white-space:nowrap}#tasks td:first-child{white-space:normal;min-width:220px}#tasks th{background:#f6f8fb;color:#555e6c}#tasks td:last-child{color:#996000}#tasks td.late{color:#c02933}.taskcharts{grid-template-columns:1fr 1fr}.barline{margin:11px 0;font-size:14px}.barline span{min-width:95px}.barline i{flex:1;height:8px;background:#edf2fa;border-radius:6px;overflow:hidden}.barline em{display:block;height:100%;border-radius:6px;background:#247ee9}.barline b{min-width:22px;text-align:right}#stages{margin-bottom:26px}#follow .barline{border-top:1px solid #eef1f4;padding-top:7px}#liveApp summary{cursor:pointer;color:#06c;font-weight:600}#liveApp iframe{border:0;width:100%;height:78vh;margin-top:14px}#autoApp{width:auto;margin:0 6px}#liveApp label{margin:0}
+@media(max-width:740px){.taskcharts{display:block}.metrics{gap:7px}.metrics>div{padding:12px;font-size:13px;border-radius:14px}.metrics strong{font-size:28px}.taskpanel{padding:16px}.taskpanel h3{font-size:16px}.tasktop{flex-wrap:wrap}#tasks table,#tasks tbody,#tasks tr{display:block}#tasks thead{display:none}#tasks tr{border-top:1px solid #edf0f6;padding:10px 0}#tasks td{border:0;display:inline-block;padding:4px 9px 4px 0;font-size:13px}#tasks td:first-child{display:block;font-size:15px}}
 </style></head>
 <body class="lock"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -3 -3 -3 1 7.9"/></filter></defs></svg>
 <header><nav><div class="brand"><span class="marks"><img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" alt="福州大学"><img src="https://xujun1212-fzu.github.io/assets/academic/hydraulic-institute-logo.webp" alt="福州大学液压与气动技术研究所"><img src="https://xujun1212-fzu.github.io/assets/academic/zhixiao-heavy-load-logo.webp" alt="福州智效重载科技有限公司"><span><img src="https://xujun1212-fzu.github.io/assets/academic/dynamic-hydraulics-fz-lab.webp" alt="流体动力与电液智能控制团队"></span></span>分布式重载电液角单元系统与控制·课题小组</div><button id="account">成员登录</button></nav><div class="today"><time id="todayDate"></time><time id="todayTime" title="北京时间"></time><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="天气数据来自 Open-Meteo">福州闽侯　<span id="todayWeather">获取中…</span></a></div></header>
@@ -155,6 +157,16 @@ header{background:#fff}
 <h2>小组通知</h2><div id="posts"></div><button class="blue" id="older" hidden>加载更早的通知</button><output></output></dialog>
 <dialog id="writer"><button class="quit" type="button" aria-label="关闭发布窗口">×</button>
 <form><h2>发布通知</h2><label>标题<input name="subject" required maxlength="80" placeholder="填写通知标题"></label><label>正文（选填）<textarea name="body" maxlength="2000" rows="5" placeholder="补充时间、地点或其他说明"></textarea></label><small>发布后，所有已登录成员均可查看。</small><output></output><button class="pill">发布</button></form></dialog>
+<section id="tasks" hidden>
+<div class="tasktop"><h2>任务概览</h2><a id="originApp" class="blue" target="_blank" rel="noreferrer">打开钉钉驾驶舱</a></div>
+<p id="captured"></p>
+<div class="metrics"><div>正在执行<strong id="running"></strong></div><div>全部任务<strong id="total"></strong></div><div>有风险<strong id="risk"></strong></div></div>
+<div class="taskpanel"><div class="tasktop"><h3 id="listTitle">进行中任务列表</h3><select id="owner" aria-label="按负责人筛选"></select></div>
+<p id="scope"></p>
+<div class="taskscroll"><table><thead><tr><th>任务内容</th><th>负责人</th><th>截止日期</th><th>优先级</th><th>状态</th></tr></thead><tbody id="taskRows"></tbody></table></div></div>
+<div class="taskcharts"><div class="taskpanel"><h3>任务进度分布</h3><p>按上方任务列表的状态统计</p><div id="stages"></div><h3>人员跟进情况</h3><p>按负责人统计上方列表中的任务</p><div id="follow"></div></div>
+<div class="taskpanel"><h3>负责人任务分布排行榜</h3><p>钉钉驾驶舱全部任务的负责人排名</p><div id="ranks"></div></div></div>
+<details id="liveApp" class="taskpanel"><summary>查看钉钉原始看板与完整进度图</summary><p>需具备钉钉访问权限，可能需要单独扫码。刷新仅更新下方钉钉页面。</p><div class="tasktop"><button id="reloadApp" class="blue">重新加载看板</button><label><input type="checkbox" id="autoApp" checked>每 5 分钟刷新</label></div><iframe title="钉钉任务智能系统" referrerpolicy="no-referrer"></iframe></details></section>
 <section class="overview">
 <div class="summary"><div><small id="date"></small><strong id="time"></strong></div><div><small>福州闽侯 · 今日天气</small><strong id="weather">获取中…</strong><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></div><div><small>今日访问</small><strong id="visits">—</strong></div><button id="edit"><span id="myface"></span><span id="myname"></span><small>个人设置</small></button></div>
 <div class="friends"><b id="who">在线小伙伴</b><div id="people"></div></div>
@@ -183,9 +195,53 @@ resumeFilm()
 const openLogin=()=>modal.showModal()
 $('#enter').onclick=$('#account').onclick=openLogin
 $('#close').onclick=()=>modal.close()
+function taskBoard(urls){
+ const d=urls[4]
+ if(!d?.rows)return
+ $('#tasks').hidden=false
+ $('#originApp').href=urls[1]
+ $('#captured').textContent='钉钉数据快照 · '+d.stamp.slice(0,10)+' · 最新数据请查看钉钉原始看板'
+ $('#running').textContent=d.active;$('#total').textContent=d.total;$('#risk').textContent=d.risk
+ const filter=$('#owner')
+ filter.add(new Option('全部负责人',''))
+ for(const name of new Set(d.rows.map(row=>row[1])))filter.add(new Option(name,name))
+ function render(){
+ const rows=d.rows.filter(row=>!filter.value||row[1]===filter.value)
+ $('#listTitle').textContent='进行中任务列表 · '+rows.length+' 条'
+ $('#scope').textContent='源表列表筛选出 '+d.rows.length+' 条记录，驾驶舱“进行中任务”指标为 '+d.active+' 项，两者分别展示。'
+ $('#taskRows').replaceChildren()
+ for(const row of rows){
+ const tr=$('#taskRows').insertRow()
+ for(const value of row){const td=tr.insertCell();td.textContent=value||'—';if(value==='已延期')td.className='late'}
+ }
+ }
+ filter.onchange=render;render()
+ function bar(parent,label,value,max,color){
+ const line=document.createElement('div')
+ line.className='barline';line.innerHTML='<span></span><i><em></em></i><b></b>'
+ line.firstChild.textContent=label;line.lastChild.textContent=value
+ const fill=line.querySelector('em');fill.style.width=(100*value/Math.max(max,1))+'%';if(color)fill.style.background=color
+ $(parent).append(line)
+ }
+ d.owners.forEach(([name,n],i)=>bar('#ranks',(i+1)+'　'+name,n,d.owners[0][1]))
+ for(const stage of new Set(d.rows.map(r=>r[4])))bar('#stages',stage,d.rows.filter(r=>r[4]===stage).length,d.rows.length,stage==='已延期'?'#df5050':'#e5a32d')
+ for(const [name] of d.owners){
+ const mine=d.rows.filter(r=>r[1]===name)
+ if(!mine.length)continue
+ const line=document.createElement('div');line.className='barline'
+ const label=document.createElement('span');label.textContent=name
+ const states=Array.from(new Set(mine.map(r=>r[4]))).map(s=>s+' '+mine.filter(r=>r[4]===s).length+' 项')
+ line.append(label,states.join(' · '));$('#follow').append(line)
+ }
+ const live=$('#liveApp'),frame=live.querySelector('iframe')
+ function refresh(){frame.src=urls[1]}
+ live.ontoggle=()=>{if(live.open&&!frame.hasAttribute('src'))refresh()}
+ $('#reloadApp').onclick=refresh
+ setInterval(()=>{if(live.open&&!document.hidden&&$('#autoApp').checked&&document.activeElement!==frame)refresh()},300000)
+}
 const items=[
 ['云知识库','查阅文档与研究资料','#007aff','M10 15Q18 12 26 17Q34 12 42 15V38Q34 35 26 40Q18 35 10 38ZM26 17V40'],
-['AI 门户看板','访问课题组 AI 工具','#8050ee','M23 10Q24 26 39 27Q24 28 23 43Q22 28 8 27Q22 26 23 10ZM38 8V20M32 14H44'],
+['AI 门户看板','查看钉钉任务驾驶舱','#8050ee','M23 10Q24 26 39 27Q24 28 23 43Q22 28 8 27Q22 26 23 10ZM38 8V20M32 14H44'],
 ['云管理平台','管理项目与团队协作','#00896c','M12 12H22V22H12ZM30 12H40V22H30ZM12 30H22V40H12ZM30 30H40V40H30Z']]
 let token='',me,avatar='',timer
 const settings=$('#settings'),profile=$('#profile'),login=modal.querySelector('form')
@@ -337,6 +393,7 @@ login.onsubmit=async e=>{
  modal.close()
 $('.grid').innerHTML=items.map(([name,desc,color,path],i)=>'<a class="tile" rel="noopener noreferrer" target="_blank" href="'+urls[i]+'"><svg viewBox="0 0 52 52" stroke-linejoin="round" stroke-linecap="round"><rect width="52" height="52" rx="15" fill="'+color+'"/><path d="'+path+'" stroke="white" stroke-width="2.4" fill="none"/></svg><h3>'+name+'</h3><p>'+desc+'</p></a>').join('')
 $('.rig').href=urls[3]
+taskBoard(urls)
 film.pause();$('#cover').hidden=true
 $('#desk').hidden=false
 document.body.className=''
