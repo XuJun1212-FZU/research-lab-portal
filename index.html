@@ -136,14 +136,16 @@ header{background:#fff}
 @media(max-width:760px){#cover{padding-top:max(146px,22svh)}.labname{font-size:clamp(11px,3.3vw,14px);letter-spacing:0;text-wrap:balance}#cover .pill{padding:11px 22px;font-size:15px}}
 .overview{border-radius:26px;background:linear-gradient(120deg,#091931,#173d69);color:white;padding:26px 32px;margin:0 0 32px}.summary{display:grid;grid-template-columns:1.25fr 1fr 1fr auto;gap:18px;align-items:center}.overview small,.summary a{color:#c6d9f0;font-size:14px}.summary a{font-size:12px}.summary strong{display:block;font-size:25px;font-weight:550;font-variant-numeric:tabular-nums}#time{font-size:34px}#edit{display:grid;grid-template-columns:auto auto;align-items:center;text-align:left;column-gap:12px;overflow-wrap:anywhere;max-width:235px}#myface{grid-row:span 2}.face{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#dcedff;color:#12539a;object-fit:cover;font-size:18px;font-weight:bold}.friends{border-top:1px solid #ffffff30;margin-top:20px;padding-top:18px}.friends b{font-size:15px}#people,.friend,.photo{display:flex;align-items:center;gap:12px}#people{flex-wrap:wrap;margin-top:12px;gap:16px 28px}.friend{font-size:15px;overflow-wrap:anywhere}.friend small{display:block;font-size:13px}.quit{position:absolute;top:12px;right:20px;font-size:24px}#settings{max-height:90svh;overflow:auto;padding:32px}#profile small{color:#646b78}#profile summary,.photo label,.photo button{color:#0668ce;cursor:pointer;font-size:15px}.photo label{margin:0}.photo input{position:absolute;width:1px;height:1px;opacity:0;padding:0}#profile details{margin-top:18px}#profile input:not([type=file]){padding:10px}#desk{padding-top:26px}#desk h2{font-size:32px}
 @media(max-width:820px){.summary{grid-template-columns:1fr 1fr}.overview{padding:20px}.summary strong,#time{font-size:21px}.summary small{font-size:13px}#edit{font-size:14px;column-gap:7px}.face{width:36px;height:36px}#desk h2{font-size:27px}}
+.today{display:none}.lock .today{display:flex;align-items:center;justify-content:center;gap:20px;height:46px;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;color:#f4f8ff;text-shadow:0 1px 5px #001329}.today a,.today time{white-space:nowrap}.today #todayTime{font-size:17px;font-weight:600;padding:0 20px;border-inline:1px solid #ffffff50;line-height:1}.today a:hover{text-decoration:underline}
+@media(max-width:790px){.lock .today{height:38px;font-size:clamp(11px,3.15vw,14px);gap:1.8vw}.today #todayTime{font-size:inherit;padding:0 1.8vw}#cover{padding-top:max(158px,22svh)}}
 </style></head>
 <body class="lock"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -3 -3 -3 1 7.9"/></filter></defs></svg>
-<header><nav><div class="brand"><span class="marks"><img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" alt="福州大学"><img src="https://xujun1212-fzu.github.io/assets/academic/hydraulic-institute-logo.webp" alt="福州大学液压与气动技术研究所"><img src="https://xujun1212-fzu.github.io/assets/academic/zhixiao-heavy-load-logo.webp" alt="福州智效重载科技有限公司"><span><img src="https://xujun1212-fzu.github.io/assets/academic/dynamic-hydraulics-fz-lab.webp" alt="流体动力与电液智能控制团队"></span></span>分布式重载电液角单元系统与控制·课题小组</div><button id="account">成员登录</button></nav></header>
+<header><nav><div class="brand"><span class="marks"><img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" alt="福州大学"><img src="https://xujun1212-fzu.github.io/assets/academic/hydraulic-institute-logo.webp" alt="福州大学液压与气动技术研究所"><img src="https://xujun1212-fzu.github.io/assets/academic/zhixiao-heavy-load-logo.webp" alt="福州智效重载科技有限公司"><span><img src="https://xujun1212-fzu.github.io/assets/academic/dynamic-hydraulics-fz-lab.webp" alt="流体动力与电液智能控制团队"></span></span>分布式重载电液角单元系统与控制·课题小组</div><button id="account">成员登录</button></nav><div class="today"><time id="todayDate"></time><time id="todayTime" title="北京时间"></time><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="天气数据来自 Open-Meteo">福州闽侯　<span id="todayWeather">获取中…</span></a></div></header>
 <main id="cover"><h1><span>没有一辆多轴车不肩负使命，</span><span>它为工程而来，为国家而行！</span></h1><button class="pill" id="enter">科研小组门户登录</button><div class="labname">福州大学·<wbr>福建省教育厅流体动力与电液智能控制重点实验室</div><video autoplay muted playsinline loop preload="auto" poster="https://xujun1212-fzu.github.io/assets/academic/heavy-haul.webp" aria-label="重型多轴运载装备三维演示"><source media="(max-width: 640px)" src="https://xujun1212-fzu.github.io/assets/academic/mobile/heavy-haul.mp4" type="video/mp4"><source src="https://xujun1212-fzu.github.io/assets/academic/heavy-haul.mp4" type="video/mp4"></video></main>
 <dialog aria-labelledby="title"><button id="close" aria-label="关闭">×</button><form><h2 id="title">成员登录</h2><label>学号或用户名<input required autocomplete="username"></label><label>密码<input required type="password" autocomplete="current-password"></label><div id="activation" hidden><p style="margin:16px 0 0;font-size:14px">首次登录，请设置个人密码。以后请使用新密码登录。</p><label>新密码<input id="firstpw" type="password" autocomplete="new-password" minlength="10" maxlength="128" placeholder="至少 10 位"></label><label>确认新密码<input id="again" type="password" autocomplete="new-password"></label></div><output></output><button class="pill">登录</button></form></dialog>
 <main id="desk" class="wrap" hidden>
 <section class="overview">
-<div class="summary"><div><small id="date"></small><strong id="time"></strong></div><div><small>福州 · 今日天气</small><strong id="weather">获取中…</strong><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></div><div><small>今日访问</small><strong id="visits">—</strong></div><button id="edit"><span id="myface"></span><span id="myname"></span><small>个人设置</small></button></div>
+<div class="summary"><div><small id="date"></small><strong id="time"></strong></div><div><small>福州闽侯 · 今日天气</small><strong id="weather">获取中…</strong><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></div><div><small>今日访问</small><strong id="visits">—</strong></div><button id="edit"><span id="myface"></span><span id="myname"></span><small>个人设置</small></button></div>
 <div class="friends"><b id="who">在线小伙伴</b><div id="people"></div></div>
 </section>
 <dialog id="settings" aria-labelledby="pref"><button class="quit" type="button" aria-label="关闭">×</button><form id="profile">
@@ -206,14 +208,15 @@ async function statusNow(){
 function tick(){
  const d=new Date()
  $('#date').textContent=d.toLocaleDateString('zh-CN',{timeZone:'Asia/Shanghai',month:'long',day:'numeric',weekday:'short'})
- $('#time').textContent=clock(d,true)
+ $('#todayDate').textContent=d.toLocaleDateString('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'long',day:'numeric',weekday:'short'})
+ $('#todayTime').textContent=$('#time').textContent=clock(d,true)
 }
 async function weather(){
  try{
- const w=await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=26.07&longitude=119.30&current=temperature_2m,weather_code&timezone=Asia%2FShanghai',{signal:AbortSignal.timeout(10000)})).json()
+ const w=await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=26.151&longitude=119.136&current=temperature_2m,weather_code&timezone=Asia%2FShanghai',{signal:AbortSignal.timeout(10000)})).json()
  const c=w.current.weather_code
- $('#weather').textContent=(c===0?'晴':c<3?'多云':c===3?'阴':c<50?'雾':c<70?'雨':c<80?'雪':c<85?'阵雨':c<90?'阵雪':'雷雨')+' '+Math.round(w.current.temperature_2m)+'°C'
- }catch{$('#weather').textContent='暂不可用'}
+ $('#todayWeather').textContent=$('#weather').textContent=(c===0?'晴':c<3?'多云':c===3?'阴':c<50?'雾':c<70?'雨':c<80?'雪':c<85?'阵雨':c<90?'阵雪':'雷雨')+' '+Math.round(w.current.temperature_2m)+'°C'
+ }catch{$('#todayWeather').textContent=$('#weather').textContent='暂不可用'}
 }
 $('#edit').onclick=()=>{
  profile.reset();profile.querySelector('details').open=false;profile.querySelector('output').textContent=''
@@ -265,8 +268,9 @@ $('#desk').hidden=false
 document.body.className=''
 $('#account').textContent='退出登录'
 $('#account').onclick=async()=>{clearInterval(timer);try{await api('logout')}finally{location.reload()}}
-tick();setInterval(tick,1000);weather();setInterval(weather,900000);statusNow();timer=setInterval(statusNow,45000)
+statusNow();timer=setInterval(statusNow,45000)
 document.addEventListener('visibilitychange',statusNow)
 window.scrollTo(0,0)
 }
+tick();setInterval(tick,1000);weather();setInterval(weather,900000)
 </script></body></html>
