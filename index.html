@@ -1,0 +1,24 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>课题组科研门户</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4fb;color:#162c48;font:16px "Microsoft YaHei",sans-serif;display:grid;place-items:center;min-height:100svh;padding:5vw}main{width:min(1030px,100%);background:white;border-radius:24px;overflow:hidden;box-shadow:0 24px 75px #14386b20;display:grid;grid-template-columns:54% 46%}header{position:relative;background:linear-gradient(135deg,#081e47,#1156b4);color:white;padding:10%;overflow:hidden}canvas{position:absolute;bottom:0;left:0;width:100%;height:60%;pointer-events:none}small{letter-spacing:3px;color:#9eeaff;font:bold 13px monospace}h1{font-size:40px;margin:55px 0 12px}p{color:#64758d;margin:10px 0 32px}header p{color:#c7dfff}section{padding:65px 13%}h2{font-size:28px;margin:0}input,button{font:inherit;border:1px solid #d6dfec;border-radius:10px;background:white;padding:14px;width:100%;margin:9px 0 21px}button{cursor:pointer;background:#145de2;color:white;border:none;font-weight:bold}button:hover{background:#0743b2}label{font-size:14px}output{color:#b32540}.open{display:block}.open header{padding:35px 5%}.open h1{margin:16px 0 0;font-size:32px}.open canvas{width:46%;left:45%;height:100%}.open button{float:right;width:auto;padding:9px 16px;background:#ffffff22;position:relative;z-index:2;font-size:14px;margin:0}.open section{padding:10px 5% 48px}article{display:grid;grid-template-columns:1fr 1fr;gap:16px}a{display:flex;align-items:center;padding:22px;border:1px solid #dce5ef;border-radius:14px;color:inherit;text-decoration:none;gap:18px;transition:.2s}a:hover{border-color:#478bff;transform:translateY(-2px);box-shadow:0 8px 25px #13468312}a:only-child{grid-column:1/-1}span{display:block;font-size:14px;color:#64748b;margin-top:7px}i{font: bold 24px Arial;background:#edf5ff;color:#2260cb;border-radius:14px;padding:13px;text-align:center;min-width:56px}h3{font-size:16px;margin:28px 0 14px;color:#475e7b}
+@media(max-width:760px){main,article{display:block}header{min-height:200px;padding:25px}h1,.open h1{font-size:26px;margin-top:22px}header p{font-size:14px}canvas{height:38%}section{padding:32px 8%}a{margin-bottom:12px;padding:15px}.open canvas{display:none}small{letter-spacing:1px}}
+</style>
+<main><header><canvas width=1200 height=720></canvas><button hidden id=out>退出登录</button><small>◈　RESEARCH LAB</small><h1>课题组科研门户</h1><p>知识共享　 /　 团队协作　 /　 设计仿真</p></header>
+<section><form><h2>成员登录</h2><p>使用课题组账号进入工作台</p><label>账号<input required autocomplete=username placeholder="请输入账号"></label><label>密码<input required type=password autocomplete=current-password placeholder="请输入密码"></label><button>登 录</button><output></output></form></section></main>
+<script src="data.js"></script><script>
+const $=s=>document.querySelector(s),g=$('canvas').getContext('2d')
+for(let i=0;i<85;i++){g.beginPath();for(let x=0;x<=1200;x+=5)g.lineTo(x,390+i*3+145*Math.sin(x/200+i/22)+90*Math.cos(x/120-i/25)-x*.14);g.strokeStyle='rgba(105,235,255,'+(.15+.55*Math.sin(i/16)**2)+')';g.lineWidth=1.6;g.stroke()}
+const enc=new TextEncoder(),b=Uint8Array.from(atob(data),c=>c.charCodeAt(0))
+async function unlock(user,pw){
+const key=await crypto.subtle.importKey('raw',enc.encode(user+':'+pw),'PBKDF2',false,['deriveKey'])
+const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b.slice(0,16),iterations:600000,hash:'SHA-256'},key,{name:'AES-GCM',length:256},false,['decrypt'])
+return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},k,b.slice(28))))}
+$('#out').onclick=()=>location.reload()
+$('form').onsubmit=async e=>{
+e.preventDefault();const f=e.target;let urls
+try{urls=await unlock(f[0].value.trim(),f[1].value)}catch{$('output').textContent='账号或密码有误，请重试';return}
+f.reset();$('main').className='open';$('#out').hidden=false;$('header p').hidden=true
+const card=(i,icon,name,desc)=>'<a target="_blank" rel="noopener noreferrer" href="'+urls[i]+'"><i>'+icon+'</i><div><strong>'+name+'</strong><span>'+desc+'</span></div></a>'
+$('section').innerHTML='<h3>知识与智能工具</h3><article>'+card(0,'▤','云知识库','查阅课题组文档与研究资料')+card(1,'AI','AI 门户看板','查看 AI 工具与应用入口')+'</article><h3>团队管理</h3><article>'+card(2,'▦','云管理平台','进入课题组日常协作与管理空间')+'</article><h3>工程设计与仿真</h3><article>'+card(3,'⬡','角单元悬架试验台架 · 联合设计模拟系统','开展台架联合设计与模拟试验')+'</article>'
+}
+</script></html>
