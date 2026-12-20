@@ -16,7 +16,7 @@ header{background:#ffffffd9}.lock header{background:none}#desk{padding:42px 0 0}
 .rig{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:330px;border-radius:28px;color:white;padding:5%;background:linear-gradient(90deg,#06101f 0%,#06101fee 25%,transparent 77%),url(https://xujun1212-fzu.github.io/assets/academic/heavy-haul.webp) right 57%/72% auto no-repeat,#06101f}.rig h3{font-size:clamp(28px,3vw,44px);line-height:1.26;margin:12px 0 24px}.person{display:flex;align-items:center;gap:22px;margin:20px 0}.person img{width:84px;height:84px;border-radius:50%;object-fit:cover}.person .blue{margin-left:auto}footer{padding:20px 0 36px;color:#68686e;font-size:13px}
 @media(max-width:760px){#cover{padding-top:18svh;min-height:610px;height:100svh}#cover video{height:61%;top:auto;object-position:55% center;mask-image:linear-gradient(transparent,#000 30%,#000 80%,#0007)}#cover p{font-size:16px}.brand{font-size:16px}.grid{grid-template-columns:1fr;gap:10px}.tile{padding:20px}.tile svg{float:left;margin:0 16px 0 0;width:46px}h3{font-size:20px}.tile p{font-size:13px}#desk{padding-top:28px}#desk h2 span{display:block;font-size:18px;margin-top:10px;letter-spacing:0}.rig{background-size:100% 100%,100% auto;background-position:center,bottom;background-image:linear-gradient(#06101f 32%,transparent 80%),url(https://xujun1212-fzu.github.io/assets/academic/heavy-haul.webp);justify-content:start;padding:26px;min-height:385px}.person{gap:12px;flex-wrap:wrap}.person img{width:56px;height:56px}.person p{font-size:13px}.person .blue{margin:0 0 0 68px;font-size:14px}footer{display:block}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.lock header{background:#fff;color:#17191d;backdrop-filter:blur(15px)}
+
 .lock #account,#account{color:#06c;border:1px solid #0066cc60;white-space:nowrap;padding:5px 15px;border-radius:24px}
 .marks{display:flex;gap:4px;padding-right:14px;border-right:1px solid #ccd0d5;align-items:center;--size:43px}
 .marks img{height:var(--size);width:var(--size);object-fit:contain;mix-blend-mode:normal}
@@ -123,14 +123,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #cover h1 span{display:block;white-space:nowrap;text-indent:.45em;padding-right:2em}
 #cover h1 span+span{padding:0 0 0 2em;color:#c9e5ff}
 @media(max-width:760px){#cover h1{font-size:5.95vw;letter-spacing:.018em;line-height:1.65}#cover h1 span{padding-right:1.2em}#cover h1 span+span{padding-left:1.2em}}
-header,.lock header{background:#fff;backdrop-filter:none}
+header{background:#fff}
+.lock header{background:transparent;color:white;backdrop-filter:none}
+.lock #account{color:white;background:transparent;border-color:#ffffff65}
+.lock .marks{border-color:#ffffff45}
+.lock .marks img{filter:drop-shadow(0 0 1px #ffffffa6)}
+.lock .marks span img{filter:url(#paper) drop-shadow(0 0 1px #fff)}
 .marks,.marks img{filter:none;opacity:1}
 #cover{padding-top:max(145px,21svh)}
 #cover .pill{margin-top:clamp(18px,3svh,36px);background:#0071e3;box-shadow:0 4px 22px #001a4040}
 .labname{position:absolute;bottom:0;left:0;width:100%;padding:80px 10px max(26px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#010916d9);font-size:clamp(14px,1.25vw,18px);letter-spacing:.055em;color:white;text-shadow:0 1px 5px #000}
 @media(max-width:760px){#cover{padding-top:max(146px,22svh)}.labname{font-size:clamp(11px,3.3vw,14px);letter-spacing:0;text-wrap:balance}#cover .pill{padding:11px 22px;font-size:15px}}
 </style></head>
-<body class="lock">
+<body class="lock"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -3 -3 -3 1 7.9"/></filter></defs></svg>
 <header><nav><div class="brand"><span class="marks"><img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" alt="福州大学"><img src="https://xujun1212-fzu.github.io/assets/academic/hydraulic-institute-logo.webp" alt="福州大学液压与气动技术研究所"><img src="https://xujun1212-fzu.github.io/assets/academic/zhixiao-heavy-load-logo.webp" alt="福州智效重载科技有限公司"><span><img src="https://xujun1212-fzu.github.io/assets/academic/dynamic-hydraulics-fz-lab.webp" alt="流体动力与电液智能控制团队"></span></span>分布式重载电液角单元系统与控制·课题小组</div><button id="account">成员登录</button></nav></header>
 <main id="cover"><h1><span>没有一辆多轴车不肩负使命，</span><span>它为工程而来，为国家而行！</span></h1><button class="pill" id="enter">科研小组门户登录</button><div class="labname">福州大学·<wbr>福建省教育厅流体动力与电液智能控制重点实验室</div><video autoplay muted playsinline loop preload="auto" poster="https://xujun1212-fzu.github.io/assets/academic/heavy-haul.webp" aria-label="重型多轴运载装备三维演示"><source media="(max-width: 640px)" src="https://xujun1212-fzu.github.io/assets/academic/mobile/heavy-haul.mp4" type="video/mp4"><source src="https://xujun1212-fzu.github.io/assets/academic/heavy-haul.mp4" type="video/mp4"></video></main>
 <dialog aria-labelledby="title"><button id="close" aria-label="关闭">×</button><form><h2 id="title">成员登录</h2><label>课题组账号<input required autocomplete="username"></label><label>密码<input required type="password" autocomplete="current-password"></label><output></output><button class="pill">登录</button></form></dialog>
