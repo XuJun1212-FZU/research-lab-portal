@@ -6,7 +6,7 @@
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f5f7;color:#1d1d1f}button,input{font:inherit}a,button{cursor:pointer;text-decoration:none;color:inherit}button{border:0;background:none;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #409cff;outline-offset:4px}[hidden]{display:none!important}
 nav,footer,.wrap{width:min(1120px,89%);margin:auto}nav,footer,.flex{display:flex;align-items:center;justify-content:space-between;gap:14px}nav{height:68px;font-size:14px}.brand{display:flex;gap:11px;align-items:center;font-weight:600;font-size:18px}.brand svg{width:34px}body.lock{background:#010917;color:white}.lock header{position:absolute;width:100%;z-index:2}.lock nav{border-bottom:1px solid #ffffff20}.lock #account{border:1px solid #ffffff65;padding:5px 17px;border-radius:25px}
 #cover{height:max(100svh,680px);position:relative;isolation:isolate;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 70%,#03204a,transparent 68%),#010917;padding-top:max(106px,13svh)}
-#cover img{position:absolute;z-index:-1;width:min(1120px,94vw,125svh);height:auto;left:50%;top:max(56%,410px);transform:translate(-50%,-28%);mask-image:linear-gradient(transparent,#000 19%,#000 76%,transparent 99%),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect;animation:reveal 1.3s ease-out}
+#cover video{position:absolute;z-index:-1;width:100%;height:100%;inset:0;object-fit:cover;object-position:center 60%;mask-image:linear-gradient(#0003,#0004 28%,#000 65%,#000a)}#cover small{text-shadow:0 1px 6px black}#motion{position:absolute;right:5%;bottom:3%;width:42px;height:42px;border-radius:50%;background:#091120a8;border:1px solid #ffffff70;z-index:1;font-size:17px}
 @keyframes reveal{from{opacity:0;transform:translate(-50%,-24%) scale(.96)}}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,5vw,76px);line-height:1.18;letter-spacing:-.04em;margin:12px 0 16px;background:linear-gradient(#fff 23%,#a1ceff);background-clip:text;color:transparent}#cover p{color:#bfd3ef;font-size:clamp(18px,1.6vw,24px);letter-spacing:.1em}.eyebrow{font:600 12px Arial;letter-spacing:3px;color:#84bfff}
 .pill{display:inline-block;background:#0071e3;color:white;padding:12px 26px;border-radius:40px;transition:.25s}.pill:hover{background:#007bf6;transform:translateY(-2px)}#cover .pill{margin-top:24px;background:#1484ff}#cover small{position:absolute;bottom:3%;left:0;width:100%;color:#abc2db;letter-spacing:3px}
@@ -14,12 +14,12 @@ dialog{border:0;border-radius:30px;padding:44px 36px 36px;width:min(410px,92%);c
 header{background:#ffffffd9}.lock header{background:none}#desk{padding:42px 0 0}#desk h2{font-size:clamp(36px,4vw,56px);letter-spacing:-.05em;line-height:1.2}#desk h2 span{color:#77777e}#desk .flex{margin-bottom:28px}#account,.blue{color:#06c}.lock #account{color:white}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:20px}.tile{display:block;background:white;border-radius:26px;padding:30px;transition:transform .3s,box-shadow .3s}.tile:hover{transform:translateY(-4px);box-shadow:0 15px 35px #15234312}.tile svg{width:52px;margin-bottom:18px}.tile p,.person p{color:#68686e;font-size:15px;margin-top:6px}h3{font-size:24px;letter-spacing:-.03em}
 .rig{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:330px;border-radius:28px;color:white;padding:5%;background:linear-gradient(90deg,#06101f 0%,#06101fee 25%,transparent 77%),url(https://xujun1212-fzu.github.io/assets/academic/heavy-haul.webp) right 57%/72% auto no-repeat,#06101f}.rig h3{font-size:clamp(28px,3vw,44px);line-height:1.26;margin:12px 0 24px}.person{display:flex;align-items:center;gap:22px;margin:20px 0}.person img{width:84px;height:84px;border-radius:50%;object-fit:cover}.person .blue{margin-left:auto}footer{padding:20px 0 36px;color:#68686e;font-size:13px}
-@media(max-width:760px){#cover{padding-top:18svh;min-height:610px;height:100svh}#cover img{width:108%;top:max(60%,350px);transform:translate(-50%,-25%)}#cover p{font-size:16px}.brand{font-size:16px}.grid{grid-template-columns:1fr;gap:10px}.tile{padding:20px}.tile svg{float:left;margin:0 16px 0 0;width:46px}h3{font-size:20px}.tile p{font-size:13px}#desk{padding-top:28px}#desk h2 span{display:block;font-size:18px;margin-top:10px;letter-spacing:0}.rig{background-size:100% 100%,100% auto;background-position:center,bottom;background-image:linear-gradient(#06101f 32%,transparent 80%),url(https://xujun1212-fzu.github.io/assets/academic/heavy-haul.webp);justify-content:start;padding:26px;min-height:385px}.person{gap:12px;flex-wrap:wrap}.person img{width:56px;height:56px}.person p{font-size:13px}.person .blue{margin:0 0 0 68px;font-size:14px}footer{display:block}}
+@media(max-width:760px){#cover{padding-top:18svh;min-height:610px;height:100svh}#cover video{height:61%;top:auto;object-position:55% center;mask-image:linear-gradient(transparent,#000 30%,#000 80%,#0007)}#cover p{font-size:16px}.brand{font-size:16px}.grid{grid-template-columns:1fr;gap:10px}.tile{padding:20px}.tile svg{float:left;margin:0 16px 0 0;width:46px}h3{font-size:20px}.tile p{font-size:13px}#desk{padding-top:28px}#desk h2 span{display:block;font-size:18px;margin-top:10px;letter-spacing:0}.rig{background-size:100% 100%,100% auto;background-position:center,bottom;background-image:linear-gradient(#06101f 32%,transparent 80%),url(https://xujun1212-fzu.github.io/assets/academic/heavy-haul.webp);justify-content:start;padding:26px;min-height:385px}.person{gap:12px;flex-wrap:wrap}.person img{width:56px;height:56px}.person p{font-size:13px}.person .blue{margin:0 0 0 68px;font-size:14px}footer{display:block}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body class="lock">
 <header><nav><div class="brand"><svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 16h7L16 3l8 26 7-13h7M5 25h8m14-18h8"/></svg>电液智能控制课题组</div><button id="account">成员登录</button></nav></header>
-<main id="cover"><div class="eyebrow">ELECTROHYDRAULICS</div><h1>重型多轴运载装备</h1><p>电液智能控制技术研究</p><button class="pill" id="enter">进入科研门户</button><img fetchpriority="high" src="https://xujun1212-fzu.github.io/assets/academic/chassis.webp" alt="重型多轴运载装备底盘透视图"><small>福州大学</small></main>
+<main id="cover"><div class="eyebrow">ELECTROHYDRAULICS</div><h1>重型多轴运载装备</h1><p>电液智能控制技术研究</p><button class="pill" id="enter">进入科研门户</button><video autoplay muted playsinline loop preload="auto" poster="https://xujun1212-fzu.github.io/assets/academic/heavy-haul.webp" aria-label="重型多轴运载装备三维演示"><source media="(max-width: 640px)" src="https://xujun1212-fzu.github.io/assets/academic/mobile/heavy-haul.mp4" type="video/mp4"><source src="https://xujun1212-fzu.github.io/assets/academic/heavy-haul.mp4" type="video/mp4"></video><button id="motion" aria-label="播放视频">▶</button><small>福州大学</small></main>
 <dialog aria-labelledby="title"><button id="close" aria-label="关闭">×</button><form><h2 id="title">成员登录</h2><label>课题组账号<input required autocomplete="username"></label><label>密码<input required type="password" autocomplete="current-password"></label><output></output><button class="pill">登录</button></form></dialog>
 <main id="desk" class="wrap" hidden>
 <div class="flex"><h2>科研工作台<span> · 知识与协作</span></h2></div>
@@ -35,6 +35,12 @@ const key=await crypto.subtle.importKey('raw',enc.encode(user+':'+pw),'PBKDF2',f
 const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b.slice(0,16),iterations:600000,hash:'SHA-256'},key,{name:'AES-GCM',length:256},false,['decrypt'])
 return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},k,b.slice(28))))}
 
+const film=$('#cover video'),motion=$('#motion')
+function syncFilm(){motion.textContent=film.paused?'▶':'Ⅱ';motion.setAttribute('aria-label',film.paused?'播放视频':'暂停视频')}
+film.onplay=film.onpause=syncFilm
+motion.onclick=()=>film.paused?film.play().catch(syncFilm):film.pause()
+syncFilm()
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){film.autoplay=false;film.pause()}
 const openLogin=()=>modal.showModal()
 $('#enter').onclick=$('#account').onclick=openLogin
 $('#close').onclick=()=>modal.close()
@@ -52,7 +58,7 @@ if(!modal.open)return
 modal.close()
 $('.grid').innerHTML=items.map(([name,desc,color,path],i)=>'<a class="tile" rel="noopener noreferrer" target="_blank" href="'+urls[i]+'"><svg viewBox="0 0 52 52" stroke-linejoin="round" stroke-linecap="round"><rect width="52" height="52" rx="15" fill="'+color+'"/><path d="'+path+'" stroke="white" stroke-width="2.4" fill="none"/></svg><h3>'+name+'</h3><p>'+desc+'</p></a>').join('')
 $('.rig').href=urls[3]
-$('#cover').hidden=true
+film.pause();$('#cover').hidden=true
 $('#desk').hidden=false
 document.body.className=''
 $('#account').textContent='退出登录'
