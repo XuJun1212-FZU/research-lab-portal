@@ -6,7 +6,7 @@
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f5f7;color:#1d1d1f}button,input{font:inherit}a,button{cursor:pointer;text-decoration:none;color:inherit}button{border:0;background:none;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #409cff;outline-offset:4px}[hidden]{display:none!important}
 nav,footer,.wrap{width:min(1120px,89%);margin:auto}nav,footer,.flex{display:flex;align-items:center;justify-content:space-between;gap:14px}nav{height:68px;font-size:14px}.brand{display:flex;gap:11px;align-items:center;font-weight:600;font-size:18px}.brand svg{width:34px}body.lock{background:#010917;color:white}.lock header{position:absolute;width:100%;z-index:2}.lock nav{border-bottom:1px solid #ffffff20}.lock #account{border:1px solid #ffffff65;padding:5px 17px;border-radius:25px}
 #cover{height:max(100svh,680px);position:relative;isolation:isolate;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 70%,#03204a,transparent 68%),#010917;padding-top:max(106px,13svh)}
-#cover video{position:absolute;z-index:-1;width:100%;height:100%;inset:0;object-fit:cover;object-position:center 60%;mask-image:linear-gradient(#0003,#0004 28%,#000 65%,#000a)}#cover small{text-shadow:0 1px 6px black}#motion{position:absolute;right:5%;bottom:3%;width:42px;height:42px;border-radius:50%;background:#091120a8;border:1px solid #ffffff70;z-index:1;font-size:17px}
+#cover video{position:absolute;z-index:-1;width:100%;height:100%;inset:0;object-fit:cover;object-position:center 60%;mask-image:linear-gradient(#0003,#0004 28%,#000 65%,#000a)}#cover small{text-shadow:0 1px 6px black}
 @keyframes reveal{from{opacity:0;transform:translate(-50%,-24%) scale(.96)}}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,5vw,76px);line-height:1.18;letter-spacing:-.04em;margin:12px 0 16px;background:linear-gradient(#fff 23%,#a1ceff);background-clip:text;color:transparent}#cover p{color:#bfd3ef;font-size:clamp(18px,1.6vw,24px);letter-spacing:.1em}.eyebrow{font:600 12px Arial;letter-spacing:3px;color:#84bfff}
 .pill{display:inline-block;background:#0071e3;color:white;padding:12px 26px;border-radius:40px;transition:.25s}.pill:hover{background:#007bf6;transform:translateY(-2px)}#cover .pill{margin-top:24px;background:#1484ff}#cover small{position:absolute;bottom:3%;left:0;width:100%;color:#abc2db;letter-spacing:3px}
@@ -19,7 +19,7 @@ header{background:#ffffffd9}.lock header{background:none}#desk{padding:42px 0 0}
 </style></head>
 <body class="lock">
 <header><nav><div class="brand"><svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 16h7L16 3l8 26 7-13h7M5 25h8m14-18h8"/></svg>电液智能控制课题组</div><button id="account">成员登录</button></nav></header>
-<main id="cover"><div class="eyebrow">ELECTROHYDRAULICS</div><h1>重型多轴运载装备</h1><p>电液智能控制技术研究</p><button class="pill" id="enter">进入科研门户</button><video autoplay muted playsinline loop preload="auto" poster="https://xujun1212-fzu.github.io/assets/academic/heavy-haul.webp" aria-label="重型多轴运载装备三维演示"><source media="(max-width: 640px)" src="https://xujun1212-fzu.github.io/assets/academic/mobile/heavy-haul.mp4" type="video/mp4"><source src="https://xujun1212-fzu.github.io/assets/academic/heavy-haul.mp4" type="video/mp4"></video><button id="motion" aria-label="播放视频">▶</button><small>福州大学</small></main>
+<main id="cover"><div class="eyebrow">ELECTROHYDRAULICS</div><h1>重型多轴运载装备</h1><p>电液智能控制技术研究</p><button class="pill" id="enter">进入科研门户</button><video autoplay muted playsinline loop preload="auto" poster="https://xujun1212-fzu.github.io/assets/academic/heavy-haul.webp" aria-label="重型多轴运载装备三维演示"><source media="(max-width: 640px)" src="https://xujun1212-fzu.github.io/assets/academic/mobile/heavy-haul.mp4" type="video/mp4"><source src="https://xujun1212-fzu.github.io/assets/academic/heavy-haul.mp4" type="video/mp4"></video><small>福州大学</small></main>
 <dialog aria-labelledby="title"><button id="close" aria-label="关闭">×</button><form><h2 id="title">成员登录</h2><label>课题组账号<input required autocomplete="username"></label><label>密码<input required type="password" autocomplete="current-password"></label><output></output><button class="pill">登录</button></form></dialog>
 <main id="desk" class="wrap" hidden>
 <div class="flex"><h2>科研工作台<span> · 知识与协作</span></h2></div>
@@ -35,12 +35,13 @@ const key=await crypto.subtle.importKey('raw',enc.encode(user+':'+pw),'PBKDF2',f
 const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b.slice(0,16),iterations:600000,hash:'SHA-256'},key,{name:'AES-GCM',length:256},false,['decrypt'])
 return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},k,b.slice(28))))}
 
-const film=$('#cover video'),motion=$('#motion')
-function syncFilm(){motion.textContent=film.paused?'▶':'Ⅱ';motion.setAttribute('aria-label',film.paused?'播放视频':'暂停视频')}
-film.onplay=film.onpause=syncFilm
-motion.onclick=()=>film.paused?film.play().catch(syncFilm):film.pause()
-syncFilm()
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){film.autoplay=false;film.pause()}
+const film=$('#cover video')
+film.muted=true
+const resumeFilm=()=>{if(!document.hidden&&!$('#cover').hidden)film.play().catch(()=>{})}
+document.addEventListener('visibilitychange',resumeFilm)
+window.addEventListener('pageshow',resumeFilm)
+document.addEventListener('pointerdown',resumeFilm,{once:true})
+resumeFilm()
 const openLogin=()=>modal.showModal()
 $('#enter').onclick=$('#account').onclick=openLogin
 $('#close').onclick=()=>modal.close()
