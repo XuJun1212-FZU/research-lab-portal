@@ -217,16 +217,20 @@ const openLogin=()=>modal.showModal()
 $('#enter').onclick=$('#account').onclick=openLogin
 $('#close').onclick=()=>modal.close()
 let taskTimer
-let personalRows=[]
+let personalRows=[],personalOwners=[]
 function personalTasks(rows=personalRows){
  personalRows=rows
  const box=$('#myTasks'),list=$('#myTaskList'),note=$('#myTaskNote')
  list.replaceChildren()
- if(!me?.taskOwner){note.textContent='账号尚未关联钉钉负责人，关联后会自动显示本人任务。';box.classList.remove('has-tasks');return}
- const mine=rows.filter(r=>r[1].split('、').includes(me.taskOwner)).sort((a,b)=>(a[2]||'9999').localeCompare(b[2]||'9999'))
+ if(!me)return
+ const normalize=s=>s.normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase()
+ const person=me.name
+ const known=personalOwners.some(n=>normalize(n)===normalize(person))
+ if(!known){note.textContent='请在个人设置中将用户名改为钉钉负责人姓名，系统会自动匹配并显示你的任务。';box.classList.remove('has-tasks');return}
+ const mine=rows.filter(r=>r[1].split('、').some(n=>normalize(n)===normalize(person))).sort((a,b)=>(a[2]||'9999').localeCompare(b[2]||'9999'))
  box.classList.toggle('has-tasks',mine.length>0)
  const late=mine.filter(r=>r[4].includes('延期')).length
- note.textContent=mine.length?me.taskOwner+'，你有 '+mine.length+' 项待跟进任务'+(late?'，其中 '+late+' 项已延期':'')+'。':'当前同步列表中暂无你负责的待办任务。'
+ note.textContent=mine.length?person+'，你有 '+mine.length+' 项待跟进任务'+(late?'，其中 '+late+' 项已延期':'')+'。':'当前同步列表中暂无你负责的待办任务。'
  for(const r of mine){
  const item=document.createElement('article'),name=document.createElement('strong'),meta=document.createElement('span')
  name.textContent=r[0]
@@ -241,6 +245,7 @@ function taskBoard(urls){
  for(const id of ['#owner','#ranks','#stages','#follow'])$(id).replaceChildren()
  const d=urls[4]
  if(!d?.rows)return
+ personalOwners=[...d.owners.map(r=>r[0]),...d.rows.flatMap(r=>r[1].split('、'))]
  personalTasks(d.rows)
  $('#tasks').hidden=false
  $('#originApp').href=urls[1]
