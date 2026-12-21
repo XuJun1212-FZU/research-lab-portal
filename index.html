@@ -157,6 +157,10 @@ header{background:#fff}
 <h2>小组通知</h2><div id="posts"></div><button class="blue" id="older" hidden>加载更早的通知</button><output></output></dialog>
 <dialog id="writer"><button class="quit" type="button" aria-label="关闭发布窗口">×</button>
 <form><h2>发布通知</h2><label>标题<input name="subject" required maxlength="80" placeholder="填写通知标题"></label><label>正文（选填）<textarea name="body" maxlength="2000" rows="5" placeholder="补充时间、地点或其他说明"></textarea></label><small>发布后，所有已登录成员均可查看。</small><output></output><button class="pill">发布</button></form></dialog>
+<section class="overview">
+<div class="summary"><div><small id="date"></small><strong id="time"></strong></div><div><small>福州闽侯 · 今日天气</small><strong id="weather">获取中…</strong><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></div><div><small>今日访问</small><strong id="visits">—</strong></div><button id="edit"><span id="myface"></span><span id="myname"></span><small>个人设置</small></button></div>
+<div class="friends"><b id="who">在线小伙伴</b><div id="people"></div></div>
+</section>
 <section id="tasks" hidden>
 <div class="tasktop"><h2>任务概览</h2><a id="originApp" class="blue" target="_blank" rel="noreferrer">打开钉钉驾驶舱</a></div>
 <p id="captured"></p>
@@ -167,10 +171,7 @@ header{background:#fff}
 <div class="taskcharts"><div class="taskpanel"><h3>任务进度分布</h3><p>按上方任务列表的状态统计</p><div id="stages"></div><h3>人员跟进情况</h3><p>按负责人统计上方列表中的任务</p><div id="follow"></div></div>
 <div class="taskpanel"><h3>负责人任务分布排行榜</h3><p>钉钉驾驶舱全部任务的负责人排名</p><div id="ranks"></div></div></div>
 <details id="liveApp" class="taskpanel"><summary>查看钉钉原始看板与完整进度图</summary><p>需具备钉钉访问权限，可能需要单独扫码。刷新仅更新下方钉钉页面。</p><div class="tasktop"><button id="reloadApp" class="blue">重新加载看板</button><label><input type="checkbox" id="autoApp" checked>每 5 分钟刷新</label></div><iframe title="钉钉任务智能系统" referrerpolicy="no-referrer"></iframe></details></section>
-<section class="overview">
-<div class="summary"><div><small id="date"></small><strong id="time"></strong></div><div><small>福州闽侯 · 今日天气</small><strong id="weather">获取中…</strong><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></div><div><small>今日访问</small><strong id="visits">—</strong></div><button id="edit"><span id="myface"></span><span id="myname"></span><small>个人设置</small></button></div>
-<div class="friends"><b id="who">在线小伙伴</b><div id="people"></div></div>
-</section>
+
 <dialog id="settings" aria-labelledby="pref"><button class="quit" type="button" aria-label="关闭">×</button><form id="profile">
 <h2 id="pref">个人设置</h2>
 <div class="photo"><span id="preview"></span><label>更换头像<input id="upload" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="clear" type="button">恢复默认</button></div>
