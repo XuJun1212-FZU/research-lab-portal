@@ -204,12 +204,16 @@ resumeFilm()
 const openLogin=()=>modal.showModal()
 $('#enter').onclick=$('#account').onclick=openLogin
 $('#close').onclick=()=>modal.close()
+let taskTimer
 function taskBoard(urls){
+ clearInterval(taskTimer)
+ const previous=$('#owner').value
+ for(const id of ['#owner','#ranks','#stages','#follow'])$(id).replaceChildren()
  const d=urls[4]
  if(!d?.rows)return
  $('#tasks').hidden=false
  $('#originApp').href=urls[1]
- $('#captured').textContent='钉钉数据快照 · '+d.stamp.slice(0,10)+' · 最新数据请查看钉钉原始看板'
+ $('#captured').textContent='钉钉数据快照 · '+d.stamp+' · 最新数据请查看钉钉原始看板'
  $('#running').textContent=d.active;$('#total').textContent=d.total;$('#risk').textContent=d.risk
  const filter=$('#owner')
  filter.add(new Option('全部负责人',''))
@@ -224,6 +228,7 @@ function taskBoard(urls){
  for(const value of row){const td=tr.insertCell();td.textContent=value||'—';if(value==='已延期')td.className='late'}
  }
  }
+ if(Array.from(filter.options).some(o=>o.value===previous))filter.value=previous
  filter.onchange=render;render()
  function bar(parent,label,value,max,color){
  const line=document.createElement('div')
@@ -246,7 +251,13 @@ function taskBoard(urls){
  function refresh(){frame.src=urls[1]}
  live.ontoggle=()=>{if(live.open&&!frame.hasAttribute('src'))refresh()}
  $('#reloadApp').onclick=refresh
- setInterval(()=>{if(live.open&&!document.hidden&&$('#autoApp').checked&&document.activeElement!==frame)refresh()},300000)
+ taskTimer=setInterval(async()=>{
+ if(document.hidden)return
+ try{
+ const {data}=await api('tasks')
+ if(data&&JSON.stringify(data)!==JSON.stringify(d)){urls[4]=data;taskBoard(urls)}
+ }catch{$('#captured').textContent='暂时无法获取更新 · 上次采集 '+d.stamp}
+ if(live.open&&!document.hidden&&$('#autoApp').checked&&document.activeElement!==frame)refresh()},300000)
 }
 const items=[
 ['云知识库','查阅文档与研究资料','#007aff','M10 15Q18 12 26 17Q34 12 42 15V38Q34 35 26 40Q18 35 10 38ZM26 17V40'],
@@ -424,8 +435,8 @@ async function publicTasks(){
  if(!response.ok)throw Error()
  const d=await response.json()
  $('#gActive').textContent=d.active;$('#gTotal').textContent=d.total;$('#gRisk').textContent=d.risk
- $('#gDay').textContent=d.day+' 快照 · '+d.rows.length+' 条'
- $('#glassDialog p').textContent=d.day+' 钉钉快照。列表共 '+d.rows.length+' 条，进行中指标为 '+d.active+' 项，沿用原看板各自的筛选条件。'
+ $('#gDay').textContent=(d.stamp||d.day)+' 快照 · '+d.rows.length+' 条'
+ $('#glassDialog p').textContent=(d.stamp||d.day)+' 钉钉快照。列表共 '+d.rows.length+' 条，进行中指标为 '+d.active+' 项，沿用原看板各自的筛选条件。'
  const rows=d.rows.map(row=>{
  const el=document.createElement('div');el.className='gitem'
  for(const v of row){const span=document.createElement('span');span.textContent=v||'未排期';el.append(span)}
