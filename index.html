@@ -247,7 +247,7 @@ function personalTasks(rows=personalRows){
 function taskBoard(urls){
  clearInterval(taskTimer)
  const previous=$('#owner').value
- for(const id of ['#owner','#ranks','#stages','#follow'])$(id).replaceChildren()
+ for(const id of ['#owner','#stages','#follow'])$(id).replaceChildren()
  const d=urls[4]
  if(!d?.rows)return
  personalOwners=[...d.owners.map(r=>r[0]),...d.rows.flatMap(r=>r[1].split('、'))]
@@ -278,7 +278,6 @@ function taskBoard(urls){
  const fill=line.querySelector('em');fill.style.width=(100*value/Math.max(max,1))+'%';if(color)fill.style.background=color
  $(parent).append(line)
  }
- d.owners.forEach(([name,n],i)=>bar('#ranks',(i+1)+'　'+name,n,d.owners[0][1]))
  for(const stage of new Set(d.rows.map(r=>r[4])))bar('#stages',stage,d.rows.filter(r=>r[4]===stage).length,d.rows.length,stage==='已延期'?'#df5050':'#e5a32d')
  for(const [name] of d.owners){
  const mine=d.rows.filter(r=>r[1]===name)
