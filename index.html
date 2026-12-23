@@ -284,7 +284,11 @@ body:not(.lock) .brand{font-size:16px}
 #quickLinks small{color:#53657b;overflow-wrap:anywhere}
 #quickLinks b{font-size:15px;overflow-wrap:anywhere}
 @media(min-width:1000px) and (max-height:800px){#categories button{padding-block:4px}}
-</style></head>
+#quickLinks a{grid-template-columns:42px minmax(0,1fr) auto;column-gap:10px}
+#quickLinks a:after{grid-column:3}
+#quickLinks .siteIcon{grid-area:1/1/3/2;position:relative;display:grid;place-items:center;width:42px;height:42px;background:#edf5ff;color:#1663af;font-weight:600;border-radius:10px}
+.siteIcon img{position:absolute;width:100%;height:100%;object-fit:contain;background:white}
+#quickLinks small{overflow-wrap:anywhere}</style></head>
 <body class="lock"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -3 -3 -3 1 7.9"/></filter></defs></svg>
 <header><nav><div class="brand"><span class="marks"><img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" alt="福州大学"><img src="https://xujun1212-fzu.github.io/assets/academic/hydraulic-institute-logo.webp" alt="福州大学液压与气动技术研究所"><img src="https://xujun1212-fzu.github.io/assets/academic/zhixiao-heavy-load-logo.webp" alt="福州智效重载科技有限公司"><span><img src="https://xujun1212-fzu.github.io/assets/academic/dynamic-hydraulics-fz-lab.webp" alt="流体动力与电液智能控制团队"></span></span>分布式重载电液角单元系统与控制·课题小组</div><button id="account">成员登录</button></nav><div class="today"><time id="todayDate"></time><time id="todayTime" title="北京时间"></time><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="天气数据来自 Open-Meteo">福州闽侯　<span id="todayWeather">获取中…</span></a></div></header>
 <main id="cover"><h1><span>没有一辆多轴车不肩负使命，</span><span>它为工程而来，为国家而行！</span></h1><button class="pill" id="enter">科研小组门户登录</button><section id="glass" aria-label="任务概览">
@@ -304,20 +308,20 @@ body:not(.lock) .brand{font-size:16px}
 <div class="summary"><div><small id="date"></small><strong id="time"></strong></div><div><small>福州闽侯 · 今日天气</small><strong id="weather">获取中…</strong><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></div><div><small>今日访问</small><strong id="visits">—</strong></div><div><small>累计访问</small><strong id="totalVisits">—</strong></div></div>
 <div class="friends"><b id="who">在线小伙伴</b><div id="people"></div></div>
 <div id="tones" role="group" aria-label="工作栏颜色">配色<button title="深海蓝" aria-label="深海蓝" style="--tone:#214f91"></button><button title="松石绿" aria-label="松石绿" style="--tone:#11665e"></button><button title="暮光紫" aria-label="暮光紫" style="--tone:#604594"></button><button title="石墨灰" aria-label="石墨灰" style="--tone:#424c60"></button><button title="赤陶红" aria-label="赤陶红" style="--tone:#923e46"></button></div></aside>
-<section id="quickLinks" hidden><h2>常用系统</h2><div><a href="https://info22.fzu.edu.cn/" target="_blank" rel="noopener noreferrer"><b>福州大学信息门户</b><small>info22.fzu.edu.cn</small></a>
-<a href="https://mail.fzu.edu.cn/" target="_blank" rel="noopener noreferrer"><b>福州大学邮件系统</b><small>mail.fzu.edu.cn</small></a>
-<a href="http://oss.fzu.edu.cn/" target="_blank" rel="noopener noreferrer"><b>福州大学 OSS</b><small>oss.fzu.edu.cn</small></a>
-<a href="https://hydraulic-101.quickconnect.cn/" target="_blank" rel="noopener noreferrer"><b>Hydraulic-101 · QuickConnect</b><small>hydraulic-101.quickconnect.cn</small></a>
-<a href="https://cy.ncss.cn/" target="_blank" rel="noopener noreferrer"><b>全国大学生创业服务网</b><small>cy.ncss.cn</small></a>
-<a href="https://fjhnbc.hxrc.com/" target="_blank" rel="noopener noreferrer"><b>福建省海纳百川人才网</b><small>fjhnbc.hxrc.com</small></a>
-<a href="https://kx-base.cast.org.cn/tygzt/web-c/#/index" target="_blank" rel="noopener noreferrer"><b>智慧科协</b><small>kx-base.cast.org.cn</small></a></div></section>
+<section id="quickLinks" hidden><h2>常用系统</h2><div><a href="https://info22.fzu.edu.cn/" target="_blank" rel="noopener noreferrer"><span class="siteIcon">福<img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true"></span><b>福州大学信息门户</b><small>info22.fzu.edu.cn</small></a>
+<a href="https://mail.fzu.edu.cn/" target="_blank" rel="noopener noreferrer"><span class="siteIcon">邮<img src="https://mail.fzu.edu.cn/favicon.ico" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true"></span><b>福州大学邮件系统</b><small>mail.fzu.edu.cn</small></a>
+<a href="http://oss.fzu.edu.cn/" target="_blank" rel="noopener noreferrer"><span class="siteIcon">云<img src="https://oss.fzu.edu.cn/logo.png" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true"></span><b>福州大学 OSS</b><small>oss.fzu.edu.cn</small></a>
+<a href="https://hydraulic-101.quickconnect.cn/" target="_blank" rel="noopener noreferrer"><span class="siteIcon">Q<img src="https://hydraulic-101.quickconnect.cn/favicon.8f5fa591b187b2297da55b6023f86d0f.ico" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true"></span><b>Hydraulic-101 · QuickConnect</b><small>hydraulic-101.quickconnect.cn</small></a>
+<a href="https://cy.ncss.cn/" target="_blank" rel="noopener noreferrer"><span class="siteIcon">创<img src="https://cy.ncss.cn/favicon.ico" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true"></span><b>全国大学生创业服务网</b><small>cy.ncss.cn</small></a>
+<a href="https://fjhnbc.hxrc.com/" target="_blank" rel="noopener noreferrer"><span class="siteIcon">才<img src="https://fjhnbc.hxrc.com/img/LOGOHNBC.png" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true"></span><b>福建省海纳百川人才网</b><small>fjhnbc.hxrc.com</small></a>
+<a href="https://kx-base.cast.org.cn/tygzt/web-c/#/index" target="_blank" rel="noopener noreferrer"><span class="siteIcon">科<img src="https://kx-base.cast.org.cn/tygzt/web-c/logo.ico" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true"></span><b>智慧科协</b><small>kx-base.cast.org.cn</small></a></div></section>
 <section id="tasks" hidden>
 <div class="tasktop"><h2>任务概览</h2><a id="originApp" class="blue" target="_blank" rel="noreferrer">打开钉钉驾驶舱</a></div>
 <p id="captured"></p>
 <div class="metrics"><div>正在执行<strong id="running"></strong></div><div>全部任务<strong id="total"></strong></div><div>有风险<strong id="risk"></strong></div></div>
 <div class="taskThree"><section id="myTasks" aria-labelledby="myTaskTitle"><div class="myTaskHeading"><span aria-hidden="true">!</span><h3 id="myTaskTitle">我的待办提醒</h3></div><p id="myTaskNote"></p><div id="myTaskList"></div></section><div class="taskpanel"><div class="tasktop"><h3 id="listTitle">进行中任务列表</h3><select id="owner" aria-label="按负责人筛选"></select></div>
 <p id="scope"></p>
-<div class="taskscroll"><table><thead><tr><th>任务内容</th><th>负责人</th><th>截止日期</th><th>优先级</th><th>状态</th></tr></thead><tbody id="taskRows"></tbody></table></div></div><div class="taskpanel progress-panel"><h3>任务进度分布</h3><p>按上方任务列表的状态统计</p><div id="stages"></div><h3>人员跟进情况</h3><p>按负责人统计上方列表中的任务</p><div id="follow"></div></div></div><details id="liveApp" class="taskpanel"><summary>查看钉钉原始看板与完整进度图</summary><p>需具备钉钉访问权限，可能需要单独扫码。刷新仅更新下方钉钉页面。</p><div class="tasktop"><button id="reloadApp" class="blue">重新加载看板</button><label><input type="checkbox" id="autoApp" checked>每 5 分钟刷新</label></div><iframe title="钉钉任务智能系统" referrerpolicy="no-referrer"></iframe></details></section>
+<div class="taskscroll"><table><thead><tr><th>任务内容</th><th>负责人</th><th>截止日期</th><th>优先级</th><th>状态</th></tr></thead><tbody id="taskRows"></tbody></table></div></div><div class="taskpanel progress-panel"><h3>任务进度分布</h3><p>按上方任务列表的状态统计</p><div id="stages"></div><h3>人员跟进情况</h3><p>按负责人统计上方列表中的任务</p><div id="follow"></div></div></div><details id="liveApp" class="taskpanel"><summary>查看钉钉原始看板与完整进度图</summary><p>需具备钉钉访问权限，可能需要单独扫码。刷新仅更新下方钉钉页面。</p><div class="tasktop"><button id="reloadApp" class="blue">重新加载看板</button><label><input type="checkbox" id="autoApp" checked>每分钟刷新</label></div><iframe title="钉钉任务智能系统" referrerpolicy="no-referrer"></iframe></details></section>
 
 <dialog id="settings" aria-labelledby="pref"><button class="quit" type="button" aria-label="关闭">×</button><form id="profile">
 <h2 id="pref">个人设置</h2>
@@ -354,13 +358,13 @@ function personalTasks(rows=personalRows){
  list.replaceChildren()
  if(!me)return
  const normalize=s=>s.normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase()
- const person=me.name
+ const person=(me.taskOwner||me.name).replace(/\s*博士$/u,'')
  const known=personalOwners.some(n=>normalize(n)===normalize(person))
- if(!known){note.textContent='请在个人设置中将用户名改为钉钉负责人姓名，系统会自动匹配并显示你的任务。';box.classList.remove('has-tasks');return}
+ if(!known&&!me.taskOwner){note.textContent='请在个人设置中将用户名改为钉钉负责人姓名，系统会自动匹配并显示你的任务。';box.classList.remove('has-tasks');return}
  const mine=rows.filter(r=>r[1].split('、').some(n=>normalize(n)===normalize(person))).sort((a,b)=>(a[2]||'9999').localeCompare(b[2]||'9999'))
  box.classList.toggle('has-tasks',mine.length>0)
  const late=mine.filter(r=>r[4].includes('延期')).length
- note.textContent=mine.length?person+'，你有 '+mine.length+' 项待跟进任务'+(late?'，其中 '+late+' 项已延期':'')+'。':'当前同步列表中暂无你负责的待办任务。'
+ note.textContent=mine.length?(me.taskOwner||person)+'，你有 '+mine.length+' 项待跟进任务'+(late?'，其中 '+late+' 项已延期':'')+'。':(me.taskOwner||person)+'，当前同步列表中暂无你负责的待办任务。'
  for(const r of mine){
  const item=document.createElement('article'),name=document.createElement('strong'),meta=document.createElement('span')
  name.textContent=r[0]
@@ -422,7 +426,7 @@ function taskBoard(urls){
  const {data}=await api('tasks')
  if(data&&JSON.stringify(data)!==JSON.stringify(d)){urls[4]=data;taskBoard(urls)}
  }catch{$('#captured').textContent='暂时无法获取更新 · 上次采集 '+d.stamp}
- if(live.open&&!document.hidden&&$('#autoApp').checked&&document.activeElement!==frame)refresh()},300000)
+ if(live.open&&!document.hidden&&$('#autoApp').checked&&document.activeElement!==frame)refresh()},60000)
 }
 const items=[
 ['云知识库','查阅文档与研究资料','#007aff','M10 15Q18 12 26 17Q34 12 42 15V38Q34 35 26 40Q18 35 10 38ZM26 17V40'],
@@ -443,7 +447,7 @@ function face(person){
  if(person.avatar){el.alt='';el.src=person.avatar}else el.textContent=Array.from(person.name)[0]
  return el
 }
-function paint(p){me=p;personalTasks();$('#myname').textContent=p.name;$('#myface').replaceChildren(face(p))}
+function paint(p){me=p;personalTasks();$('#myname').textContent=p.taskOwner||p.name;$('#myface').replaceChildren(face(p))}
 const news=$('#news'),writer=$('#writer'),postForm=writer.querySelector('form'),posts=$('#posts'),headline=$('#headline')
 let delta=0,cursor,latestID
 function flag(el,stamp){
@@ -629,7 +633,7 @@ async function publicTasks(){
  $('#moreTasks').hidden=false
  }catch{if(!$('#gRows').childElementCount)$('#gDay').textContent='暂时无法获取任务'}
 }
-publicTasks();setInterval(publicTasks,300000)
+publicTasks();setInterval(publicTasks,60000)
 async function coverPresence(){
  if(document.hidden||$('#cover').hidden)return
  try{
