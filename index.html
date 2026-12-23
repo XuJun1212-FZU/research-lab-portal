@@ -275,6 +275,15 @@ body:not(.lock) .brand{font-size:16px}
 #categories button{padding:5px 6px}
 #desk #systems .rig{min-height:170px}
 }
+
+#desk #quickLinks h2{font-size:22px;letter-spacing:0;margin:8px 0 16px}
+#quickLinks>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px}
+#quickLinks a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;padding:clamp(14px,2.5vh,30px) 17px;background:white;border-radius:16px;box-shadow:0 4px 14px #162e5306;transition:box-shadow .2s,color .2s}
+#quickLinks a:hover{box-shadow:0 5px 18px #162e531a;color:#06c}
+#quickLinks a:after{content:"↗";color:#06c;background:#edf5ff;border-radius:50%;width:29px;line-height:29px;text-align:center;grid-area:1/2/3/3}
+#quickLinks small{color:#53657b;overflow-wrap:anywhere}
+#quickLinks b{font-size:15px;overflow-wrap:anywhere}
+@media(min-width:1000px) and (max-height:800px){#categories button{padding-block:4px}}
 </style></head>
 <body class="lock"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -3 -3 -3 1 7.9"/></filter></defs></svg>
 <header><nav><div class="brand"><span class="marks"><img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" alt="福州大学"><img src="https://xujun1212-fzu.github.io/assets/academic/hydraulic-institute-logo.webp" alt="福州大学液压与气动技术研究所"><img src="https://xujun1212-fzu.github.io/assets/academic/zhixiao-heavy-load-logo.webp" alt="福州智效重载科技有限公司"><span><img src="https://xujun1212-fzu.github.io/assets/academic/dynamic-hydraulics-fz-lab.webp" alt="流体动力与电液智能控制团队"></span></span>分布式重载电液角单元系统与控制·课题小组</div><button id="account">成员登录</button></nav><div class="today"><time id="todayDate"></time><time id="todayTime" title="北京时间"></time><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="天气数据来自 Open-Meteo">福州闽侯　<span id="todayWeather">获取中…</span></a></div></header>
@@ -291,10 +300,17 @@ body:not(.lock) .brand{font-size:16px}
 <h2>小组通知</h2><div id="posts"></div><button class="blue" id="older" hidden>加载更早的通知</button><output></output></dialog>
 <dialog id="writer"><button class="quit" type="button" aria-label="关闭发布窗口">×</button>
 <form><h2>发布通知</h2><label>标题<input name="subject" required maxlength="80" placeholder="填写通知标题"></label><label>正文（选填）<textarea name="body" maxlength="2000" rows="5" placeholder="补充时间、地点或其他说明"></textarea></label><small>发布后，所有已登录成员均可查看。</small><output></output><button class="pill">发布</button></form></dialog>
-<aside class="overview"><button id="edit"><span id="myface"></span><span id="myname"></span><small>个人设置</small></button><div id="categories" role="group" aria-label="功能分类"><button aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>全部功能</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 12l3 3 5-6"/></svg>任务跟进</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>知识与协作</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10"/></svg>设计与仿真</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V3h18v18zM3 11h9V3M15 21v-6h6"/></svg>实验室空间</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a7 6 0 0 0-14 0v2M13 7a4 4 0 1 0-8 0 4 4 0 0 0 8 0M17 4q6 4 0 7M18 14q4 1 4 7"/></svg>团队成员</button></div>
+<aside class="overview"><button id="edit"><span id="myface"></span><span id="myname"></span><small>个人设置</small></button><div id="categories" role="group" aria-label="功能分类"><button aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>全部功能</button><button id="quickTab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg>常用系统</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 12l3 3 5-6"/></svg>任务跟进</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>知识与协作</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10"/></svg>设计与仿真</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V3h18v18zM3 11h9V3M15 21v-6h6"/></svg>实验室空间</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a7 6 0 0 0-14 0v2M13 7a4 4 0 1 0-8 0 4 4 0 0 0 8 0M17 4q6 4 0 7M18 14q4 1 4 7"/></svg>团队成员</button></div>
 <div class="summary"><div><small id="date"></small><strong id="time"></strong></div><div><small>福州闽侯 · 今日天气</small><strong id="weather">获取中…</strong><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></div><div><small>今日访问</small><strong id="visits">—</strong></div><div><small>累计访问</small><strong id="totalVisits">—</strong></div></div>
 <div class="friends"><b id="who">在线小伙伴</b><div id="people"></div></div>
 <div id="tones" role="group" aria-label="工作栏颜色">配色<button title="深海蓝" aria-label="深海蓝" style="--tone:#214f91"></button><button title="松石绿" aria-label="松石绿" style="--tone:#11665e"></button><button title="暮光紫" aria-label="暮光紫" style="--tone:#604594"></button><button title="石墨灰" aria-label="石墨灰" style="--tone:#424c60"></button><button title="赤陶红" aria-label="赤陶红" style="--tone:#923e46"></button></div></aside>
+<section id="quickLinks" hidden><h2>常用系统</h2><div><a href="https://info22.fzu.edu.cn/" target="_blank" rel="noopener noreferrer"><b>福州大学信息门户</b><small>info22.fzu.edu.cn</small></a>
+<a href="https://mail.fzu.edu.cn/" target="_blank" rel="noopener noreferrer"><b>福州大学邮件系统</b><small>mail.fzu.edu.cn</small></a>
+<a href="http://oss.fzu.edu.cn/" target="_blank" rel="noopener noreferrer"><b>福州大学 OSS</b><small>oss.fzu.edu.cn</small></a>
+<a href="https://hydraulic-101.quickconnect.cn/" target="_blank" rel="noopener noreferrer"><b>Hydraulic-101 · QuickConnect</b><small>hydraulic-101.quickconnect.cn</small></a>
+<a href="https://cy.ncss.cn/" target="_blank" rel="noopener noreferrer"><b>全国大学生创业服务网</b><small>cy.ncss.cn</small></a>
+<a href="https://fjhnbc.hxrc.com/" target="_blank" rel="noopener noreferrer"><b>福建省海纳百川人才网</b><small>fjhnbc.hxrc.com</small></a>
+<a href="https://kx-base.cast.org.cn/tygzt/web-c/#/index" target="_blank" rel="noopener noreferrer"><b>智慧科协</b><small>kx-base.cast.org.cn</small></a></div></section>
 <section id="tasks" hidden>
 <div class="tasktop"><h2>任务概览</h2><a id="originApp" class="blue" target="_blank" rel="noreferrer">打开钉钉驾驶舱</a></div>
 <p id="captured"></p>
@@ -565,7 +581,9 @@ $('.grid').innerHTML=items.map(([name,desc,color,path],i)=>'<a class="tile" rel=
 $('.rig').href=urls[3]
 const categories=[...$('#categories').children], tones=[...$('#tones').children]
 const panels=[$('#tasks'),$('.grid'),$('.rig'),$('.chassis-banner'),$('.layout-banner'),$('.person')]
-categories.forEach((button,i)=>button.onclick=()=>{
+categories.forEach((button,index)=>button.onclick=()=>{
+ const i=[0,6,1,2,3,4,5][index]
+ $('#quickLinks').hidden=i!==6
  categories.forEach(b=>b.setAttribute('aria-pressed',b===button))
  panels.forEach((node,j)=>node.classList.toggle('excluded',!!i&&[1,2,3,3,4,5][j]!==i))
  $('#desk').dataset.category=i
