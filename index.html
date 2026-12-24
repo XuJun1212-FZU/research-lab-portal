@@ -488,6 +488,15 @@ async function copyNoticeLink(n){
  const url=noticeUrl(n.id)
  try{await navigator.clipboard.writeText(url);alert('通知链接已复制，可粘贴到微信或钉钉发送')}catch{prompt('请复制通知链接',url)}
 }
+async function downloadNoticeAttachment(n,index,button){
+ button.disabled=true
+ try{
+  const file=await api('attachment',{noticeId:n.id,attachmentIndex:index})
+  const blob=await (await fetch(file.data)).blob()
+  const url=URL.createObjectURL(blob),link=document.createElement('a')
+  link.href=url;link.download=file.name||'通知附件';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+ }catch(e){news.querySelector('output').textContent=e.message}finally{button.disabled=false}
+}
 function renderNotices(data,append=false){
  delta=data.now-Date.now()
  if(!append){posts.replaceChildren();updateLatest(data.list[0],data.now)}
@@ -507,9 +516,9 @@ function renderNotices(data,append=false){
   const share=document.createElement('button');share.type='button';share.textContent='分享';share.onclick=()=>shareNotice(n)
   const copy=document.createElement('button');copy.type='button';copy.textContent='复制微信/钉钉链接';copy.onclick=()=>copyNoticeLink(n)
   actions.append(share,copy)
-  if(n.attachment_data){
-   const link=document.createElement('a');link.href=n.attachment_data;link.download=n.attachment_name||'通知附件.pdf';link.textContent='下载 PDF 附件';actions.append(link)
-  }
+  if(Array.isArray(n.attachments))n.attachments.forEach((file,index)=>{
+   const link=document.createElement('button');link.type='button';link.textContent='下载附件'+(n.attachments.length>1?' '+(index+1):'')+'：'+(file.name||'通知附件');link.onclick=()=>downloadNoticeAttachment(n,index,link);actions.append(link)
+  })
   card.append(actions)
   const comments=document.createElement('section');comments.className='notice-comments'
   const commentTitle=document.createElement('strong');commentTitle.textContent='评论区'
