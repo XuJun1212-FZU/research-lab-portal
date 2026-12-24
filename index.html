@@ -291,7 +291,35 @@ body:not(.lock) .brand{font-size:16px}
 .siteIcon img{position:absolute;width:100%;height:100%;object-fit:contain;background:white}
 #quickLinks small{overflow-wrap:anywhere}#appViewer{min-height:0;flex:1;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 5px 20px #102c5112}#appViewer[hidden]{display:none}.appViewerHead{height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;border-bottom:1px solid #e7edf4;color:#203d67}.appViewerHead>div{display:flex;gap:8px;align-items:center}.appViewerHead a,.appViewerHead button{font-size:13px;color:#06c;padding:5px 10px;border-radius:14px;background:#edf5ff}.appViewerHead button{border:0;cursor:pointer}.appViewerHead button:hover,.appViewerHead a:hover{background:#dbeeff}.appViewerHead strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.appViewerHead+iframe{border:0;width:100%;flex:1;min-height:0;background:#f5f7fa}
 @media(min-width:1000px){#desk.viewer-open>#quickLinks,#desk.viewer-open>#tasks,#desk.viewer-open>#links,#desk.viewer-open>#systems{display:none!important}#desk.viewer-open>#appViewer{display:flex}}
-@media(max-width:999px){#appViewer{min-height:70vh}.appViewerHead{height:46px}}</style></head>
+@media(max-width:999px){#appViewer{min-height:70vh}.appViewerHead{height:46px}}
+#desk.viewer-open>#growthPanel{display:none!important}
+#growthPanel{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.growth-heading{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-radius:20px;background:linear-gradient(110deg,#18396d,#255fa0);color:white}
+#desk .growth-heading h2{font-size:28px;letter-spacing:0;margin:4px 0}
+.growth-heading small{font-size:11px;letter-spacing:2px;color:#b6d8ff}.growth-heading p{font-size:14px;color:#e2efff}
+#growthPanel button,#growthPanel select{border:1px solid #d4dfed;border-radius:9px;background:white;color:#254d7b;padding:7px 10px;font-size:14px;cursor:pointer}
+.growth-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.growth-controls strong{font-size:15px}
+#growthStatus{font-size:12px;color:#607187;margin:0}
+.growth-body{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.25fr);gap:18px;flex:1;min-height:0}
+#growthCalendar{background:white;border-radius:18px;padding:14px;align-self:start}
+.growth-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.growth-days>small{text-align:center;color:#65778e;padding:6px 0}
+#growthCalendar button{min-height:47px;border:0;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#f6f8fb}
+#growthCalendar button.has-growth{background:#dcecff;color:#075bac;font-weight:700}
+#growthCalendar button.today{outline:2px solid #287bce;outline-offset:-2px}
+#growthCalendar small{font-size:11px}
+.growth-year{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#growthEntries{overflow:auto;min-height:0;scrollbar-width:thin}
+#growthEntries details{background:white;border-radius:14px;margin-bottom:10px;padding:12px 16px}
+#growthEntries summary{cursor:pointer;font-weight:600;color:#234f83}
+#growthEntries article{border-top:1px solid #e9eef5;padding:14px 0;overflow-wrap:anywhere}
+#growthEntries article>a{font-size:15px;font-weight:600;color:#06c}
+#growthEntries article>small{display:block;font-size:12px;color:#67768b;margin:7px 0}
+#growthEntries p{font-size:14px;line-height:1.8;white-space:pre-wrap}
+.growth-empty{padding:20px;color:#67768b}
+@media(max-width:1000px){.growth-body{display:flex;flex-direction:column}.growth-heading{padding:16px}#growthPanel{min-height:65vh}.growth-controls{gap:5px}}
+#myTaskList .task-detail{display:block;font-size:11px;line-height:1.6;color:#765f48;margin-top:4px;overflow-wrap:anywhere}.growth-body:has(#growthCalendar[hidden]){grid-template-columns:1fr}
+</style></head>
 <body class="lock"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -3 -3 -3 1 7.9"/></filter></defs></svg>
 <header><nav><div class="brand"><span class="marks"><img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" alt="福州大学"><img src="https://xujun1212-fzu.github.io/assets/academic/hydraulic-institute-logo.webp" alt="福州大学液压与气动技术研究所"><img src="https://xujun1212-fzu.github.io/assets/academic/zhixiao-heavy-load-logo.webp" alt="福州智效重载科技有限公司"><span><img src="https://xujun1212-fzu.github.io/assets/academic/dynamic-hydraulics-fz-lab.webp" alt="流体动力与电液智能控制团队"></span></span>分布式重载电液角单元系统与控制·课题小组</div><button id="account">成员登录</button></nav><div class="today"><time id="todayDate"></time><time id="todayTime" title="北京时间"></time><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="天气数据来自 Open-Meteo">福州闽侯　<span id="todayWeather">获取中…</span></a></div></header>
 <main id="cover"><h1><span>没有一辆多轴车不肩负使命，</span><span>它为工程而来，为国家而行！</span></h1><button class="pill" id="enter">科研小组门户登录</button><section id="glass" aria-label="任务概览">
@@ -307,11 +335,11 @@ body:not(.lock) .brand{font-size:16px}
 <h2>小组通知</h2><div id="posts"></div><button class="blue" id="older" hidden>加载更早的通知</button><output></output></dialog>
 <dialog id="writer"><button class="quit" type="button" aria-label="关闭发布窗口">×</button>
 <form><h2>发布通知</h2><label>标题<input name="subject" required maxlength="80" placeholder="填写通知标题"></label><label>正文（选填）<textarea name="body" maxlength="2000" rows="5" placeholder="补充时间、地点或其他说明"></textarea></label><label>发布人<input name="publisher" maxlength="40" required placeholder="默认使用当前账号用户名"></label><label>附件（可选）<input name="attachment" type="file" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.rar,.7z,.txt"></label><small>发布后，所有已登录成员均可查看，支持照片、PDF、Word、Excel、PPT、压缩包等常见文件。</small><output></output><button class="pill">发布</button></form></dialog>
-<aside class="overview"><button id="edit"><span id="myface"></span><span id="myname"></span><small>个人设置</small></button><div id="categories" role="group" aria-label="功能分类"><button aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>全部功能</button><button id="quickTab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg>常用系统</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 12l3 3 5-6"/></svg>任务跟进</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>知识与协作</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10"/></svg>设计与仿真</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V3h18v18zM3 11h9V3M15 21v-6h6"/></svg>实验室空间</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a7 6 0 0 0-14 0v2M13 7a4 4 0 1 0-8 0 4 4 0 0 0 8 0M17 4q6 4 0 7M18 14q4 1 4 7"/></svg>团队成员</button></div>
+<aside class="overview"><button id="edit"><span id="myface"></span><span id="myname"></span><small>个人设置</small></button><div id="categories" role="group" aria-label="功能分类"><button aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>全部功能</button><button id="growthTab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v17H4zM4 9h16M8 2v5M16 2v5M8 15l3 3 5-6"/></svg>我的每日成长</button><button id="quickTab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg>常用系统</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 12l3 3 5-6"/></svg>任务跟进</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>知识与协作</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10"/></svg>设计与仿真</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V3h18v18zM3 11h9V3M15 21v-6h6"/></svg>实验室空间</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a7 6 0 0 0-14 0v2M13 7a4 4 0 1 0-8 0 4 4 0 0 0 8 0M17 4q6 4 0 7M18 14q4 1 4 7"/></svg>团队成员</button></div>
 <div class="summary"><div><small id="date"></small><strong id="time"></strong></div><div><small>福州闽侯 · 今日天气</small><strong id="weather">获取中…</strong><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></div><div><small>今日访问</small><strong id="visits">—</strong></div><div><small>累计访问</small><strong id="totalVisits">—</strong></div></div>
 <div class="friends"><b id="who">近 7 天在线</b><div id="people"></div></div>
 <div id="tones" role="group" aria-label="工作栏颜色">配色<button title="深海蓝" aria-label="深海蓝" style="--tone:#214f91"></button><button title="松石绿" aria-label="松石绿" style="--tone:#11665e"></button><button title="暮光紫" aria-label="暮光紫" style="--tone:#604594"></button><button title="石墨灰" aria-label="石墨灰" style="--tone:#424c60"></button><button title="赤陶红" aria-label="赤陶红" style="--tone:#923e46"></button></div></aside>
-<section id="quickLinks" hidden><h2>常用系统</h2><div><a href="https://info22.fzu.edu.cn/" target="_blank" rel="noopener noreferrer"><span class="siteIcon">福<img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true"></span><b>福州大学信息门户</b><small>info22.fzu.edu.cn</small></a>
+<section id="growthPanel" hidden><div class="growth-heading"><div><small>MY DAILY GROWTH</small><h2>我的每日成长</h2><p id="growthSummary">每一步积累，都值得记录</p></div><button id="growthRefresh">刷新</button></div><div class="growth-controls"><select id="growthYear" aria-label="年份"></select><select id="growthMode" aria-label="查看范围"><option value="year">全年</option><option value="month" selected>每月</option><option value="week">每周</option><option value="day">每日</option></select><button id="growthPrev" aria-label="上一时段">‹</button><strong id="growthPeriod"></strong><button id="growthNext" aria-label="下一时段">›</button><button id="growthToday">今天</button><button id="growthUnknown">日期待确认</button></div><p id="growthStatus" role="status"></p><div class="growth-body"><div id="growthCalendar"></div><div id="growthEntries"></div></div></section><section id="quickLinks" hidden><h2>常用系统</h2><div><a href="https://info22.fzu.edu.cn/" target="_blank" rel="noopener noreferrer"><span class="siteIcon">福<img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true"></span><b>福州大学信息门户</b><small>info22.fzu.edu.cn</small></a>
 <a href="https://mail.fzu.edu.cn/" target="_blank" rel="noopener noreferrer"><span class="siteIcon">邮<img src="https://mail.fzu.edu.cn/favicon.ico" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true"></span><b>福州大学邮件系统</b><small>mail.fzu.edu.cn</small></a>
 <a href="http://oss.fzu.edu.cn/" target="_blank" rel="noopener noreferrer"><span class="siteIcon">云<img src="https://oss.fzu.edu.cn/logo.png" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true"></span><b>福州大学 OSS</b><small>oss.fzu.edu.cn</small></a>
 <a href="https://hydraulic-101.quickconnect.cn/" target="_blank" rel="noopener noreferrer"><span class="siteIcon">Q<img src="https://hydraulic-101.quickconnect.cn/favicon.8f5fa591b187b2297da55b6023f86d0f.ico" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true"></span><b>Hydraulic-101 · QuickConnect</b><small>hydraulic-101.quickconnect.cn</small></a>
@@ -364,7 +392,7 @@ function personalTasks(rows=personalRows){
  const person=(me.taskOwner||me.name).replace(/\s*博士$/u,'')
  const known=personalOwners.some(n=>normalize(n)===normalize(person))
  if(!known&&!me.taskOwner){note.textContent='请在个人设置中将用户名改为钉钉负责人姓名，系统会自动匹配并显示你的任务。';box.classList.remove('has-tasks');return}
- const mine=rows.filter(r=>r[1].split('、').some(n=>normalize(n)===normalize(person))).sort((a,b)=>(a[2]||'9999').localeCompare(b[2]||'9999'))
+ const mine=rows.filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r[2])&&Number.isFinite(Date.parse(r[2]))&&r[1].split('、').some(n=>normalize(n)===normalize(person))).sort((a,b)=>(a[2]||'9999').localeCompare(b[2]||'9999'))
  box.classList.toggle('has-tasks',mine.length>0)
  const late=mine.filter(r=>r[4].includes('延期')).length
  if(mine.length){
@@ -372,12 +400,16 @@ function personalTasks(rows=personalRows){
   note.append(document.createTextNode((me.taskOwner||person)+'，你有 '))
   const count=document.createElement('strong');count.className='task-count';count.textContent=mine.length
   note.append(count,document.createTextNode(' 项待跟进任务'+(late?'，其中 '+late+' 项已延期':'')+'。'))
- }else note.textContent=(me.taskOwner||person)+'，当前同步列表中暂无你负责的待办任务。'
+ }else note.textContent=(me.taskOwner||person)+'，当前暂无你负责且已明确排期的待办任务。'
  for(const r of mine){
   const item=document.createElement('article'),name=document.createElement('strong'),meta=document.createElement('span')
   name.textContent=r[0]
   meta.textContent=(r[2]?'截止 '+r[2]:'截止日期待安排')+' · '+r[3]+' · '+r[4]
   item.append(name,meta)
+  const parent=document.createElement('small'),taskId=document.createElement('small')
+  parent.className='task-detail';parent.textContent='父任务：'+(r[6]||'无（顶层任务）')
+  taskId.className='task-detail';taskId.textContent='任务 ID：'+(r[7]||'待同步')
+  item.append(parent,taskId)
   if(r[5]){
    const link=document.createElement('a')
    link.className='task-link';link.href=r[5];link.target='_blank';link.rel='noopener noreferrer';link.textContent='点击查看钉钉任务清单'
@@ -479,6 +511,73 @@ $('#desk').addEventListener('click',event=>{
  if(!link||link.id==='appExternal'||link.closest('#appViewer'))return
  event.preventDefault();showAppInPortal(link)
 })
+
+let growthRows=[],growthLoaded=false,growthMode='month',growthDate=new Date(),growthPending=false
+const localDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')
+function growthElement(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+function growthRender(){
+ const year=growthDate.getFullYear(),month=growthDate.getMonth(),day=localDay(growthDate)
+ const dated=growthRows.filter(r=>r.date),undated=growthRows.filter(r=>!r.date)
+ $('#growthSummary').textContent=(me.taskOwner||me.name)+' · '+growthRows.length+' 条记录 · '+new Set(dated.map(r=>r.date)).size+' 个记录日'
+ $('#growthPeriod').textContent=growthPending?'日期待确认':growthMode==='year'?year+' 年':growthMode==='month'?year+' 年 '+(month+1)+' 月':day+(growthMode==='week'?' 所在周':'')
+ $('#growthUnknown').textContent='日期待确认 '+undated.length
+ const cal=$('#growthCalendar'),list=$('#growthEntries');cal.replaceChildren();list.replaceChildren()
+ let selected=dated
+ const weekStart=new Date(year,month,growthDate.getDate()-(growthDate.getDay()+6)%7),weekEnd=new Date(weekStart);weekEnd.setDate(weekEnd.getDate()+7)
+ if(growthPending)selected=undated
+ else if(growthMode==='year')selected=dated.filter(r=>r.date.startsWith(year+'-'))
+ else if(growthMode==='month')selected=dated.filter(r=>r.date.startsWith(day.slice(0,7)))
+ else if(growthMode==='week')selected=dated.filter(r=>r.date>=localDay(weekStart)&&r.date<localDay(weekEnd))
+ else selected=dated.filter(r=>r.date===day)
+ cal.hidden=growthPending
+ function dateButton(d){
+ const iso=localDay(d),count=dated.filter(r=>r.date===iso).length,b=growthElement('button',String(d.getDate()),count?'has-growth':'')
+ b.type='button';b.title=iso+' · '+count+' 条';if(iso===localDay(new Date()))b.classList.add('today')
+ if(count)b.append(growthElement('small',count+' 条'))
+ b.onclick=()=>{growthDate=d;growthMode='day';$('#growthMode').value='day';growthRender()}
+ return b
+ }
+ if(!growthPending&&growthMode==='year'){
+ cal.className='growth-year'
+ for(let m=0;m<12;m++){let b=growthElement('button',(m+1)+'月'),prefix=year+'-'+String(m+1).padStart(2,'0');b.append(growthElement('strong',dated.filter(r=>r.date.startsWith(prefix)).length+' 条'));b.onclick=()=>{growthDate=new Date(year,m,1);growthMode='month';$('#growthMode').value='month';growthRender()};cal.append(b)}
+ }else if(!growthPending){
+ cal.className='growth-days'
+ '一二三四五六日'.split('').forEach(t=>cal.append(growthElement('small',t)))
+ const start=growthMode==='week'?weekStart:new Date(year,month,1)
+ const count=growthMode==='week'?7:new Date(year,month+1,0).getDate()
+ if(growthMode!=='week')for(let i=0;i<(start.getDay()+6)%7;i++)cal.append(growthElement('span',''))
+ for(let i=0;i<count;i++)cal.append(dateButton(new Date(start.getFullYear(),start.getMonth(),start.getDate()+i)))
+ }
+ if(!selected.length)list.append(growthElement('p',growthPending?'没有待确认日期的记录':'本时段暂无记录，可切换时间或查看“日期待确认”。','growth-empty'))
+ const groups=new Map
+ for(const r of [...selected].sort((a,b)=>b.date.localeCompare(a.date))){let key=r.date||'日期待确认';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)}
+ for(const [date,items] of groups){
+ const group=growthElement('details');group.open=growthMode!=='year'&&growthMode!=='month'||groups.size<6
+ group.append(growthElement('summary',date+' · '+items.length+' 条'))
+ for(const r of items){
+ const card=growthElement('article'),title=growthElement('a',r.title);title.href=r.url;title.target='_blank';title.rel='noopener noreferrer'
+ card.append(title,growthElement('small',r.owners.join('、')+' · '+(r.status||'状态未提供')),growthElement('p',r.content));group.append(card)
+ }list.append(group)
+ }
+}
+async function loadGrowth(){
+ if(!token)return
+ $('#growthStatus').textContent='正在读取个人成长记录…'
+ try{const d=await api('growth');growthRows=d.records||[];if(!growthLoaded&&growthRows.length&&!growthRows.some(r=>r.date))growthPending=true;growthLoaded=true
+ $('#growthStatus').textContent=d.ready?'同步于 '+new Date(d.stamp).toLocaleString('zh-CN')+' · 日期控件未返回值的记录列入待确认':'等待知识库首次同步'
+ growthRender()
+ }catch(e){$('#growthStatus').textContent=e.message}
+}
+$('#growthMode').onchange=e=>{growthMode=e.target.value;growthPending=false;growthRender()}
+$('#growthPrev').onclick=()=>growthMove(-1)
+$('#growthNext').onclick=()=>growthMove(1)
+function growthMove(n){growthPending=false;if(growthMode==='year')growthDate.setFullYear(growthDate.getFullYear()+n);else if(growthMode==='month')growthDate=new Date(growthDate.getFullYear(),growthDate.getMonth()+n,1);else growthDate.setDate(growthDate.getDate()+n*(growthMode==='week'?7:1));growthRender()}
+$('#growthToday').onclick=()=>{growthPending=false;growthDate=new Date();growthRender()}
+$('#growthUnknown').onclick=()=>{growthPending=true;growthRender()}
+$('#growthRefresh').onclick=loadGrowth
+$('#growthYear').onchange=e=>{growthDate=new Date(Number(e.target.value),growthDate.getMonth(),1);growthPending=false;growthRender()}
+for(let y=new Date().getFullYear()+1;y>=2020;y--){let o=new Option(y+'年',y);o.selected=y===new Date().getFullYear();$('#growthYear').add(o)}
+
 const news=$('#news'),writer=$('#writer'),postForm=writer.querySelector('form'),posts=$('#posts'),headline=$('#headline')
 let delta=0,cursor,latestID
 function flag(el,stamp){
@@ -663,7 +762,10 @@ $('.rig').href=urls[3]
 const categories=[...$('#categories').children], tones=[...$('#tones').children]
 const panels=[$('#tasks'),$('.grid'),$('.rig'),$('.chassis-banner'),$('.layout-banner'),$('.person')]
 categories.forEach((button,index)=>button.onclick=()=>{
- const i=[0,6,1,2,3,4,5][index]
+ const i=[0,7,6,1,2,3,4,5][index]
+ $('#appClose').click()
+ $('#growthPanel').hidden=i!==7
+ if(i===7)loadGrowth()
  $('#quickLinks').hidden=i!==6
  categories.forEach(b=>b.setAttribute('aria-pressed',b===button))
  panels.forEach((node,j)=>node.classList.toggle('excluded',!!i&&[1,2,3,3,4,5][j]!==i))
