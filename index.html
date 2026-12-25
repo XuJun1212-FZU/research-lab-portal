@@ -432,16 +432,20 @@ function taskBoard(urls){
  $('#captured').textContent='钉钉数据快照 · '+d.stamp+' · 最新数据请查看钉钉原始看板'
  $('#running').textContent=d.active;$('#total').textContent=d.total;$('#risk').textContent=d.risk
  const filter=$('#owner')
+ const head=$('#taskRows').closest('table').tHead.rows[0]
+ if(head.cells.length===5){const cell=document.createElement('th');cell.textContent='父任务 / 任务 ID';head.append(cell)}
  filter.add(new Option('全部负责人',''))
  for(const name of new Set(d.rows.map(row=>row[1])))filter.add(new Option(name,name))
  function render(){
- const rows=d.rows.filter(row=>!filter.value||row[1]===filter.value)
+ const scheduled=d.rows.filter(row=>/^\d{4}-\d{2}-\d{2}$/.test(row[2])&&Number.isFinite(Date.parse(row[2]))&&!/已完成/.test(row[4]))
+ const rows=scheduled.filter(row=>!filter.value||row[1]===filter.value)
  $('#listTitle').textContent='进行中任务列表 · '+rows.length+' 条'
- $('#scope').textContent='源表列表筛选出 '+d.rows.length+' 条记录，驾驶舱“进行中任务”指标为 '+d.active+' 项，两者分别展示。'
+ $('#scope').textContent='仅显示已明确排期且尚未完成的任务，共 '+scheduled.length+' 条；未排期和已完成任务已隐藏。'
  $('#taskRows').replaceChildren()
  for(const row of rows){
  const tr=$('#taskRows').insertRow()
  for(const value of row.slice(0,5)){const td=tr.insertCell();td.textContent=value||'—';if(value==='已延期')td.className='late'}
+ const detail=tr.insertCell();detail.textContent='父任务：'+(row[6]||'无（顶层任务）')+'\n任务 ID：'+(row[7]||'待同步');detail.style.whiteSpace='pre-line'
  }
  }
  if(Array.from(filter.options).some(o=>o.value===previous))filter.value=previous
@@ -453,9 +457,10 @@ function taskBoard(urls){
  const fill=line.querySelector('em');fill.style.width=(100*value/Math.max(max,1))+'%';if(color)fill.style.background=color
  $(parent).append(line)
  }
- for(const stage of new Set(d.rows.map(r=>r[4])))bar('#stages',stage,d.rows.filter(r=>r[4]===stage).length,d.rows.length,stage==='已延期'?'#df5050':'#e5a32d')
+ const scheduledRows=d.rows.filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r[2])&&Number.isFinite(Date.parse(r[2]))&&!/已完成/.test(r[4]))
+ for(const stage of new Set(scheduledRows.map(r=>r[4])))bar('#stages',stage,scheduledRows.filter(r=>r[4]===stage).length,scheduledRows.length,stage==='已延期'?'#df5050':'#e5a32d')
  for(const [name] of d.owners){
- const mine=d.rows.filter(r=>r[1]===name)
+ const mine=scheduledRows.filter(r=>r[1]===name)
  if(!mine.length)continue
  const line=document.createElement('div');line.className='barline'
  const label=document.createElement('span');label.textContent=name
@@ -556,7 +561,7 @@ function growthRender(){
  group.append(growthElement('summary',date+' · '+items.length+' 条'))
  for(const r of items){
  const card=growthElement('article'),title=growthElement('a',r.title);title.href=r.url;title.target='_blank';title.rel='noopener noreferrer'
- card.append(title,growthElement('small',r.owners.join('、')+' · '+(r.status||'状态未提供')),growthElement('p',r.content));group.append(card)
+ card.append(title,growthElement('small',r.owners.join('、')+' · '+(r.status||'状态未提供')+(r.dateSource==='unknown'?' · 日期待确认':'')),growthElement('p',r.content));group.append(card)
  }list.append(group)
  }
 }
@@ -564,7 +569,7 @@ async function loadGrowth(){
  if(!token)return
  $('#growthStatus').textContent='正在读取个人成长记录…'
  try{const d=await api('growth');growthRows=d.records||[];if(!growthLoaded&&growthRows.length&&!growthRows.some(r=>r.date))growthPending=true;growthLoaded=true
- $('#growthStatus').textContent=d.ready?'同步于 '+new Date(d.stamp).toLocaleString('zh-CN')+' · 日期控件未返回值的记录列入待确认':'等待知识库首次同步'
+ $('#growthStatus').textContent=d.ready?'同步于 '+new Date(d.stamp).toLocaleString('zh-CN')+' · 已读取钉钉表格“更新时间”列':'等待知识库首次同步'
  growthRender()
  }catch(e){$('#growthStatus').textContent=e.message}
 }
@@ -830,3 +835,4 @@ async function coverPresence(){
 }
 coverPresence();setInterval(coverPresence,45000);document.addEventListener('visibilitychange',coverPresence)
 </script></body></html>
+
