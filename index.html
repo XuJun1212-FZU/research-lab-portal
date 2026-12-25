@@ -188,7 +188,7 @@ body:not(.lock) nav{width:100%;padding-inline:clamp(12px,2vw,40px)}
 .overview #time{font-size:26px;letter-spacing:1px}
 .overview .summary a{float:right;margin-top:-20px;font-size:10px}
 .overview #weather{padding-right:62px;font-size:14px}
-.overview .friends{min-height:54px;overflow:auto;scrollbar-width:thin}
+.overview .friends{min-height:54px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}.overview .friends::-webkit-scrollbar,.overview::-webkit-scrollbar{width:6px;height:6px}.overview .friends::-webkit-scrollbar-track,.overview::-webkit-scrollbar-track{background:transparent;border:0}.overview .friends::-webkit-scrollbar-thumb,.overview::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border:0;border-radius:999px}.overview .friends::-webkit-scrollbar-thumb:hover,.overview::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28)}
 .overview #people{display:grid;gap:7px;margin-top:6px}
 .overview .friend{font-size:13px;gap:7px}
 .overview .friend div{flex:1}
@@ -764,16 +764,19 @@ login.onsubmit=async e=>{
  modal.close()
 $('.grid').innerHTML=items.map(([name,desc,color,path],i)=>'<a class="tile" rel="noopener noreferrer" target="_blank" href="'+urls[i]+'"><svg viewBox="0 0 52 52" stroke-linejoin="round" stroke-linecap="round"><rect width="52" height="52" rx="15" fill="'+color+'"/><path d="'+path+'" stroke="white" stroke-width="2.4" fill="none"/></svg><h3>'+name+'</h3><p>'+desc+'</p></a>').join('')
 $('.rig').href=urls[3]
+const designCategory=$('#categories').children[5]
+const labCategory=$('#categories').children[6]
+if(designCategory&&labCategory){designCategory.lastChild.nodeValue='自研虚拟系统';labCategory.remove()}
 const categories=[...$('#categories').children], tones=[...$('#tones').children]
 const panels=[$('#tasks'),$('.grid'),$('.rig'),$('.chassis-banner'),$('.layout-banner'),$('.person')]
 categories.forEach((button,index)=>button.onclick=()=>{
- const i=[0,7,6,1,2,3,4,5][index]
+ const i=[0,7,6,1,2,3,5][index]
  $('#appClose').click()
  $('#growthPanel').hidden=i!==7
  if(i===7)loadGrowth()
  $('#quickLinks').hidden=i!==6
  categories.forEach(b=>b.setAttribute('aria-pressed',b===button))
- panels.forEach((node,j)=>node.classList.toggle('excluded',!!i&&[1,2,3,3,4,5][j]!==i))
+ panels.forEach((node,j)=>node.classList.toggle('excluded',!!i&&[1,2,3,3,3,5][j]!==i))
  $('#desk').dataset.category=i
 })
 const prefKey='lab-sidebar:'+login.elements[0].value.trim()
