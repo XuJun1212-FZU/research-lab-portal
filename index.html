@@ -834,7 +834,9 @@ $('.grid').innerHTML=items.map(([name,desc,color,path],i)=>'<a class="tile" rel=
 $('.rig').href=urls[3]
 const designCategory=$('#categories').children[5]
 const labCategory=$('#categories').children[6]
-if(designCategory&&labCategory){designCategory.lastChild.nodeValue='自研虚拟系统';labCategory.remove()}
+if(designCategory&&labCategory)labCategory.remove()
+const categoryLabels=['门户首页','每日成长','外部系统','任务追踪','知识协同','自研系统','团队之家']
+;[...$('#categories').children].forEach((button,i)=>{const text=button.lastChild;if(text&&text.nodeType===Node.TEXT_NODE)text.nodeValue=categoryLabels[i]})
 const categories=[...$('#categories').children], tones=[...$('#tones').children]
 const panels=[$('#tasks'),$('.grid'),$('.rig'),$('.chassis-banner'),$('.layout-banner'),$('.person')]
 categories.forEach((button,index)=>button.onclick=()=>{
