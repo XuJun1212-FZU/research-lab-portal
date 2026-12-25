@@ -518,10 +518,16 @@ $('#desk').addEventListener('click',event=>{
  event.preventDefault();showAppInPortal(link)
 })
 
-let growthRows=[],growthLoaded=false,growthMode='month',growthDate=new Date(),growthPending=false
+let growthRows=[],growthLoaded=false,growthMode='month',growthDate=new Date(),growthPending=false,growthSource='growth'
 const localDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')
 function growthElement(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+function ensureGrowthSource(){
+ if($('#growthSource'))return
+ const select=document.createElement('select');select.id='growthSource';select.setAttribute('aria-label','成长内容类型');select.append(new Option('更新日志','growth'),new Option('半月志','halfmonth'));$('#growthYear').before(select)
+ select.onchange=()=>{growthSource=select.value;growthPending=false;growthRender()}
+}
 function growthRender(){
+ if(growthSource==='halfmonth'){halfmonthCalendarRender();return}
  const year=growthDate.getFullYear(),month=growthDate.getMonth(),day=localDay(growthDate)
  const dated=growthRows.filter(r=>r.date),undated=growthRows.filter(r=>!r.date)
  $('#growthSummary').textContent=(me.taskOwner||me.name)+' · '+growthRows.length+' 条记录 · '+new Set(dated.map(r=>r.date)).size+' 个记录日'
@@ -566,10 +572,36 @@ function growthRender(){
  }list.append(group)
  }
 }
+function halfmonthCalendarRender(){
+ ensureGrowthSource();$('#growthSource').value='halfmonth'
+ const year=growthDate.getFullYear(),month=growthDate.getMonth(),day=localDay(growthDate)
+ const dated=halfmonthRows.filter(r=>r.date),undated=halfmonthRows.filter(r=>!r.date)
+ $('#growthSummary').textContent=(me.taskOwner||me.name)+' · 半月志 · '+halfmonthRows.length+' 条记录 · '+new Set(dated.map(r=>r.date)).size+' 个记录日'
+ $('#growthPeriod').textContent=growthPending?'日期待确认':growthMode==='year'?year+' 年':growthMode==='month'?year+' 年 '+(month+1)+' 月':day+(growthMode==='week'?' 所在周':'')
+ $('#growthUnknown').textContent='日期待确认 '+undated.length
+ const cal=$('#growthCalendar'),list=$('#growthEntries');cal.replaceChildren();list.replaceChildren()
+ let selected=dated
+ const weekStart=new Date(year,month,growthDate.getDate()-(growthDate.getDay()+6)%7),weekEnd=new Date(weekStart);weekEnd.setDate(weekEnd.getDate()+7)
+ if(growthPending)selected=undated
+ else if(growthMode==='year')selected=dated.filter(r=>r.date.startsWith(year+'-'))
+ else if(growthMode==='month')selected=dated.filter(r=>r.date.startsWith(day.slice(0,7)))
+ else if(growthMode==='week')selected=dated.filter(r=>r.date>=localDay(weekStart)&&r.date<localDay(weekEnd))
+ else selected=dated.filter(r=>r.date===day)
+ cal.hidden=growthPending
+ function dateButton(d){const iso=localDay(d),count=dated.filter(r=>r.date===iso).length,b=growthElement('button',String(d.getDate()),count?'has-growth':'');b.type='button';b.title=iso+' · '+count+' 条';if(iso===localDay(new Date()))b.classList.add('today');if(count)b.append(growthElement('small',count+' 条'));b.onclick=()=>{growthDate=d;growthMode='day';$('#growthMode').value='day';growthRender()};return b}
+ if(!growthPending&&growthMode==='year'){
+  cal.className='growth-year';for(let m=0;m<12;m++){const b=growthElement('button',(m+1)+'月'),prefix=year+'-'+String(m+1).padStart(2,'0');b.append(growthElement('strong',dated.filter(r=>r.date.startsWith(prefix)).length+' 条'));b.onclick=()=>{growthDate=new Date(year,m,1);growthMode='month';$('#growthMode').value='month';growthRender()};cal.append(b)}
+ }else if(!growthPending){
+  cal.className='growth-days';'一二三四五六日'.split('').forEach(t=>cal.append(growthElement('small',t)));const start=growthMode==='week'?weekStart:new Date(year,month,1),count=growthMode==='week'?7:new Date(year,month+1,0).getDate();if(growthMode!=='week')for(let i=0;i<(start.getDay()+6)%7;i++)cal.append(growthElement('span',''));for(let i=0;i<count;i++)cal.append(dateButton(new Date(start.getFullYear(),start.getMonth(),start.getDate()+i)))
+ }
+ if(!selected.length)list.append(growthElement('p',growthPending?'没有待确认日期的半月志':'本时段暂无半月志，可切换时间或查看“日期待确认”。','growth-empty'))
+ const groups=new Map;for(const r of [...selected].sort((a,b)=>(b.date||'').localeCompare(a.date||''))){const key=r.date||'日期待确认';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)}
+ for(const [date,items] of groups){const group=growthElement('details');group.open=growthMode!=='year'&&growthMode!=='month'||groups.size<6;group.append(growthElement('summary',date+' · '+items.length+' 条'));for(const r of items){const card=growthElement('article');if(r.work){card.append(growthElement('h4','本半月完成工作'),growthElement('p',r.work))}if(r.reflection){card.append(growthElement('h4','成长心得与反思'),growthElement('p',r.reflection))}if(r.url){const a=growthElement('a','打开钉钉半月志');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';card.append(a)}group.append(card)}list.append(group)}
+}
 let halfmonthRows=[],halfmonthLoaded=false
 function ensureHalfmonthPanel(){
  if($('#halfmonthPanel'))return
- const panel=document.createElement('section');panel.id='halfmonthPanel';panel.className='halfmonth-panel'
+ const panel=document.createElement('section');panel.id='halfmonthPanel';panel.className='halfmonth-panel';panel.hidden=true
  const head=document.createElement('div');head.className='halfmonth-heading'
  const title=document.createElement('div');const eyebrow=growthElement('small','HALF-MONTH NOTES');const h=growthElement('h3','半月志');const summary=growthElement('p','记录每半个月的工作与成长');summary.id='halfmonthSummary';title.append(eyebrow,h,summary)
  const refresh=growthElement('button','刷新');refresh.type='button';refresh.id='halfmonthRefresh';head.append(title,refresh)
@@ -578,6 +610,7 @@ function ensureHalfmonthPanel(){
  panel.append(head,status,list);$('#growthPanel').append(panel);refresh.onclick=loadHalfmonth
 }
 function halfmonthRender(){
+ if(growthSource==='halfmonth'){halfmonthCalendarRender();return}
  const list=$('#halfmonthEntries');if(!list)return;list.replaceChildren()
  const person=me?.taskOwner||me?.name||'当前账号';$('#halfmonthSummary').textContent=person+' · '+halfmonthRows.length+' 条半月志'
  if(!halfmonthRows.length){list.append(growthElement('p','暂无匹配当前账号的半月志记录。','growth-empty'));return}
@@ -600,7 +633,7 @@ async function loadHalfmonth(){
 }
 async function loadGrowth(){
  if(!token)return
- ensureHalfmonthPanel()
+ ensureHalfmonthPanel();ensureGrowthSource()
  $('#growthStatus').textContent='正在读取个人成长记录…'
  try{const d=await api('growth');growthRows=d.records||[];if(!growthLoaded&&growthRows.length&&!growthRows.some(r=>r.date))growthPending=true;growthLoaded=true
  $('#growthStatus').textContent=d.ready?'同步于 '+new Date(d.stamp).toLocaleString('zh-CN')+' · 已读取钉钉表格“更新时间”列':'等待知识库首次同步'
