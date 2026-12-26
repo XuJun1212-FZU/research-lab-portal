@@ -340,8 +340,9 @@ body:not(.lock) .brand{font-size:16px}
 #resultsList{overflow:auto;scrollbar-width:thin;flex:1;min-height:0}
 #resultsList details{border-top:1px solid #e0eaf3;padding:12px 4px;overflow-wrap:anywhere}
 #resultsList summary{cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:5px 12px;align-items:start;list-style:none;font-size:15px;line-height:1.55;font-weight:600}
-#resultsList summary:after{content:'＋';grid-area:1/3;color:#577da0}
-#resultsList details[open] summary:after{content:'－'}
+#resultsList summary:after{content:'查看详情';grid-area:1/3;color:#205f9f;font-size:12px;white-space:nowrap}
+#resultsList details[open] summary:after{content:'收起详情'}
+#resultsList h3{font-size:16px;margin:10px 0;padding:6px 12px;border-left:4px solid var(--ink);color:var(--ink);background:linear-gradient(90deg,var(--tint),transparent);border-radius:4px}
 #resultsList summary span{font-size:12px;border-radius:6px;padding:3px 8px;background:var(--tint);color:var(--ink)}
 #resultsList summary small{grid-column:2;font-weight:400}
 #resultsList dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;background:#f6f9fd;border-radius:12px;padding:14px;font-size:14px;line-height:1.6;margin:10px 0}
@@ -409,6 +410,8 @@ body:not(.lock) .brand{font-size:16px}
  <div class="resultsTop">
   <button id="resultsAll" aria-pressed="true">全部成果</button>
   <button id="resultsPending" hidden>待补名称</button>
+  <button id="resultCompact" aria-pressed="true">简洁列表</button>
+  <button id="resultDetailed" aria-pressed="false">分类详情</button>
   <small id="resultsMatch" aria-live="polite"></small>
   <input type="search" id="resultsSearch" placeholder="搜索名称、人员、年份" aria-label="搜索成果">
  </div>
@@ -570,7 +573,16 @@ const resultsColors=[
  ['#e4efff','#235a9b'],['#dcf4f1','#126664'],['#efebfc','#65519b'],
  ['#e6f1fa','#2b6387'],['#e5f3e8','#346d49'],['#fff1db','#8a5714'],['#fbeaf1','#924869']
 ]
-let resultItems=[],resultFilter='all',resultsBusy=false
+let resultItems=[],resultFilter='all',resultsBusy=false,resultDetailed=false
+function resultMode(detailed){
+ resultDetailed=detailed
+ $('#resultCompact').setAttribute('aria-pressed',!detailed)
+ $('#resultDetailed').setAttribute('aria-pressed',detailed)
+ $('#resultsList').replaceChildren()
+ renderResultList()
+}
+$('#resultCompact').onclick=()=>resultMode(false)
+$('#resultDetailed').onclick=()=>resultMode(true)
 function resultColor(node,index){
  const [tint,ink]=resultsColors[index%resultsColors.length]
  node.style.setProperty('--tint',tint)
@@ -595,10 +607,17 @@ function renderResultList(){
  const expanded=new Set([...list.querySelectorAll('details[open]')].map(node=>node.dataset.key))
  const fragment=document.createDocumentFragment()
  if(!matches.length)fragment.append(growthElement('p',query?'没有匹配的成果，请更换关键词。':'暂无记录','growth-empty'))
+ let last=-1
  for(const item of matches){
+  if(resultDetailed&&last!==item.index){
+   last=item.index
+   const heading=growthElement('h3',item.category+' · '+matches.filter(m=>m.index===last).length+' 条')
+   resultColor(heading,item.index)
+   fragment.append(heading)
+  }
   const entry=document.createElement('details')
   entry.dataset.key=item.table+'-'+item.id
-  entry.open=expanded.has(entry.dataset.key)
+  entry.open=resultDetailed||expanded.has(entry.dataset.key)
   resultColor(entry,item.index)
   const summary=document.createElement('summary')
   summary.append(growthElement('span',item.category),growthElement('b',item.title||'名称待补充'))
@@ -611,7 +630,7 @@ function renderResultList(){
   const link=growthElement('a','查看钉钉原记录')
   link.target='_blank'
   link.rel='noopener noreferrer'
-  link.href='https://alidocs.dingtalk.com/notable/record?dentryUuid=l6Pm2Db8D4Qj675ese4RkErE8xLq0Ee4&sheetId='+encodeURIComponent(item.table)+'&rowId='+encodeURIComponent(item.id)
+  link.href='https://alidocs.dingtalk.com/notable/record?dentryUuid=l6Pm2Db8D4Qj675ese4RkErE8xLq0Ee4&sheetId='+encodeURIComponent(item.table)+(item.view?'&viewId='+encodeURIComponent(item.view):'')+'&rowId='+encodeURIComponent(item.id)
   entry.append(link)
   fragment.append(entry)
  }
@@ -629,7 +648,7 @@ async function loadResults(){
   const total=counts.reduce((sum,n)=>sum+n,0)
   const max=Math.max(1,...counts)
   resultItems=groups.flatMap((g,index)=>g.rows.map(row=>({
-   ...row,index,category:g.name,table:g.id,
+   ...row,index,category:g.name,table:g.id,view:g.viewId,
    search:[g.name,row.title,...row.fields.flat()].join(' ').toLowerCase()
   })))
   $('#resultsCount').textContent='共 '+total+' 条具名记录'
@@ -644,7 +663,7 @@ async function loadResults(){
    fill.style.width=100*counts[index]/max+'%'
    bar.append(fill)
    button.append(growthElement('strong',String(counts[index])),bar)
-   button.onclick=()=>selectResults(index)
+   button.onclick=()=>{selectResults(index);resultMode(true)}
    return button
   }))
   renderResultList()
