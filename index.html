@@ -430,6 +430,23 @@ body:not(.lock) .brand{font-size:16px}
 @media(max-width:999px){#desk .taskThree>.progress-panel{max-height:52dvh}#tasks .taskThree{grid-template-columns:1fr}}
 @media(max-width:590px){#taskSankeyDialog{padding:30px 12px 12px}}
 
+
+/* Compact homepage overview: scale the full chart to the available panel space. */
+#desk #tasks .taskThree>.progress-panel{display:flex;flex-direction:column;gap:0;min-height:0}
+#tasks .progress-panel .sankey-heading,#tasks .progress-panel .sankey-caption{flex:0 0 auto}
+#tasks .progress-panel .sankey-caption{margin:3px 0 2px;line-height:1.25;font-size:10.5px}
+#tasks #taskSankey{min-width:0;min-height:0;margin:0;overflow:hidden}
+#tasks #taskSankey svg{display:block;width:100%;min-width:0;max-width:100%;height:auto;overflow:hidden}
+@media(min-width:1000px){
+ #desk #tasks .taskThree>.progress-panel{height:100%;max-height:100%;overflow:hidden}
+ #tasks #taskSankey{flex:1 1 0}
+ #tasks #taskSankey svg{height:100%;max-height:100%}
+}
+@media(max-width:999px){
+ #desk #tasks .taskThree>.progress-panel{height:auto;max-height:none;overflow:visible}
+ #tasks #taskSankey{flex:0 0 auto}
+}
+
 </style></head>
 <body class="lock"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -3 -3 -3 1 7.9"/></filter></defs></svg>
 <header><nav><div class="brand"><span class="marks"><img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" alt="福州大学"><img src="https://xujun1212-fzu.github.io/assets/academic/hydraulic-institute-logo.webp" alt="福州大学液压与气动技术研究所"><img src="https://xujun1212-fzu.github.io/assets/academic/zhixiao-heavy-load-logo.webp" alt="福州智效重载科技有限公司"><span><img src="https://xujun1212-fzu.github.io/assets/academic/dynamic-hydraulics-fz-lab.webp" alt="流体动力与电液智能控制团队"></span></span>分布式重载电液角单元系统与控制·课题小组</div><button id="account">成员登录</button></nav><div class="today"><time id="todayDate"></time><time id="todayTime" title="北京时间"></time><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="天气数据来自 Open-Meteo">福州闽侯　<span id="todayWeather">获取中…</span></a></div></header>
@@ -576,16 +593,16 @@ function taskSankeyModel(rows){
  }
  return {total:rows.length,states:[...byState.values()].filter(s=>s.count),owners:[...byOwner.values()].sort((a,b)=>b.count-a.count||a.label.localeCompare(b.label,'zh-CN')),links:[...links.values()]};
 }
-function renderTaskSankey(container,model,onOwner){
+function renderTaskSankey(container,model,onOwner,compact=false){
  container.replaceChildren();
  if(!model.total){const empty=document.createElement('div');empty.className='chart-empty';empty.textContent='当前暂无已排期未完成任务';container.append(empty);return;}
  const el=(tag,attrs={},txt)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(txt!==undefined)e.textContent=txt;return e};
- const width=350,leftX=89,rightX=218,nodeW=9,gap=8,top=27,bottom=8,unit=Math.max(3,Math.min(17,150/model.total));
+ const width=350,leftX=compact?96:89,rightX=compact?208:218,nodeW=compact?8:9,gap=compact?3:8,top=compact?21:27,bottom=compact?3:8,minSlot=compact?17:29,unit=compact?Math.max(1,Math.min(10,88/model.total)):Math.max(3,Math.min(17,150/model.total));
  const {states,owners,links}=model;
- const heightOf=nodes=>nodes.reduce((sum,n)=>sum+Math.max(29,n.count*unit)+gap,0)-gap;
+ const heightOf=nodes=>nodes.reduce((sum,n)=>sum+Math.max(minSlot,n.count*unit)+gap,0)-gap;
  const body=Math.max(heightOf(states),heightOf(owners)),height=top+body+bottom;
- const place=(nodes)=>{let y=top+(body-heightOf(nodes))/2;const p=new Map();for(const n of nodes){const size=n.count*unit,slot=Math.max(29,size);p.set(n.key,{y:y+(slot-size)/2,h:size,offset:0});y+=slot+gap}return p};
- const sl=place(states),tl=place(owners),svg=el('svg',{viewBox:'0 0 '+width+' '+height,role:'group','aria-label':'共'+model.total+'项任务，左侧任务到期状态，右侧负责人组'});
+ const place=(nodes)=>{let y=top+(body-heightOf(nodes))/2;const p=new Map();for(const n of nodes){const size=n.count*unit,slot=Math.max(minSlot,size);p.set(n.key,{y:y+(slot-size)/2,h:size,offset:0});y+=slot+gap}return p};
+ const sl=place(states),tl=place(owners),svg=el('svg',{viewBox:'0 0 '+width+' '+height,preserveAspectRatio:'xMidYMid meet',role:'group','aria-label':'共'+model.total+'项任务，左侧任务到期状态，右侧负责人组'});
  const headings=[['任务进度分布',4],['人员跟进情况',rightX+nodeW+6]];
  for(const [name,x] of headings)svg.append(el('text',{x,y:15,'font-size':12,'font-weight':700,fill:'#445e7a'},name));
  const ordered=[...links].sort((a,b)=>states.indexOf(a.source)-states.indexOf(b.source)||owners.indexOf(a.target)-owners.indexOf(b.target));
@@ -602,8 +619,8 @@ function renderTaskSankey(container,model,onOwner){
   const p=sl.get(state.key),ym=p.y+p.h/2;
   const g=el('g',{'aria-label':state.label+' '+state.count+'项'});
   g.append(el('rect',{x:leftX,y:p.y,width:nodeW,height:p.h,rx:Math.min(4,p.h/2),fill:state.color}));
-  g.append(el('text',{x:4,y:ym-2,'font-size':12,fill:'#31435b'},state.label));
-  g.append(el('text',{x:4,y:ym+11,'font-size':11,fill:'#647990'},state.count+' 项'));
+  g.append(el('text',{x:4,y:compact?ym+4:ym-2,'font-size':compact?11.5:12,fill:'#31435b'},state.label));
+  g.append(el('text',compact?{x:leftX-4,y:ym+4,'font-size':11,fill:'#647990','text-anchor':'end'}:{x:4,y:ym+11,'font-size':11,fill:'#647990'},compact?state.count:state.count+' 项'));
   svg.append(g);
  }
  for(const owner of owners){
@@ -611,8 +628,8 @@ function renderTaskSankey(container,model,onOwner){
   const label=full+'：'+owner.count+' 项任务'+(owner.key?'，点击筛选':'');
   const g=el('g',{class:'owner-node',role:owner.key?'button':'img',tabindex:owner.key?0:-1,'aria-label':label});
   g.append(el('title',{},label),el('rect',{x:rightX,y:p.y,width:nodeW,height:p.h,rx:Math.min(4,p.h/2),fill:'#547dab'}));
-  g.append(el('text',{x:rightX+nodeW+6,y:ym-2,'font-size':12,fill:'#31435b',class:'owner-label'},show));
-  g.append(el('text',{x:rightX+nodeW+6,y:ym+11,'font-size':11,fill:'#647990'},owner.count+' 项'));
+  g.append(el('text',{x:rightX+nodeW+6,y:compact?ym+4:ym-2,'font-size':compact?11.5:12,fill:'#31435b',class:'owner-label'},show));
+  g.append(el('text',compact?{x:width-4,y:ym+4,'font-size':11,fill:'#647990','text-anchor':'end'}:{x:rightX+nodeW+6,y:ym+11,'font-size':11,fill:'#647990'},compact?owner.count:owner.count+' 项'));
   if(owner.key){const activate=()=>onOwner(owner.key);g.addEventListener('click',activate);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}})}
   svg.append(g);
  }
@@ -655,7 +672,7 @@ function taskBoard(urls){
  const diagram=taskSankeyModel(scheduledRows),chartDialog=$('#taskSankeyDialog');
  $('#sankeyCaption').textContent=diagram.total+' 项已排期未完成 · 多人任务不重复计数';
  const selectOwner=name=>{if(Array.from(filter.options).some(o=>o.value===name)){filter.value=name;render();if(chartDialog.open)chartDialog.close()}};
- renderTaskSankey($('#taskSankey'),diagram,selectOwner);
+ renderTaskSankey($('#taskSankey'),diagram,selectOwner,true);
  $('#sankeyExpand').onclick=()=>{renderTaskSankey($('#taskSankeyLarge'),diagram,selectOwner);if(!chartDialog.open)chartDialog.showModal()};
  $('#sankeyClose').onclick=()=>chartDialog.close();
  if(chartDialog.open)renderTaskSankey($('#taskSankeyLarge'),diagram,selectOwner);
