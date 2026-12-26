@@ -361,6 +361,47 @@ body:not(.lock) .brand{font-size:16px}
 @media(max-width:1150px){#resultsTabs{grid-template-columns:repeat(4,1fr)}#resultsTabs button{padding:8px}#resultsTabs strong{font-size:21px}}
 @media(max-width:999px){#results{margin:16px 0;padding:12px}#resultsList{max-height:65vh;flex:auto}#resultsStatus{margin:0}#results input{width:100%}}
 @media(max-width:480px){#resultsTabs{grid-template-columns:repeat(3,1fr)}#resultsList summary{gap:6px}#resultsList summary small{grid-column:1/-1}}
+
+/* Team directory */
+#teamPanel{color:#173553;min-width:0;display:flex;flex-direction:column;gap:13px;min-height:0;flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#c0d2e3 transparent;padding:0 2px 8px}
+#desk.viewer-open>#teamPanel{display:none!important}
+.team-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 22px;background:linear-gradient(112deg,#f5faff,#e0edf9);border:1px solid #d4e4f4;border-radius:20px;color:#244d78}
+.team-head small{font-size:11px;letter-spacing:2px;color:#6482a3;font-weight:600}
+#desk .team-head h2{font-size:28px;letter-spacing:0;margin:2px 0}
+.team-head p{font-size:13px;color:#54708e}
+.team-counts{display:flex;gap:10px;flex-shrink:0}
+.team-counts div{display:grid;grid-template-columns:auto auto;align-items:baseline;gap:8px;padding:9px 14px;background:#ffffffb8;border:1px solid #d6e5f4;border-radius:12px;font-size:12px;color:#45617d}
+.team-counts strong{font-size:25px;color:#265e99;line-height:1.2}
+.team-section-head{display:flex;align-items:center;gap:9px;margin:1px 0 8px;color:#244d78}
+.team-section-head h3{font-size:17px;letter-spacing:0}
+.team-section-head small{color:#71869b;font-size:12px}
+.team-section-head::before{content:"";height:17px;width:4px;border-radius:3px;background:#3985cb}
+.team-advisors,.team-students{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.team-students{grid-template-columns:repeat(4,minmax(0,1fr))}
+.team-card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:start;background:white;border:1px solid #e1e9f2;border-radius:16px;padding:13px;min-width:0;box-shadow:0 4px 14px #28466b09;transition:border-color .2s,box-shadow .2s}
+.team-card:hover{border-color:#bdd4e9;box-shadow:0 8px 18px #28466b15}
+.team-photo{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;aspect-ratio:3/4;background:linear-gradient(145deg,#eaf3fc,#d8e6f2);border-radius:12px;color:#6382a5;font-size:28px;font-weight:600}
+.team-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.team-info{min-width:0}
+#desk .team-info h4{margin:0;font-size:17px;letter-spacing:.02em;color:#173553;line-height:1.2}
+.team-role{display:inline-block;color:#255e98;background:#edf5fd;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:600;margin:5px 0;line-height:1.5}
+.team-lead{border-color:#b4d2ed;background:linear-gradient(130deg,#f2f8fe,#fff 72%)}
+.team-lead .team-role{background:#dcecff;color:#12559b}
+.team-intro{font-size:12px;line-height:1.55;color:#536a81;overflow-wrap:anywhere}
+.team-link{font-size:12px;color:#076ac0;font-weight:600;display:inline-block;margin-top:6px}
+.team-link:hover{text-decoration:underline}
+.team-meta{display:grid;gap:4px;margin:5px 0 0;font-size:12px;color:#61758b}
+.team-meta div{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+.team-meta dt,.team-meta dd{margin:0}
+.team-meta dd{font-variant-numeric:tabular-nums;color:#284d72;font-weight:600}
+.team-meta .team-pending{color:#8492a1;font-weight:400}
+.team-extra{font-size:11px;color:#607b97;margin-top:5px}
+.team-note{font-size:11px;color:#71849a;margin:0;padding:3px 2px}
+@media(min-width:1000px) and (max-width:1430px){.team-card{grid-template-columns:60px minmax(0,1fr);padding:11px;gap:9px}.team-intro,.team-meta{font-size:11px}}
+@media(max-width:1150px){.team-students{grid-template-columns:repeat(3,minmax(0,1fr))}.team-advisors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:999px){#teamPanel{overflow:visible;min-height:0;flex:auto}.team-head{padding:16px}.team-advisors,.team-students{grid-template-columns:repeat(2,minmax(0,1fr))}.team-card{grid-template-columns:70px minmax(0,1fr)}}
+@media(max-width:590px){.team-head{align-items:flex-start;flex-direction:column;gap:10px}.team-counts{width:100%}.team-counts div{flex:1;justify-content:space-between}.team-advisors,.team-students{grid-template-columns:1fr}.team-card{grid-template-columns:80px minmax(0,1fr)}}
+
 </style></head>
 <body class="lock"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -3 -3 -3 1 7.9"/></filter></defs></svg>
 <header><nav><div class="brand"><span class="marks"><img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" alt="福州大学"><img src="https://xujun1212-fzu.github.io/assets/academic/hydraulic-institute-logo.webp" alt="福州大学液压与气动技术研究所"><img src="https://xujun1212-fzu.github.io/assets/academic/zhixiao-heavy-load-logo.webp" alt="福州智效重载科技有限公司"><span><img src="https://xujun1212-fzu.github.io/assets/academic/dynamic-hydraulics-fz-lab.webp" alt="流体动力与电液智能控制团队"></span></span>分布式重载电液角单元系统与控制·课题小组</div><button id="account">成员登录</button></nav><div class="today"><time id="todayDate"></time><time id="todayTime" title="北京时间"></time><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="天气数据来自 Open-Meteo">福州闽侯　<span id="todayWeather">获取中…</span></a></div></header>
@@ -427,6 +468,12 @@ body:not(.lock) .brand{font-size:16px}
   <input type="search" id="resultsSearch" placeholder="搜索名称、人员、年份" aria-label="搜索成果">
  </div>
  <div id="resultsList"></div>
+</section>
+<section id="teamPanel" hidden aria-label="团队之家">
+<div class="team-head"><div><small>OUR RESEARCH TEAM</small><h2>团队之家</h2><p>分布式重载电液角单元系统与控制 · 课题小组</p></div><div class="team-counts" aria-label="团队人数"><div>指导老师<strong id="teamAdvisorCount">3</strong></div><div>学生成员<strong id="teamStudentCount">8</strong></div></div></div>
+<section aria-labelledby="advisorHeading"><div class="team-section-head"><h3 id="advisorHeading">指导老师</h3><small>学术指导与科研引领</small></div><div id="teamAdvisorCards" class="team-advisors"></div></section>
+<section aria-labelledby="studentHeading"><div class="team-section-head"><h3 id="studentHeading">团队成员</h3><small>携手成长 · 协同创新</small></div><div id="teamStudentCards" class="team-students"></div></section>
+<p class="team-note">资料及照片来源：徐浚学术简历。入组日期按实际记录填写；工龄为入组至今的连续时长，未确认的日期不作推测。</p>
 </section>
 <section id="appViewer" hidden aria-label="系统内查看"><div class="appViewerHead"><strong id="appTitle">系统查看</strong><div><a id="appExternal" target="_blank" rel="noopener noreferrer">新窗口打开</a><button id="appClose" type="button">返回门户</button></div></div><iframe id="appFrame" title="系统内容" referrerpolicy="no-referrer" allow="fullscreen"></iframe></section><footer style="width:100%">福州大学 · 分布式重载电液角单元系统与控制·课题小组</footer></main>
 <dialog id="glassDialog"><button id="hideTasks" class="quit" aria-label="关闭任务列表">×</button><h2>进行中的任务列表</h2><p></p><div id="gFull"></div></dialog><script>
@@ -576,6 +623,46 @@ $('#desk').addEventListener('click',event=>{
  if(!link||link.id==='appExternal'||link.closest('#appViewer'))return
  event.preventDefault();showAppInPortal(link)
 })
+
+
+const teamDirectory={advisors:[{"name":"杜恒","photo":"assets/academic/advisor-du-heng.webp","role":"福州大学教授 · 博士生导师","intro":"国家级青年人才，研究方向为重型车辆智能转向与无人驾驶、重大装备智能液压元件与系统、重载机器人及高端机电液装备智能控制。","url":"https://jxxy.fzu.edu.cn/info/1391/11651.htm"},{"name":"魏凌涛","photo":"personal_data/advisor-wei-lingtao.png","role":"福州大学副教授 · 硕士生导师","intro":"新能源与车辆工程系教师，研究方向为车辆动力学、线控底盘设计与车辆智能化，重点开展域控制器、横纵向稳定性控制及规划控制研究。","url":"https://jxxy.fzu.edu.cn/info/1400/11794.htm"},{"name":"郭锐","photo":"personal_data/advisor-guo-rui.png?v=20261016","role":"燕山大学教授 · 博士生导师","intro":"机械电子工程机电控制工程系主任，研究方向为特大运载机器人、智能电液诊断及机电装备电液控制系统可靠性。","url":"https://web.ysu.edu.cn/GR/zh_CN/index.htm"}],students:[{"name":"徐浚","photo":"personal_data/portrait-20261029.jpg","role":"课题组长","url":"https://xujun1212-fzu.github.io/","extra":"实验室学习经历：2022 年起（入组日期待确认）","joined":null},{"name":"许其旭","photo":"personal_data/team-xu-qixu.png","role":"团队成员","joined":null},{"name":"孔翁睿","photo":"assets/academic/team-kong-wengrui.webp","role":"团队成员","joined":null},{"name":"时佳琳","photo":"assets/academic/team-shi-jialin.webp","role":"团队成员","joined":null},{"name":"施宇晋","photo":"assets/academic/team-shi-yujin.webp","role":"团队成员","joined":null},{"name":"何震宇","photo":"assets/academic/team-he-zhenyu.webp","role":"团队成员","joined":null},{"name":"孙辉","photo":"assets/academic/team-sun-hui-20261216.png","role":"团队成员","joined":null},{"name":"朱军","photo":"assets/academic/team-zhu-jun.jpg","role":"团队成员","joined":null}]};
+const teamPhotoBase='https://xujun1212-fzu.github.io/';
+function teamTenure(date,now=new Date()){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return null;
+ const [year,month,day]=date.split('-').map(Number),start=new Date(Date.UTC(year,month-1,day));
+ if(start.getUTCFullYear()!==year||start.getUTCMonth()!==month-1||start.getUTCDate()!==day)return null;
+ const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(p=>[p.type,p.value]));
+ const y=Number(parts.year),m=Number(parts.month),d=Number(parts.day);
+ if(Date.UTC(y,m-1,d)<start.getTime())return null;
+ let months=(y-year)*12+m-month;
+ if(d<Math.min(day,new Date(Date.UTC(y,m,0)).getUTCDate()))months--;
+ if(months<1)return '未满 1 个月';
+ const years=Math.floor(months/12),rest=months%12;
+ return (years?years+' 年':'')+(rest?(years?' ':'')+rest+' 个月':'');
+}
+function teamNode(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
+function renderTeam(){
+ const build=(member,isAdvisor)=>{
+  const card=teamNode('article','team-card'+(member.name==='徐浚'?' team-lead':''));
+  const photo=teamNode('div','team-photo',Array.from(member.name)[0]);
+  if(member.photo){const img=teamNode('img');img.alt=member.name;img.loading='lazy';img.decoding='async';img.src=new URL(member.photo,teamPhotoBase).href;img.addEventListener('error',()=>img.remove());photo.append(img)}
+  const info=teamNode('div','team-info');info.append(teamNode('h4','',member.name),teamNode('span','team-role',member.role||'团队成员'));
+  if(member.intro)info.append(teamNode('p','team-intro',member.intro));
+  if(!isAdvisor){
+   const list=teamNode('dl','team-meta'),tenure=teamTenure(member.joined);
+   for(const [label,value] of [['入组日期',member.joined],['工龄',tenure]]){
+    const row=teamNode('div');row.append(teamNode('dt','',label),teamNode('dd',value?'':'team-pending',value||'待补充'));list.append(row)
+   }
+   info.append(list);if(member.extra)info.append(teamNode('p','team-extra',member.extra));
+  }
+  if(member.url){const link=teamNode('a','team-link',isAdvisor?'查看导师主页 →':'查看学术简历 →');link.href=member.url;link.target='_blank';link.rel='noopener noreferrer';info.append(link)}
+  card.append(photo,info);return card
+ };
+ $('#teamAdvisorCards').replaceChildren(...teamDirectory.advisors.map(m=>build(m,true)));
+ $('#teamStudentCards').replaceChildren(...teamDirectory.students.map(m=>build(m,false)));
+ $('#teamAdvisorCount').textContent=teamDirectory.advisors.length;
+ $('#teamStudentCount').textContent=teamDirectory.students.length;
+}
 
 let growthRows=[],growthLoaded=false,growthMode='month',growthDate=new Date(),growthPending=false,growthSource='growth'
 const localDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')
@@ -1022,8 +1109,10 @@ categories.forEach((button,index)=>button.onclick=()=>{
  $('#growthPanel').hidden=i!==7
  if(i===7)loadGrowth()
  $('#quickLinks').hidden=i!==6
+ $('#teamPanel').hidden=i!==5
+ if(i===5)renderTeam()
  categories.forEach(b=>b.setAttribute('aria-pressed',b===button))
- panels.forEach((node,j)=>node.classList.toggle('excluded',!!i&&[1,2,3,3,3,5,0][j]!==i))
+ panels.forEach((node,j)=>node.classList.toggle('excluded',!!i&&[1,2,3,3,3,-1,0][j]!==i))
  $('#desk').dataset.category=i
 })
 const prefKey='lab-sidebar:'+login.elements[0].value.trim()
