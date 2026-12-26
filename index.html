@@ -395,6 +395,7 @@ body:not(.lock) .brand{font-size:16px}
 .team-meta dd{font-variant-numeric:tabular-nums;color:#284d72;font-weight:600}
 .team-meta .team-tenure{color:#7c3aed;font-weight:750;background:#f3eafe;border-radius:6px;padding:1px 5px;line-height:1.5}
 .team-meta .team-pending{color:#8492a1;font-weight:400}
+.team-contact{grid-column:1/-1;border-top:1px solid #e8eef6;padding:7px 0 0;margin:0;gap:4px}.team-contact div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:7px;align-items:start}.team-contact dd{text-align:right;overflow-wrap:anywhere;word-break:break-word;line-height:1.45}.team-contact dt{white-space:nowrap}
 .team-extra{font-size:11px;color:#607b97;margin-top:5px}
 .team-note{font-size:11px;color:#71849a;margin:0;padding:3px 2px}
 @media(min-width:1000px) and (max-width:1430px){.team-card{grid-template-columns:60px minmax(0,1fr);padding:11px;gap:9px}.team-intro,.team-meta{font-size:11px}}
@@ -625,7 +626,7 @@ $('#desk').addEventListener('click',event=>{
 })
 
 
-const teamDirectory={advisors:[{"name":"杜恒","photo":"assets/academic/advisor-du-heng.webp","role":"福州大学教授 · 博士生导师","intro":"国家级青年人才，研究方向为重型车辆智能转向与无人驾驶、重大装备智能液压元件与系统、重载机器人及高端机电液装备智能控制。","url":"https://jxxy.fzu.edu.cn/info/1391/11651.htm"},{"name":"魏凌涛","photo":"personal_data/advisor-wei-lingtao.png","role":"福州大学副教授 · 硕士生导师","intro":"新能源与车辆工程系教师，研究方向为车辆动力学、线控底盘设计与车辆智能化，重点开展域控制器、横纵向稳定性控制及规划控制研究。","url":"https://jxxy.fzu.edu.cn/info/1400/11794.htm"},{"name":"郭锐","photo":"personal_data/advisor-guo-rui.png?v=20261016","role":"燕山大学教授 · 博士生导师","intro":"机械电子工程机电控制工程系主任，研究方向为特大运载机器人、智能电液诊断及机电装备电液控制系统可靠性。","url":"https://web.ysu.edu.cn/GR/zh_CN/index.htm"}],students:[{"name":"徐浚","photo":"personal_data/portrait-20261029.jpg","role":"课题组长","url":"https://xujun1212-fzu.github.io/","joined":null},{"name":"许其旭","photo":"personal_data/team-xu-qixu.png","role":"团队成员","joined":null},{"name":"孔翁睿","photo":"assets/academic/team-kong-wengrui.webp","role":"团队成员","joined":null},{"name":"时佳琳","photo":"assets/academic/team-shi-jialin.webp","role":"团队成员","joined":null},{"name":"施宇晋","photo":"assets/academic/team-shi-yujin.webp","role":"团队成员","joined":null},{"name":"何震宇","photo":"assets/academic/team-he-zhenyu.webp","role":"团队成员","joined":null},{"name":"孙辉","photo":"assets/academic/team-sun-hui-20261216.png","role":"团队成员","joined":null},{"name":"朱军","photo":"assets/academic/team-zhu-jun.jpg","role":"团队成员","joined":null}]};
+const teamDirectory={advisors:[{"name":"杜恒","photo":"assets/academic/advisor-du-heng.webp","role":"福州大学教授 · 博士生导师","intro":"国家级青年人才，研究方向为重型车辆智能转向与无人驾驶、重大装备智能液压元件与系统、重载机器人及高端机电液装备智能控制。","url":"https://jxxy.fzu.edu.cn/info/1391/11651.htm"},{"name":"魏凌涛","photo":"personal_data/advisor-wei-lingtao.png","role":"福州大学副教授 · 硕士生导师","intro":"新能源与车辆工程系教师，研究方向为车辆动力学、线控底盘设计与车辆智能化，重点开展域控制器、横纵向稳定性控制及规划控制研究。","url":"https://jxxy.fzu.edu.cn/info/1400/11794.htm"},{"name":"郭锐","photo":"personal_data/advisor-guo-rui.png?v=20261016","role":"燕山大学教授 · 博士生导师","intro":"机械电子工程机电控制工程系主任，研究方向为特大运载机器人、智能电液诊断及机电装备电液控制系统可靠性。","url":"https://web.ysu.edu.cn/GR/zh_CN/index.htm"}],students:[{"name":"徐浚","photo":"personal_data/portrait-20261029.jpg","role":"课题组长","url":"https://xujun1212-fzu.github.io/","joined":null},{"name":"许其旭","photo":"personal_data/team-xu-qixu.png","role":"团队成员","joined":null},{"name":"孔翁睿","photo":"assets/academic/team-kong-wengrui.webp","role":"团队成员","joined":null},{"name":"时佳琳","photo":"assets/academic/team-shi-jialin.webp","role":"团队成员","joined":null},{"name":"施宇晋","photo":"assets/academic/team-shi-yujin.webp","role":"团队成员","joined":null},{"name":"何震宇","photo":"assets/academic/team-he-zhenyu.webp","role":"团队成员","joined":null},{"name":"孙辉","photo":"https://xujun1212-fzu.github.io/research-lab-portal/assets/sun-hui-full-20261226.jpg","role":"团队成员","joined":null},{"name":"朱军","photo":"assets/academic/team-zhu-jun.jpg","role":"团队成员","joined":null}]};
 const teamPhotoBase='https://xujun1212-fzu.github.io/';
 function teamTenure(date,now=new Date()){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return null;
@@ -645,17 +646,17 @@ function teamTenure(date,now=new Date()){
  return (years?years+' 年 ':'')+(rest?rest+' 个月 ':'')+days+' 天';
 }
 function teamNode(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
-let teamDates=new Map(),teamDateLoading=false;
+let teamProfiles=new Map(),teamDateLoading=false;
 async function loadTeamDirectory(){
  if(!token||teamDateLoading)return;
  teamDateLoading=true;
- $('#teamDateStatus').textContent='正在读取入组信息…';
+ $('#teamDateStatus').textContent='正在读取成员资料…';
  try{
   const {members}=await api('team-directory');
   if(!Array.isArray(members))throw Error('团队信息格式无效');
-  teamDates=new Map(members.filter(m=>m&&typeof m.name==='string'&&teamTenure(m.joined)!==null).map(m=>[m.name,m.joined]));
+  teamProfiles=new Map(members.filter(m=>m&&typeof m.name==='string').map(m=>[m.name,{joined:teamTenure(m.joined)!==null?m.joined:null,studentId:typeof m.studentId==='string'?m.studentId:null,email:typeof m.email==='string'?m.email:null,birthday:typeof m.birthday==='string'?m.birthday:null}]));
   renderTeam();$('#teamDateStatus').textContent='工龄按北京时间当天精确计算至日。';
- }catch{ $('#teamDateStatus').textContent='入组信息暂不可用，重新进入团队之家可重试。'; }finally{teamDateLoading=false;}
+ }catch{ $('#teamDateStatus').textContent='成员资料暂不可用，重新进入团队之家可重试。'; }finally{teamDateLoading=false;}
 }
 function renderTeam(){
  const build=(member,isAdvisor)=>{
@@ -665,7 +666,7 @@ function renderTeam(){
   const info=teamNode('div','team-info');info.append(teamNode('h4','',member.name),teamNode('span','team-role',member.role||'团队成员'));
   if(member.intro)info.append(teamNode('p','team-intro',member.intro));
   if(!isAdvisor){
-   const joined=teamDates.get(member.name)||null;
+   const data=teamProfiles.get(member.name)||{},joined=data.joined||null;
    const list=teamNode('dl','team-meta'),tenure=teamTenure(joined);
    for(const [label,value] of [['入组日期',joined],['工龄',tenure]]){
     const row=teamNode('div');row.append(teamNode('dt','',label),teamNode('dd',value?(label==='工龄'?'team-tenure':''):'team-pending',value||'待补充'));list.append(row)
@@ -673,7 +674,15 @@ function renderTeam(){
    info.append(list);if(member.extra)info.append(teamNode('p','team-extra',member.extra));
   }
   if(member.url){const link=teamNode('a','team-link',isAdvisor?'查看导师主页 →':'查看学术简历 →');link.href=member.url;link.target='_blank';link.rel='noopener noreferrer';info.append(link)}
-  card.append(photo,info);return card
+  card.append(photo,info);
+  if(!isAdvisor){
+   const data=teamProfiles.get(member.name)||{},contact=teamNode('dl','team-meta team-contact');
+   for(const [label,value] of [['学号',data.studentId],['邮箱',data.email],['生日',data.birthday]]){
+    const row=teamNode('div');row.append(teamNode('dt','',label),teamNode('dd',value?'':'team-pending',value||'待补充'));contact.append(row)
+   }
+   card.append(contact);
+  }
+  return card
  };
  $('#teamAdvisorCards').replaceChildren(...teamDirectory.advisors.map(m=>build(m,true)));
  $('#teamStudentCards').replaceChildren(...teamDirectory.students.map(m=>build(m,false)));
