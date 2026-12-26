@@ -394,6 +394,7 @@ body:not(.lock) .brand{font-size:16px}
 .team-meta div{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
 .team-meta dt,.team-meta dd{margin:0}
 .team-meta dd{font-variant-numeric:tabular-nums;color:#284d72;font-weight:600}
+.team-meta .team-tenure{color:#7c3aed;font-weight:750;background:#f3eafe;border-radius:6px;padding:1px 5px;line-height:1.5}
 .team-meta .team-pending{color:#8492a1;font-weight:400}
 .team-extra{font-size:11px;color:#607b97;margin-top:5px}
 .team-note{font-size:11px;color:#71849a;margin:0;padding:3px 2px}
@@ -632,13 +633,17 @@ function teamTenure(date,now=new Date()){
  const [year,month,day]=date.split('-').map(Number),start=new Date(Date.UTC(year,month-1,day));
  if(start.getUTCFullYear()!==year||start.getUTCMonth()!==month-1||start.getUTCDate()!==day)return null;
  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(p=>[p.type,p.value]));
- const y=Number(parts.year),m=Number(parts.month),d=Number(parts.day);
- if(Date.UTC(y,m-1,d)<start.getTime())return null;
+ const y=Number(parts.year),m=Number(parts.month),d=Number(parts.day),today=Date.UTC(y,m-1,d);
+ if(today<start.getTime())return null;
  let months=(y-year)*12+m-month;
- if(d<Math.min(day,new Date(Date.UTC(y,m,0)).getUTCDate()))months--;
- if(months<1)return '未满 1 个月';
- const years=Math.floor(months/12),rest=months%12;
- return (years?years+' 年':'')+(rest?(years?' ':'')+rest+' 个月':'');
+ const anchor=n=>{
+  const monthStart=new Date(Date.UTC(year,month-1+n,1));
+  const ay=monthStart.getUTCFullYear(),am=monthStart.getUTCMonth();
+  return Date.UTC(ay,am,Math.min(day,new Date(Date.UTC(ay,am+1,0)).getUTCDate()));
+ };
+ if(anchor(months)>today)months--;
+ const years=Math.floor(months/12),rest=months%12,days=Math.round((today-anchor(months))/86400000);
+ return (years?years+' 年 ':'')+(rest?rest+' 个月 ':'')+days+' 天';
 }
 function teamNode(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
 let teamDates=new Map(),teamDateLoading=false;
@@ -650,7 +655,7 @@ async function loadTeamDirectory(){
   const {members}=await api('team-directory');
   if(!Array.isArray(members))throw Error('团队信息格式无效');
   teamDates=new Map(members.filter(m=>m&&typeof m.name==='string'&&teamTenure(m.joined)!==null).map(m=>[m.name,m.joined]));
-  renderTeam();$('#teamDateStatus').textContent='工龄按北京时间当天自动计算。';
+  renderTeam();$('#teamDateStatus').textContent='工龄按北京时间当天精确计算至日。';
  }catch{ $('#teamDateStatus').textContent='入组信息暂不可用，重新进入团队之家可重试。'; }finally{teamDateLoading=false;}
 }
 function renderTeam(){
@@ -664,7 +669,7 @@ function renderTeam(){
    const joined=teamDates.get(member.name)||null;
    const list=teamNode('dl','team-meta'),tenure=teamTenure(joined);
    for(const [label,value] of [['入组日期',joined],['工龄',tenure]]){
-    const row=teamNode('div');row.append(teamNode('dt','',label),teamNode('dd',value?'':'team-pending',value||'待补充'));list.append(row)
+    const row=teamNode('div');row.append(teamNode('dt','',label),teamNode('dd',value?(label==='工龄'?'team-tenure':''):'team-pending',value||'待补充'));list.append(row)
    }
    info.append(list);if(member.extra)info.append(teamNode('p','team-extra',member.extra));
   }
