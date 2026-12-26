@@ -473,7 +473,7 @@ body:not(.lock) .brand{font-size:16px}
 <div class="team-head"><div><small>OUR RESEARCH TEAM</small><h2>团队之家</h2><p>分布式重载电液角单元系统与控制 · 课题小组</p></div><div class="team-counts" aria-label="团队人数"><div>指导老师<strong id="teamAdvisorCount">3</strong></div><div>学生成员<strong id="teamStudentCount">8</strong></div></div></div>
 <section aria-labelledby="advisorHeading"><div class="team-section-head"><h3 id="advisorHeading">指导老师</h3><small>学术指导与科研引领</small></div><div id="teamAdvisorCards" class="team-advisors"></div></section>
 <section aria-labelledby="studentHeading"><div class="team-section-head"><h3 id="studentHeading">团队成员</h3><small>携手成长 · 协同创新</small></div><div id="teamStudentCards" class="team-students"></div></section>
-<p class="team-note">资料及照片来源：徐浚学术简历。入组日期按实际记录填写；工龄为入组至今的连续时长，未确认的日期不作推测。</p>
+<p class="team-note">资料及照片来源：徐浚学术简历。入组日期按实际记录填写；工龄为入组至今的连续时长，未确认的日期不作推测。 <span id="teamDateStatus" role="status" aria-live="polite"></span></p>
 </section>
 <section id="appViewer" hidden aria-label="系统内查看"><div class="appViewerHead"><strong id="appTitle">系统查看</strong><div><a id="appExternal" target="_blank" rel="noopener noreferrer">新窗口打开</a><button id="appClose" type="button">返回门户</button></div></div><iframe id="appFrame" title="系统内容" referrerpolicy="no-referrer" allow="fullscreen"></iframe></section><footer style="width:100%">福州大学 · 分布式重载电液角单元系统与控制·课题小组</footer></main>
 <dialog id="glassDialog"><button id="hideTasks" class="quit" aria-label="关闭任务列表">×</button><h2>进行中的任务列表</h2><p></p><div id="gFull"></div></dialog><script>
@@ -625,7 +625,7 @@ $('#desk').addEventListener('click',event=>{
 })
 
 
-const teamDirectory={advisors:[{"name":"杜恒","photo":"assets/academic/advisor-du-heng.webp","role":"福州大学教授 · 博士生导师","intro":"国家级青年人才，研究方向为重型车辆智能转向与无人驾驶、重大装备智能液压元件与系统、重载机器人及高端机电液装备智能控制。","url":"https://jxxy.fzu.edu.cn/info/1391/11651.htm"},{"name":"魏凌涛","photo":"personal_data/advisor-wei-lingtao.png","role":"福州大学副教授 · 硕士生导师","intro":"新能源与车辆工程系教师，研究方向为车辆动力学、线控底盘设计与车辆智能化，重点开展域控制器、横纵向稳定性控制及规划控制研究。","url":"https://jxxy.fzu.edu.cn/info/1400/11794.htm"},{"name":"郭锐","photo":"personal_data/advisor-guo-rui.png?v=20261016","role":"燕山大学教授 · 博士生导师","intro":"机械电子工程机电控制工程系主任，研究方向为特大运载机器人、智能电液诊断及机电装备电液控制系统可靠性。","url":"https://web.ysu.edu.cn/GR/zh_CN/index.htm"}],students:[{"name":"徐浚","photo":"personal_data/portrait-20261029.jpg","role":"课题组长","url":"https://xujun1212-fzu.github.io/","extra":"实验室学习经历：2022 年起（入组日期待确认）","joined":null},{"name":"许其旭","photo":"personal_data/team-xu-qixu.png","role":"团队成员","joined":null},{"name":"孔翁睿","photo":"assets/academic/team-kong-wengrui.webp","role":"团队成员","joined":null},{"name":"时佳琳","photo":"assets/academic/team-shi-jialin.webp","role":"团队成员","joined":null},{"name":"施宇晋","photo":"assets/academic/team-shi-yujin.webp","role":"团队成员","joined":null},{"name":"何震宇","photo":"assets/academic/team-he-zhenyu.webp","role":"团队成员","joined":null},{"name":"孙辉","photo":"assets/academic/team-sun-hui-20261216.png","role":"团队成员","joined":null},{"name":"朱军","photo":"assets/academic/team-zhu-jun.jpg","role":"团队成员","joined":null}]};
+const teamDirectory={advisors:[{"name":"杜恒","photo":"assets/academic/advisor-du-heng.webp","role":"福州大学教授 · 博士生导师","intro":"国家级青年人才，研究方向为重型车辆智能转向与无人驾驶、重大装备智能液压元件与系统、重载机器人及高端机电液装备智能控制。","url":"https://jxxy.fzu.edu.cn/info/1391/11651.htm"},{"name":"魏凌涛","photo":"personal_data/advisor-wei-lingtao.png","role":"福州大学副教授 · 硕士生导师","intro":"新能源与车辆工程系教师，研究方向为车辆动力学、线控底盘设计与车辆智能化，重点开展域控制器、横纵向稳定性控制及规划控制研究。","url":"https://jxxy.fzu.edu.cn/info/1400/11794.htm"},{"name":"郭锐","photo":"personal_data/advisor-guo-rui.png?v=20261016","role":"燕山大学教授 · 博士生导师","intro":"机械电子工程机电控制工程系主任，研究方向为特大运载机器人、智能电液诊断及机电装备电液控制系统可靠性。","url":"https://web.ysu.edu.cn/GR/zh_CN/index.htm"}],students:[{"name":"徐浚","photo":"personal_data/portrait-20261029.jpg","role":"课题组长","url":"https://xujun1212-fzu.github.io/","joined":null},{"name":"许其旭","photo":"personal_data/team-xu-qixu.png","role":"团队成员","joined":null},{"name":"孔翁睿","photo":"assets/academic/team-kong-wengrui.webp","role":"团队成员","joined":null},{"name":"时佳琳","photo":"assets/academic/team-shi-jialin.webp","role":"团队成员","joined":null},{"name":"施宇晋","photo":"assets/academic/team-shi-yujin.webp","role":"团队成员","joined":null},{"name":"何震宇","photo":"assets/academic/team-he-zhenyu.webp","role":"团队成员","joined":null},{"name":"孙辉","photo":"assets/academic/team-sun-hui-20261216.png","role":"团队成员","joined":null},{"name":"朱军","photo":"assets/academic/team-zhu-jun.jpg","role":"团队成员","joined":null}]};
 const teamPhotoBase='https://xujun1212-fzu.github.io/';
 function teamTenure(date,now=new Date()){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return null;
@@ -641,6 +641,18 @@ function teamTenure(date,now=new Date()){
  return (years?years+' 年':'')+(rest?(years?' ':'')+rest+' 个月':'');
 }
 function teamNode(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
+let teamDates=new Map(),teamDateLoading=false;
+async function loadTeamDirectory(){
+ if(!token||teamDateLoading)return;
+ teamDateLoading=true;
+ $('#teamDateStatus').textContent='正在读取入组信息…';
+ try{
+  const {members}=await api('team-directory');
+  if(!Array.isArray(members))throw Error('团队信息格式无效');
+  teamDates=new Map(members.filter(m=>m&&typeof m.name==='string'&&teamTenure(m.joined)!==null).map(m=>[m.name,m.joined]));
+  renderTeam();$('#teamDateStatus').textContent='工龄按北京时间当天自动计算。';
+ }catch{ $('#teamDateStatus').textContent='入组信息暂不可用，重新进入团队之家可重试。'; }finally{teamDateLoading=false;}
+}
 function renderTeam(){
  const build=(member,isAdvisor)=>{
   const card=teamNode('article','team-card'+(member.name==='徐浚'?' team-lead':''));
@@ -649,8 +661,9 @@ function renderTeam(){
   const info=teamNode('div','team-info');info.append(teamNode('h4','',member.name),teamNode('span','team-role',member.role||'团队成员'));
   if(member.intro)info.append(teamNode('p','team-intro',member.intro));
   if(!isAdvisor){
-   const list=teamNode('dl','team-meta'),tenure=teamTenure(member.joined);
-   for(const [label,value] of [['入组日期',member.joined],['工龄',tenure]]){
+   const joined=teamDates.get(member.name)||null;
+   const list=teamNode('dl','team-meta'),tenure=teamTenure(joined);
+   for(const [label,value] of [['入组日期',joined],['工龄',tenure]]){
     const row=teamNode('div');row.append(teamNode('dt','',label),teamNode('dd',value?'':'team-pending',value||'待补充'));list.append(row)
    }
    info.append(list);if(member.extra)info.append(teamNode('p','team-extra',member.extra));
@@ -1110,7 +1123,7 @@ categories.forEach((button,index)=>button.onclick=()=>{
  if(i===7)loadGrowth()
  $('#quickLinks').hidden=i!==6
  $('#teamPanel').hidden=i!==5
- if(i===5)renderTeam()
+ if(i===5){renderTeam();loadTeamDirectory()}
  categories.forEach(b=>b.setAttribute('aria-pressed',b===button))
  panels.forEach((node,j)=>node.classList.toggle('excluded',!!i&&[1,2,3,3,3,-1,0][j]!==i))
  $('#desk').dataset.category=i
