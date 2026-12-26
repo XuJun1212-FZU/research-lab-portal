@@ -480,6 +480,60 @@ body:not(.lock) .brand{font-size:16px}
 #liveApp iframe{display:block;flex:1 1 auto;width:100%;min-height:0;border:1px solid #e2e9f0;border-radius:8px;background:#f7f9fc}
 @media(max-width:740px){#tasks #originApp{white-space:normal;text-align:right}#liveApp{padding:14px}#liveApp h2{font-size:17px}}
 
+
+/* Publication progress — private pipeline dashboard, native responsive layout. */
+#desk.viewer-open>#submissionPanel{display:none!important}
+#submissionPanel{display:flex;flex:1 1 auto;flex-direction:column;gap:12px;min-height:0;min-width:0;overflow:auto;color:#173553;scrollbar-width:thin;padding:0 2px 8px}
+.pub-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(115deg,#e8f2fb,#d8e8f8 68%,#e8e6f7);border:1px solid #ccdff0;border-radius:17px;padding:13px 18px}
+.pub-hero small{font-size:10px;letter-spacing:2px;color:#647fa0;font-weight:700}
+#desk .pub-hero h2{font-size:23px;margin:2px 0;line-height:1.25;letter-spacing:0}
+.pub-hero p{font-size:12px;color:#476783;margin:4px 0 0}
+.pub-actions{display:flex;gap:7px;flex-wrap:wrap}
+.pub-btn{border:1px solid #c4d9ee;background:white;color:#275988;padding:6px 11px;border-radius:9px;font-size:12px;font-weight:600}
+.pub-btn:hover{background:#edf5fd}.pub-btn.primary{background:#295d96;color:white;border-color:#295d96}.pub-btn.primary:hover{background:#204d80}.pub-btn:disabled{opacity:.55;cursor:not-allowed}
+.pub-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.pub-metric{background:#fff;border:1px solid #e3ebf3;border-left:4px solid var(--pub-accent,#5988b5);border-radius:13px;padding:10px 13px;min-width:0}
+.pub-metric small{display:block;color:#526c85;font-size:12px;line-height:1.3}
+.pub-metric strong{display:block;font-size:27px;font-variant-numeric:tabular-nums;line-height:1.22;color:var(--pub-accent,#315e89);margin-top:3px}
+.pub-section{background:white;border:1px solid #e1eaf3;border-radius:15px;padding:13px 15px;min-width:0}
+.pub-section h3{font-size:15px;margin:0 0 8px;color:#264d75}
+.pub-distribution{height:12px;border-radius:10px;display:flex;overflow:hidden;background:#edf2f7;margin-bottom:9px}
+.pub-distribution span{height:100%;min-width:0}
+.pub-stages{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.pub-stage{padding:8px 6px;border-radius:10px;text-align:left;border:1px solid #e3eaf1;background:#f8fafc;min-width:0}
+.pub-stage[aria-pressed=true]{border-color:var(--stage-color);box-shadow:inset 0 -3px var(--stage-color);background:white}
+.pub-stage span{font-size:11px;color:#536d87;display:block;overflow-wrap:anywhere}
+.pub-stage b{font-size:19px;font-variant-numeric:tabular-nums;color:var(--stage-color);display:block;line-height:1.15}
+.pub-stage span::before{content:'';display:inline-block;width:7px;height:7px;margin-right:4px;background:var(--stage-color);border-radius:50%}
+.pub-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.pub-controls h3{margin:0 auto 0 0}.pub-controls small{font-size:12px;color:#667e96}
+#pubQuery,#pubFilter{box-sizing:border-box;padding:6px 9px;margin:0;border:1px solid #d7e2ed;border-radius:8px;background:#f8fafc;font-size:12px;color:#274c70;min-width:0}
+#pubQuery{width:min(260px,100%)}#pubFilter{max-width:180px}
+.pub-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:9px}
+.pub-paper{min-width:0;background:#f9fbfd;border:1px solid #dfe9f3;border-top:3px solid var(--pub-accent,#709bc5);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:8px}
+.pub-paper-head{display:flex;justify-content:space-between;align-items:flex-start;gap:9px}
+.pub-paper h4{font-size:14px;line-height:1.48;margin:0;color:#213b57;overflow-wrap:anywhere}
+.pub-pill{font-size:11px;font-weight:700;color:var(--pub-accent);border:1px solid var(--pub-accent);background:white;border-radius:12px;padding:3px 7px;white-space:nowrap;flex-shrink:0}
+.pub-meta{font-size:12px;color:#60778e;line-height:1.5;overflow-wrap:anywhere}
+.pub-raw{font-size:12px;color:#304e6e;overflow-wrap:anywhere}
+.pub-raw b{font-weight:650;color:var(--pub-accent)}
+.pub-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px;color:#637991;font-size:11px}
+.pub-dates strong{display:block;font-size:12px;color:#314e6c;font-variant-numeric:tabular-nums}
+.pub-lane{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:5px 0 0;align-items:center}
+.pub-lane span{position:relative;font-size:10px;text-align:center;color:#8093a8;padding-top:10px;line-height:1.15}
+.pub-lane span::before{content:'';display:block;position:absolute;top:0;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#c6d4e3}
+.pub-lane span.current{color:var(--pub-accent);font-weight:700}.pub-lane span.current::before{background:var(--pub-accent);box-shadow:0 0 0 3px #dce9f7}
+.pub-empty{grid-column:1/-1;text-align:center;background:#f5f8fc;border:1px dashed #cdddec;border-radius:13px;color:#607b95;padding:30px 15px;line-height:1.7}
+.pub-empty strong{display:block;color:#375a7b;font-size:16px;margin-bottom:3px}
+#pubImportDialog{width:min(720px,94vw);padding:30px 20px 18px;max-height:88svh;box-sizing:border-box}
+#pubImportDialog h2{font-size:20px;margin:0 26px 8px;text-align:center}
+#pubImportDialog p{margin:6px 0;font-size:13px;color:#546f88;line-height:1.6}
+#pubPreviewList{max-height:44svh;overflow:auto;border:1px solid #e0eaf2;border-radius:12px;padding:8px}
+#pubPreviewList div{font-size:12px;line-height:1.5;padding:5px 7px;border-bottom:1px solid #edf1f5;overflow-wrap:anywhere}
+#pubImportError{color:#b32630!important}
+@media(max-width:999px){#submissionPanel{flex:auto;min-height:0;overflow:visible}.pub-stages{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:630px){.pub-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.pub-stages{grid-template-columns:repeat(4,minmax(0,1fr))}.pub-hero{padding:11px 12px}.pub-paper-head{flex-wrap:wrap}}
+
 </style></head>
 <body class="lock"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -3 -3 -3 1 7.9"/></filter></defs></svg>
 <header><nav><div class="brand"><span class="marks"><img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" alt="福州大学"><img src="https://xujun1212-fzu.github.io/assets/academic/hydraulic-institute-logo.webp" alt="福州大学液压与气动技术研究所"><img src="https://xujun1212-fzu.github.io/assets/academic/zhixiao-heavy-load-logo.webp" alt="福州智效重载科技有限公司"><span><img src="https://xujun1212-fzu.github.io/assets/academic/dynamic-hydraulics-fz-lab.webp" alt="流体动力与电液智能控制团队"></span></span>分布式重载电液角单元系统与控制·课题小组</div><button id="account">成员登录</button></nav><div class="today"><time id="todayDate"></time><time id="todayTime" title="北京时间"></time><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="天气数据来自 Open-Meteo">福州闽侯　<span id="todayWeather">获取中…</span></a></div></header>
@@ -496,7 +550,7 @@ body:not(.lock) .brand{font-size:16px}
 <h2>小组通知</h2><div id="posts"></div><button class="blue" id="older" hidden>加载更早的通知</button><output></output></dialog>
 <dialog id="writer"><button class="quit" type="button" aria-label="关闭发布窗口">×</button>
 <form><h2>发布通知</h2><label>标题<input name="subject" required maxlength="80" placeholder="填写通知标题"></label><label>正文（选填）<textarea name="body" maxlength="2000" rows="5" placeholder="补充时间、地点或其他说明"></textarea></label><label>发布人<input name="publisher" maxlength="40" required placeholder="默认使用当前账号用户名"></label><label>附件（可选）<input name="attachment" type="file" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.rar,.7z,.txt"></label><small>发布后，所有已登录成员均可查看，支持照片、PDF、Word、Excel、PPT、压缩包等常见文件。</small><output></output><button class="pill">发布</button></form></dialog>
-<aside class="overview"><button id="edit"><span id="myface"></span><span id="myname"></span><small>个人设置</small></button><div id="categories" role="group" aria-label="功能分类"><button aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>全部功能</button><button id="growthTab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v17H4zM4 9h16M8 2v5M16 2v5M8 15l3 3 5-6"/></svg>我的每日成长</button><button id="quickTab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg>常用系统</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 12l3 3 5-6"/></svg>任务跟进</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>知识与协作</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10"/></svg>设计与仿真</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V3h18v18zM3 11h9V3M15 21v-6h6"/></svg>实验室空间</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a7 6 0 0 0-14 0v2M13 7a4 4 0 1 0-8 0 4 4 0 0 0 8 0M17 4q6 4 0 7M18 14q4 1 4 7"/></svg>团队成员</button></div>
+<aside class="overview"><button id="edit"><span id="myface"></span><span id="myname"></span><small>个人设置</small></button><div id="categories" role="group" aria-label="功能分类"><button aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>全部功能</button><button id="growthTab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v17H4zM4 9h16M8 2v5M16 2v5M8 15l3 3 5-6"/></svg>我的每日成长</button><button id="quickTab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg>常用系统</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 12l3 3 5-6"/></svg>任务跟进</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>知识与协作</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10"/></svg>设计与仿真</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V3h18v18zM3 11h9V3M15 21v-6h6"/></svg>实验室空间</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a7 6 0 0 0-14 0v2M13 7a4 4 0 1 0-8 0 4 4 0 0 0 8 0M17 4q6 4 0 7M18 14q4 1 4 7"/></svg>团队成员</button><button id="submissionTab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8M8 16h5"/><path d="m14 17 2 2 4-4"/></svg>成果进度</button></div>
 <div class="summary"><div><small id="date"></small><strong id="time"></strong></div><div><small>福州闽侯 · 今日天气</small><strong id="weather">获取中…</strong><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></div><div><small>今日访问</small><strong id="visits">—</strong></div><div><small>累计访问</small><strong id="totalVisits">—</strong></div></div>
 <div class="friends"><b id="who">近 7 天在线</b><div id="people"></div></div>
 <div id="tones" role="group" aria-label="工作栏颜色">配色<button title="深海蓝" aria-label="深海蓝" style="--tone:#214f91"></button><button title="松石绿" aria-label="松石绿" style="--tone:#11665e"></button><button title="暮光紫" aria-label="暮光紫" style="--tone:#604594"></button><button title="石墨灰" aria-label="石墨灰" style="--tone:#424c60"></button><button title="赤陶红" aria-label="赤陶红" style="--tone:#923e46"></button></div></aside>
@@ -547,13 +601,19 @@ body:not(.lock) .brand{font-size:16px}
  </div>
  <div id="resultsList"></div>
 </section>
+<section id="submissionPanel" hidden aria-label="成果进度">
+<div class="pub-hero"><div><small>PUBLICATION PIPELINE</small><h2>成果进度</h2><p id="pubSource" role="status" aria-live="polite">论文投稿进度 · 正在读取</p></div><div class="pub-actions"><button id="pubRefresh" type="button" class="pub-btn">刷新快照</button><button id="pubImport" type="button" class="pub-btn primary" hidden>导入投稿记录</button><input id="pubFile" type="file" accept=".json,.csv,.tsv,application/json,text/csv" hidden></div></div>
+<div id="pubMetrics" class="pub-metrics" aria-label="论文进度概览"></div>
+<section class="pub-section" aria-label="投稿阶段分布"><h3>投稿阶段分布</h3><div id="pubDistribution" class="pub-distribution" aria-label="按当前状态统计"></div><div id="pubStages" class="pub-stages"></div></section>
+<section class="pub-section" aria-label="论文跟进"><div class="pub-controls"><h3>论文跟进</h3><small id="pubMatch"></small><select id="pubFilter" aria-label="按投稿阶段筛选"><option value="">全部阶段</option></select><input id="pubQuery" type="search" placeholder="搜索论文、期刊、人员" aria-label="搜索论文记录"></div><div id="pubList" class="pub-list"></div></section>
+</section>
 <section id="teamPanel" hidden aria-label="团队之家">
 <section aria-labelledby="advisorHeading"><div class="team-section-head"><h3 id="advisorHeading">指导老师</h3><small>学术指导与科研引领</small></div><div id="teamAdvisorCards" class="team-advisors"></div></section>
 <section aria-labelledby="studentHeading"><div class="team-section-head"><h3 id="studentHeading">团队成员</h3><small>携手成长 · 协同创新</small></div><div id="teamStudentCards" class="team-students"></div></section>
 <div class="team-status"><span id="teamDateStatus" role="status" aria-live="polite"></span><span id="teamAttendanceStatus" role="status" aria-live="polite">人事考勤数据待同步。</span></div>
 </section>
 <section id="appViewer" hidden aria-label="系统内查看"><div class="appViewerHead"><strong id="appTitle">系统查看</strong><div><a id="appExternal" target="_blank" rel="noopener noreferrer">新窗口打开</a><button id="appClose" type="button">返回门户</button></div></div><iframe id="appFrame" title="系统内容" referrerpolicy="no-referrer" allow="fullscreen"></iframe></section><footer style="width:100%">福州大学 · 分布式重载电液角单元系统与控制·课题小组</footer></main>
-<dialog id="taskSankeyDialog" aria-labelledby="taskSankeyTitle"><button id="sankeyClose" class="quit" type="button" aria-label="关闭桑基图">×</button><h2 id="taskSankeyTitle">任务进度分布 · 人员跟进情况</h2><p>流带宽度 = 任务数量；共同负责按一组统计，不重复计数。点击右侧负责人可筛选任务列表。</p><figure id="taskSankeyLarge" class="sankey-figure" aria-label="任务进度分布和人员跟进情况桑基图"></figure></dialog><dialog id="glassDialog"><button id="hideTasks" class="quit" aria-label="关闭任务列表">×</button><h2>进行中的任务列表</h2><p></p><div id="gFull"></div></dialog><script>
+<dialog id="pubImportDialog" aria-labelledby="pubImportTitle"><button id="pubImportClose" class="quit" type="button" aria-label="取消导入">×</button><h2 id="pubImportTitle">核对投稿数据</h2><p id="pubImportHint">仅导入论文题目、期刊、作者、状态和日期；不会保存账号密码、Cookie、审稿意见等内容。</p><p id="pubImportError" role="alert"></p><div id="pubPreviewList"></div><div class="pub-actions" style="margin-top:12px;justify-content:flex-end"><button id="pubImportCancel" type="button" class="pub-btn">取消</button><button id="pubImportConfirm" type="button" class="pub-btn primary">确认替换投稿快照</button></div></dialog><dialog id="taskSankeyDialog" aria-labelledby="taskSankeyTitle"><button id="sankeyClose" class="quit" type="button" aria-label="关闭桑基图">×</button><h2 id="taskSankeyTitle">任务进度分布 · 人员跟进情况</h2><p>流带宽度 = 任务数量；共同负责按一组统计，不重复计数。点击右侧负责人可筛选任务列表。</p><figure id="taskSankeyLarge" class="sankey-figure" aria-label="任务进度分布和人员跟进情况桑基图"></figure></dialog><dialog id="glassDialog"><button id="hideTasks" class="quit" aria-label="关闭任务列表">×</button><h2>进行中的任务列表</h2><p></p><div id="gFull"></div></dialog><script>
 const $=s=>document.querySelector(s),modal=$('dialog')
 const film=$('#cover video')
 film.muted=true
@@ -756,10 +816,176 @@ $('#appClose').onclick=()=>{
 }
 $('#desk').addEventListener('click',event=>{
  const link=event.target.closest('a[target="_blank"]')
- if(!link||link.id==='appExternal'||link.closest('#appViewer'))return
+ if(!link||link.id==='appExternal'||link.id==='liveAppExternal'||link.closest('#appViewer'))return
  event.preventDefault();showAppInPortal(link)
 })
 
+
+
+const publicationStages=[
+ {key:'preparing',label:'待投稿',stages:['preparing'],color:'#7b8ea5'},
+ {key:'submitted',label:'投稿 / 编辑',stages:['submitted','editor'],color:'#4188c8'},
+ {key:'review',label:'同行评审',stages:['review'],color:'#426cb8'},
+ {key:'decision',label:'决定处理中',stages:['decision'],color:'#6b68b8'},
+ {key:'revision',label:'返修',stages:['revision'],color:'#d39536'},
+ {key:'accepted',label:'录用 / 发表',stages:['accepted','published'],color:'#359777'},
+ {key:'closed',label:'退稿 / 撤稿',stages:['rejected','withdrawn'],color:'#bd6470'},
+ {key:'unknown',label:'待确认',stages:['unknown'],color:'#8b9aab'}
+];
+const publicationLabels={preparing:'待投稿',submitted:'已投稿',editor:'编辑处理',review:'同行评审',decision:'决定处理中',revision:'待返修',accepted:'已录用',published:'已发表',rejected:'退稿',withdrawn:'撤稿',unknown:'待确认'};
+let publicationData={ready:false,records:[],stamp:null,canImport:false},publicationLoading=false,publicationPending=null;
+function pubNode(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
+function pubGroup(stage){return publicationStages.find(g=>g.stages.includes(stage))||publicationStages[publicationStages.length-1]}
+function pubCounts(records){return Object.fromEntries(publicationStages.map(g=>[g.key,records.filter(r=>g.stages.includes(r.stage)).length]))}
+function renderSubmissionProgress(){
+ const {ready,records}=publicationData,counts=pubCounts(records);
+ const metrics=[
+  ['全部论文',records.length,'#356898'],['在投 / 处理中',counts.submitted+counts.review+counts.decision,'#426cb8'],
+  ['待返修',counts.revision,'#d39536'],['已录用 / 发表',counts.accepted,'#359777'],['退稿 / 撤稿',counts.closed,'#bd6470']
+ ];
+ $('#pubMetrics').replaceChildren(...metrics.map(([label,n,color])=>{const box=pubNode('div','pub-metric');box.style.setProperty('--pub-accent',color);box.append(pubNode('small','',label),pubNode('strong','',ready?n:'—'));return box}));
+ const filter=$('#pubFilter'),chosen=filter.value;
+ $('#pubStages').replaceChildren(...publicationStages.map(g=>{
+  const b=pubNode('button','pub-stage');b.type='button';b.style.setProperty('--stage-color',g.color);
+  b.setAttribute('aria-pressed',chosen===g.key?'true':'false');b.append(pubNode('span','',g.label),pubNode('b','',ready?counts[g.key]:'—'));
+  b.onclick=()=>{filter.value=filter.value===g.key?'':g.key;renderSubmissionProgress()};return b
+ }));
+ const bands=ready&&records.length?publicationStages.filter(g=>counts[g.key]>0).map(g=>{const b=pubNode('span');b.style.width=(counts[g.key]/records.length*100)+'%';b.style.background=g.color;b.title=g.label+'：'+counts[g.key]+' 项';return b}):[];
+ $('#pubDistribution').replaceChildren(...bands);
+ const query=$('#pubQuery').value.trim().toLowerCase();
+ const filtered=records.filter(r=>(!chosen||pubGroup(r.stage).key===chosen)&&(!query||[r.title,r.journal,r.author,r.status].join(' ').toLowerCase().includes(query))).sort((a,b)=>(b.updatedAt||b.submittedAt||'').localeCompare(a.updatedAt||a.submittedAt||'')||a.title.localeCompare(b.title));
+ $('#pubMatch').textContent=ready?'显示 '+filtered.length+' / '+records.length+' 篇':'';
+ const list=$('#pubList');list.replaceChildren();
+ if(!ready||!filtered.length){
+  const empty=pubNode('div','pub-empty');
+  if(!ready){empty.append(pubNode('strong','','等待接入真实投稿记录'),pubNode('span','','尚未导入扩展快照，不显示虚构数据。管理员可导入 JSON / CSV，也可将扩展导出的文件交给 Leo 处理。'))}
+  else empty.append(pubNode('strong','',records.length?'没有匹配的论文':'暂无论文记录'),pubNode('span','','可切换阶段或清除搜索条件。'));
+  list.append(empty);return;
+ }
+ for(const r of filtered){
+  const group=pubGroup(r.stage),article=pubNode('article','pub-paper');article.style.setProperty('--pub-accent',group.color);
+  const head=pubNode('div','pub-paper-head');head.append(pubNode('h4','',r.title),pubNode('span','pub-pill',publicationLabels[r.stage]||'待确认'));
+  article.append(head,pubNode('div','pub-meta',[r.journal||'期刊待补充',r.author||null].filter(Boolean).join(' · ')));
+  const raw=pubNode('div','pub-raw');raw.append(pubNode('span','','原始状态：'),pubNode('b','',r.status));article.append(raw);
+  const dates=pubNode('div','pub-dates');
+  for(const [label,value] of [['投稿日期',r.submittedAt],['状态更新日期',r.updatedAt]]){const d=pubNode('div','',label);d.append(pubNode('strong','',value||'待确认'));dates.append(d)}article.append(dates);
+  const laneStages=[['preparing','准备'],['submitted','投稿'],['editor','编辑'],['review','外审'],['decision','决定'],['revision','返修'],['accepted','录用/发表']];
+  if(!['rejected','withdrawn','unknown'].includes(r.stage)){
+   const lane=pubNode('div','pub-lane');lane.setAttribute('aria-label','当前阶段，仅显示当前状态而非完成率');lane.title='仅标注当前阶段，不推断论文已完成其他节点';
+   for(const [key,label] of laneStages){const current=key===r.stage||(key==='accepted'&&r.stage==='published');const step=pubNode('span',current?'current':'',label);if(current)step.setAttribute('aria-current','step');lane.append(step)}article.append(lane);
+  }
+  list.append(article);
+ }
+}
+async function loadSubmissionProgress(){
+ if(!token||publicationLoading)return;
+ publicationLoading=true;$('#pubRefresh').disabled=true;
+ if(!publicationData.ready)renderSubmissionProgress();
+ $('#pubSource').textContent='正在读取论文投稿快照…';
+ try{
+  const data=await api('submission-progress');
+  if(!Array.isArray(data.records)||typeof data.ready!=='boolean')throw Error('投稿数据格式无效');
+  publicationData=data;$('#pubImport').hidden=!data.canImport;
+  $('#pubSource').textContent=data.ready?'数据来源：'+data.source+' · 导入时间 '+data.stamp+'（非实时查询）':'投稿扩展数据尚未同步 · 等待实际记录';
+  renderSubmissionProgress();
+ }catch(e){$('#pubSource').textContent=publicationData.ready?'暂时无法刷新 · 上次导入 '+publicationData.stamp:'暂时无法获取投稿快照';renderSubmissionProgress()}
+ finally{publicationLoading=false;$('#pubRefresh').disabled=false}
+}
+function inferPublicationStage(status){
+ const x=status.normalize('NFKC').trim().toLowerCase();
+ if(/reject|declin|not accepted|未录用|退稿|拒稿/.test(x))return 'rejected';
+ if(/withdraw|撤稿|撤回/.test(x))return 'withdrawn';
+ if(/published|publication online|online published|已发表|正式发表/.test(x))return 'published';
+ if(/\baccepted\b|录用|接收/.test(x))return 'accepted';
+ if(/revision submitted|resubmitted|返修已提交|已提交返修|重投已提交/.test(x))return 'submitted';
+ if(/decision|reviews? completed|审稿完成|决定中|待决定|待决策/.test(x))return 'decision';
+ if(/under review|peer review|reviewers? assigned|reviewers? invited|审稿中|外审|同行评审/.test(x))return 'review';
+ if(/major revision|minor revision|revision required|revise|revision|返修|大修|小修/.test(x))return 'revision';
+ if(/with editor|editor assigned|editor invited|editorial|编辑/.test(x))return 'editor';
+ if(/submitted|submission complete|已投稿|已提交|投稿成功/.test(x))return 'submitted';
+ if(/draft|preparing|准备|待投稿/.test(x))return 'preparing';
+ return 'unknown';
+}
+function pubDate(value){
+ if(value===undefined||value===null||String(value).trim()==='')return '';
+ const s=String(value).trim().replace(/年|月/g,'-').replace(/日/g,'').replace(/\//g,'-'),m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:$|[T\s])/);
+ if(!m)throw Error('日期需使用 YYYY-MM-DD 格式：'+s.slice(0,35));
+ const result=m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');
+ if(!Number.isFinite(Date.parse(result))||new Date(result).toISOString().slice(0,10)!==result)throw Error('无效日期：'+result);
+ return result
+}
+function parsePubDelimited(text){
+ const first=text.split(/\r?\n/,1)[0],delimiter=first.includes('\t')?'\t':',';
+ const rows=[];let row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else if(quoted||!cell){quoted=!quoted}else cell+=c;}
+  else if(!quoted&&c===delimiter){row.push(cell);cell=''}
+  else if(!quoted&&(c==='\n'||c==='\r')){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell=''}
+  else cell+=c;
+ }
+ if(quoted)throw Error('CSV 引号未闭合，请重新导出');
+ if(row.length||cell){row.push(cell);if(row.some(x=>x.trim()))rows.push(row)}
+ if(!rows.length)throw Error('文件没有记录');
+ const head=rows.shift().map(s=>s.trim());
+ if(new Set(head).size!==head.length)throw Error('CSV 表头重复');
+ return rows.map((r,i)=>{if(r.length!==head.length)throw Error('第 '+(i+2)+' 行的字段数与表头不一致');return Object.fromEntries(head.map((k,j)=>[k,r[j]]))});
+}
+function parsePublicationFile(text){
+ text=text.replace(/^\uFEFF/,'').trim();
+ let records;
+ if(/^[\[{]/.test(text)){
+  const obj=JSON.parse(text);
+  records=Array.isArray(obj)?obj:['records','papers','manuscripts','submissions','data'].map(k=>obj?.[k]).find(Array.isArray);
+ }else records=parsePubDelimited(text);
+ if(!Array.isArray(records)||!records.length||records.length>300)throw Error('未识别到 1–300 条论文记录。可将原扩展导出文件发给 Leo 适配。');
+ const normalKey=k=>k.normalize('NFKC').toLowerCase().replace(/[\s_-]/g,'');
+ const allStages=new Set(Object.keys(publicationLabels)),out=new Map();
+ for(let i=0;i<records.length;i++){
+  const x=records[i];if(!x||typeof x!=='object'||Array.isArray(x))throw Error('第 '+(i+1)+' 条不是有效论文记录');
+  const lookup=new Map(Object.entries(x).map(([k,v])=>[normalKey(k),v])),pick=(...keys)=>keys.map(k=>lookup.get(normalKey(k))).find(v=>v!==undefined&&v!==null&&v!=='');
+  const str=(v,max)=>{if(v===undefined||v===null)return '';if(Array.isArray(v)&&v.every(x=>typeof x==='string'))v=v.join('、');if(typeof v!=='string')throw Error('第 '+(i+1)+' 条包含无法识别的文本字段');v=v.trim();if(v.length>max)throw Error('第 '+(i+1)+' 条文本过长');return v};
+  const title=str(pick('title','paperTitle','manuscriptTitle','论文题目','论文标题','标题','稿件标题','论文名称'),500),
+  journal=str(pick('journal','journalName','publication','期刊','期刊名称','投稿期刊'),200),
+  author=str(pick('author','authors','owner','researcher','作者','负责人','投稿人'),200);
+  const raw=pick('status','currentStatus','submissionStatus','state','状态','当前状态','投稿状态','最新状态');
+  const status=str(raw&&typeof raw==='object'&&!Array.isArray(raw)?raw.name||raw.label||raw.text:raw,200);
+  if(!title||!status)throw Error('第 '+(i+1)+' 条缺少论文题目或当前状态，请核对扩展导出字段');
+  const explicit=pick('stage','阶段'),stage=typeof explicit==='string'&&allStages.has(explicit)?explicit:inferPublicationStage(status);
+  const submittedAt=pubDate(pick('submittedAt','submittedDate','submissionDate','submitted_on','投稿日期','投稿时间','提交日期','提交时间')),
+   updatedAt=pubDate(pick('updatedAt','updatedDate','lastUpdate','lastUpdated','statusDate','状态更新时间','更新日期','更新时间','状态更新日期'));
+  const r={title,journal,author,status,stage,submittedAt,updatedAt},key=JSON.stringify([title.normalize('NFKC').toLowerCase(),journal.normalize('NFKC').toLowerCase(),submittedAt]);
+  if(out.has(key)&&JSON.stringify(out.get(key))!==JSON.stringify(r))throw Error('存在同一论文的不同状态，请先核对最新记录：'+title.slice(0,45));
+  out.set(key,r);
+ }
+ return [...out.values()];
+}
+for(const group of publicationStages)$('#pubFilter').append(new Option(group.label,group.key));
+$('#pubFilter').onchange=$('#pubQuery').oninput=renderSubmissionProgress;
+$('#pubRefresh').onclick=loadSubmissionProgress;
+$('#pubImport').onclick=()=>$('#pubFile').click();
+const pubDialog=$('#pubImportDialog');
+$('#pubImportClose').onclick=$('#pubImportCancel').onclick=()=>pubDialog.close();
+$('#pubFile').onchange=async()=>{
+ const file=$('#pubFile').files?.[0];$('#pubFile').value='';if(!file)return;
+ publicationPending=null;$('#pubPreviewList').replaceChildren();$('#pubImportError').textContent='';$('#pubImportConfirm').disabled=true;
+ $('#pubImportHint').textContent='仅导入论文题目、期刊、作者、状态、日期；导入成功会替换当前快照。';
+ if(!pubDialog.open)pubDialog.showModal();
+ try{
+  if(file.size>2000000)throw Error('文件超过2 MB，请仅导出论文状态记录');
+  publicationPending=parsePublicationFile(await file.text());
+  $('#pubImportHint').textContent='识别到 '+publicationPending.length+' 篇论文。请核对题目、期刊及原始状态，确认将替换当前快照。';
+  for(const r of publicationPending)$('#pubPreviewList').append(pubNode('div','',r.title+' · '+(r.journal||'期刊待补充')+' · '+r.status+'（'+publicationLabels[r.stage]+'）'));
+  $('#pubImportConfirm').disabled=false;
+ }catch(e){$('#pubImportError').textContent=e.message||'无法读取文件，可将扩展原始导出发给 Leo。'}
+};
+$('#pubImportConfirm').onclick=async()=>{
+ if(!publicationPending)return;
+ $('#pubImportConfirm').disabled=true;$('#pubImportError').textContent='';
+ try{const data=await api('submission-progress-import',{records:publicationPending});publicationPending=null;pubDialog.close();publicationData=data;$('#pubSource').textContent='数据来源：'+data.source+' · 导入时间 '+data.stamp+'（非实时查询）';$('#pubImport').hidden=!data.canImport;renderSubmissionProgress()}
+ catch(e){$('#pubImportError').textContent=e.message||'导入失败';$('#pubImportConfirm').disabled=false}
+};
+setInterval(()=>{if(token&&!document.hidden&&!$('#submissionPanel').hidden)loadSubmissionProgress()},120000);
 
 const teamDirectory={advisors:[{"name":"杜恒","photo":"assets/academic/advisor-du-heng.webp","role":"福州大学教授 · 博士生导师","intro":"国家级青年人才，研究方向为重型车辆智能转向与无人驾驶、重大装备智能液压元件与系统、重载机器人及高端机电液装备智能控制。","url":"https://jxxy.fzu.edu.cn/info/1391/11651.htm"},{"name":"魏凌涛","photo":"personal_data/advisor-wei-lingtao.png","role":"福州大学副教授 · 硕士生导师","intro":"新能源与车辆工程系教师，研究方向为车辆动力学、线控底盘设计与车辆智能化，重点开展域控制器、横纵向稳定性控制及规划控制研究。","url":"https://jxxy.fzu.edu.cn/info/1400/11794.htm"},{"name":"郭锐","photo":"personal_data/advisor-guo-rui.png?v=20261016","role":"燕山大学教授 · 博士生导师","intro":"机械电子工程机电控制工程系主任，研究方向为特大运载机器人、智能电液诊断及机电装备电液控制系统可靠性。","url":"https://web.ysu.edu.cn/GR/zh_CN/index.htm"}],students:[{"name":"徐浚","photo":"personal_data/portrait-20261029.jpg","role":"课题组长","url":"https://xujun1212-fzu.github.io/","joined":null},{"name":"许其旭","photo":"personal_data/team-xu-qixu.png","role":"团队成员","joined":null},{"name":"孔翁睿","photo":"assets/academic/team-kong-wengrui.webp","role":"团队成员","joined":null},{"name":"时佳琳","photo":"assets/academic/team-shi-jialin.webp","role":"团队成员","joined":null},{"name":"施宇晋","photo":"assets/academic/team-shi-yujin.webp","role":"团队成员","joined":null},{"name":"何震宇","photo":"assets/academic/team-he-zhenyu.webp","role":"团队成员","joined":null},{"name":"孙辉","photo":"https://xujun1212-fzu.github.io/research-lab-portal/assets/sun-hui-full-20261226.jpg","role":"团队成员","joined":null},{"name":"朱军","photo":"assets/academic/team-zhu-jun.jpg","role":"团队成员","joined":null}]};
 const teamPhotoBase='https://xujun1212-fzu.github.io/';
@@ -1271,12 +1497,12 @@ $('.rig').href=urls[3]
 const designCategory=$('#categories').children[5]
 const labCategory=$('#categories').children[6]
 if(designCategory&&labCategory)labCategory.remove()
-const categoryLabels=['门户首页','每日成长','外部系统','任务追踪','知识协同','自研系统','团队之家']
+const categoryLabels=['门户首页','每日成长','外部系统','任务追踪','知识协同','自研系统','团队之家','成果进度']
 ;[...$('#categories').children].forEach((button,i)=>{const text=button.lastChild;if(text&&text.nodeType===Node.TEXT_NODE)text.nodeValue=categoryLabels[i]})
 const categories=[...$('#categories').children], tones=[...$('#tones').children]
 const panels=[$('#tasks'),$('.grid'),$('.rig'),$('.chassis-banner'),$('.layout-banner'),$('.person'),$('#resultOverview')]
 categories.forEach((button,index)=>button.onclick=()=>{
- const i=[0,7,6,1,2,3,5][index]
+ const i=[0,7,6,1,2,3,5,8][index]
  $('#appClose').click()
  $('#results').hidden=i!==2
  if(i===2)loadResults()
@@ -1284,6 +1510,8 @@ categories.forEach((button,index)=>button.onclick=()=>{
  if(i===7)loadGrowth()
  $('#quickLinks').hidden=i!==6
  $('#teamPanel').hidden=i!==5
+ $('#submissionPanel').hidden=i!==8
+ if(i===8)loadSubmissionProgress()
  if(i===5){renderTeam();loadTeamDirectory()}
  categories.forEach(b=>b.setAttribute('aria-pressed',b===button))
  panels.forEach((node,j)=>node.classList.toggle('excluded',!!i&&[1,2,3,3,3,-1,0][j]!==i))
