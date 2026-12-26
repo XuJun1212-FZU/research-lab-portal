@@ -198,18 +198,14 @@ body:not(.lock) nav{width:100%;padding-inline:clamp(12px,2vw,40px)}
 #systems .rig{margin:0}
 #systems{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px}
 #links{display:flex;gap:10px}
-#resultOverview{padding:16px 18px;border:1px solid #dce8f4;border-radius:18px;background:linear-gradient(135deg,#f8fbff,#eef6ff);box-shadow:0 12px 32px #295a8412}
-#resultOverview .resultOverviewHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-#resultOverview small{color:#6f86a0;font-size:11px;letter-spacing:1.8px}
-#resultOverview h2{margin:3px 0 0;font-size:21px;color:#173b5e}
+#resultOverview{padding:0;flex-shrink:0}
 #homeResultCounts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 #homeResultCounts button{border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:var(--tint);color:var(--ink);border-radius:13px;padding:10px 9px;text-align:left;cursor:pointer;min-width:0;transition:transform .2s,box-shadow .2s}
 #homeResultCounts button:hover{transform:translateY(-2px);box-shadow:0 8px 16px #315d7a1a}
 #homeResultCounts b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #homeResultCounts strong{display:block;margin-top:5px;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
-#homeResultCounts span{display:block;margin-top:5px;font-size:11px;opacity:.75}
 @media(max-width:1100px){#homeResultCounts{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:650px){#resultOverview .resultOverviewHead{align-items:flex-start;flex-direction:column}#homeResultCounts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#homeResultCounts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #links .grid{flex:3;gap:10px;margin:0}
 #links .person{flex:1;margin:0}
 #desk #links .tile{display:grid;align-content:center;align-items:center;grid-template-columns:auto 1fr;gap:0 10px;padding:10px 14px;border-radius:16px;min-width:0}
@@ -385,7 +381,7 @@ body:not(.lock) .brand{font-size:16px}
 <div class="summary"><div><small id="date"></small><strong id="time"></strong></div><div><small>福州闽侯 · 今日天气</small><strong id="weather">获取中…</strong><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></div><div><small>今日访问</small><strong id="visits">—</strong></div><div><small>累计访问</small><strong id="totalVisits">—</strong></div></div>
 <div class="friends"><b id="who">近 7 天在线</b><div id="people"></div></div>
 <div id="tones" role="group" aria-label="工作栏颜色">配色<button title="深海蓝" aria-label="深海蓝" style="--tone:#214f91"></button><button title="松石绿" aria-label="松石绿" style="--tone:#11665e"></button><button title="暮光紫" aria-label="暮光紫" style="--tone:#604594"></button><button title="石墨灰" aria-label="石墨灰" style="--tone:#424c60"></button><button title="赤陶红" aria-label="赤陶红" style="--tone:#923e46"></button></div></aside>
-<section id="resultOverview" aria-label="成果分类概览"><div class="resultOverviewHead"><div><small>RESEARCH OUTPUTS</small><h2>课题小组成果</h2></div><button id="openResults" class="blue">查看详细成果</button></div><div id="homeResultCounts"></div></section>
+<section id="resultOverview" aria-label="成果分类概览"><div id="homeResultCounts"></div></section>
 <section id="growthPanel" hidden><div class="growth-heading"><div><small>MY DAILY GROWTH</small><h2>我的每日成长</h2><p id="growthSummary">每一步积累，都值得记录</p></div><button id="growthRefresh">刷新</button></div><div class="growth-controls"><select id="growthYear" aria-label="年份"></select><select id="growthMode" aria-label="查看范围"><option value="year">全年</option><option value="month" selected>每月</option><option value="week">每周</option><option value="day">每日</option></select><button id="growthPrev" aria-label="上一时段">‹</button><strong id="growthPeriod"></strong><button id="growthNext" aria-label="下一时段">›</button><button id="growthToday">今天</button><button id="growthUnknown">日期待确认</button></div><p id="growthStatus" role="status"></p><div class="growth-body"><div id="growthCalendar"></div><div id="growthEntries"></div></div></section><section id="quickLinks" hidden><h2>常用系统</h2><div><a href="https://info22.fzu.edu.cn/" target="_blank" rel="noopener noreferrer"><span class="siteIcon">福<img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true"></span><b>福州大学信息门户</b><small>info22.fzu.edu.cn</small></a>
 <a href="https://mail.fzu.edu.cn/" target="_blank" rel="noopener noreferrer"><span class="siteIcon">邮<img src="https://mail.fzu.edu.cn/favicon.ico" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true"></span><b>福州大学邮件系统</b><small>mail.fzu.edu.cn</small></a>
 <a href="http://oss.fzu.edu.cn/" target="_blank" rel="noopener noreferrer"><span class="siteIcon">云<img src="https://oss.fzu.edu.cn/logo.png" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true"></span><b>福州大学 OSS</b><small>oss.fzu.edu.cn</small></a>
@@ -672,7 +668,7 @@ async function loadResults(){
    const card=growthElement('button')
    resultColor(card,index)
    card.title='查看'+group.name+'全部成果详情'
-   card.append(growthElement('b',group.name),growthElement('strong',String(counts[index])),growthElement('span','点击查看全部详情'))
+   card.append(growthElement('b',group.name),growthElement('strong',String(counts[index])))
    card.onclick=()=>{document.querySelectorAll('#categories button')[4]?.click();setTimeout(()=>$('#resultsTabs').children[index]?.click())}
    return card
   }))
@@ -699,7 +695,6 @@ $('#resultsRefresh').onclick=loadResults
 $('#resultsAll').onclick=()=>selectResults('all')
 $('#resultsPending').onclick=()=>selectResults('pending')
 $('#resultsSearch').oninput=renderResultList
-$('#openResults').onclick=()=>document.querySelectorAll('#categories button')[4]?.click()
 setInterval(()=>{if(!document.hidden)loadResults()},300000)
 function ensureGrowthSource(){
  if($('#growthSource'))return
