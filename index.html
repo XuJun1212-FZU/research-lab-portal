@@ -528,6 +528,7 @@ body:not(.lock) .brand{font-size:16px}
 #pubImportDialog{width:min(720px,94vw);padding:30px 20px 18px;max-height:88svh;box-sizing:border-box}
 #pubImportDialog h2{font-size:20px;margin:0 26px 8px;text-align:center}
 #pubImportDialog p{margin:6px 0;font-size:13px;color:#546f88;line-height:1.6}
+.pub-audience{display:flex;align-items:center;gap:8px;font-size:13px;color:#375a7b;padding:8px;margin:6px 0;background:#edf5fc;border-radius:9px}.pub-audience input{width:auto;margin:0;padding:0;flex-shrink:0}
 #pubPreviewList{max-height:44svh;overflow:auto;border:1px solid #e0eaf2;border-radius:12px;padding:8px}
 #pubPreviewList div{font-size:12px;line-height:1.5;padding:5px 7px;border-bottom:1px solid #edf1f5;overflow-wrap:anywhere}
 #pubImportError{color:#b32630!important}
@@ -613,7 +614,7 @@ body:not(.lock) .brand{font-size:16px}
 <div class="team-status"><span id="teamDateStatus" role="status" aria-live="polite"></span><span id="teamAttendanceStatus" role="status" aria-live="polite">人事考勤数据待同步。</span></div>
 </section>
 <section id="appViewer" hidden aria-label="系统内查看"><div class="appViewerHead"><strong id="appTitle">系统查看</strong><div><a id="appExternal" target="_blank" rel="noopener noreferrer">新窗口打开</a><button id="appClose" type="button">返回门户</button></div></div><iframe id="appFrame" title="系统内容" referrerpolicy="no-referrer" allow="fullscreen"></iframe></section><footer style="width:100%">福州大学 · 分布式重载电液角单元系统与控制·课题小组</footer></main>
-<dialog id="pubImportDialog" aria-labelledby="pubImportTitle"><button id="pubImportClose" class="quit" type="button" aria-label="取消导入">×</button><h2 id="pubImportTitle">核对投稿数据</h2><p id="pubImportHint">仅导入论文题目、期刊、作者、状态和日期；不会保存账号密码、Cookie、审稿意见等内容。</p><p id="pubImportError" role="alert"></p><div id="pubPreviewList"></div><div class="pub-actions" style="margin-top:12px;justify-content:flex-end"><button id="pubImportCancel" type="button" class="pub-btn">取消</button><button id="pubImportConfirm" type="button" class="pub-btn primary">确认替换投稿快照</button></div></dialog><dialog id="taskSankeyDialog" aria-labelledby="taskSankeyTitle"><button id="sankeyClose" class="quit" type="button" aria-label="关闭桑基图">×</button><h2 id="taskSankeyTitle">任务进度分布 · 人员跟进情况</h2><p>流带宽度 = 任务数量；共同负责按一组统计，不重复计数。点击右侧负责人可筛选任务列表。</p><figure id="taskSankeyLarge" class="sankey-figure" aria-label="任务进度分布和人员跟进情况桑基图"></figure></dialog><dialog id="glassDialog"><button id="hideTasks" class="quit" aria-label="关闭任务列表">×</button><h2>进行中的任务列表</h2><p></p><div id="gFull"></div></dialog><script>
+<dialog id="pubImportDialog" aria-labelledby="pubImportTitle"><button id="pubImportClose" class="quit" type="button" aria-label="取消导入">×</button><h2 id="pubImportTitle">核对投稿数据</h2><p id="pubImportHint">仅导入论文题目、期刊、作者、状态和日期；不会保存账号密码、Cookie、审稿意见等内容。</p><p id="pubImportError" role="alert"></p><label class="pub-audience"><input id="pubShareTeam" type="checkbox"> 向已登录的课题组成员展示本次快照（不勾选则仅管理员可见）</label><div id="pubPreviewList"></div><div class="pub-actions" style="margin-top:12px;justify-content:flex-end"><button id="pubImportCancel" type="button" class="pub-btn">取消</button><button id="pubImportConfirm" type="button" class="pub-btn primary">确认替换投稿快照</button></div></dialog><dialog id="taskSankeyDialog" aria-labelledby="taskSankeyTitle"><button id="sankeyClose" class="quit" type="button" aria-label="关闭桑基图">×</button><h2 id="taskSankeyTitle">任务进度分布 · 人员跟进情况</h2><p>流带宽度 = 任务数量；共同负责按一组统计，不重复计数。点击右侧负责人可筛选任务列表。</p><figure id="taskSankeyLarge" class="sankey-figure" aria-label="任务进度分布和人员跟进情况桑基图"></figure></dialog><dialog id="glassDialog"><button id="hideTasks" class="quit" aria-label="关闭任务列表">×</button><h2>进行中的任务列表</h2><p></p><div id="gFull"></div></dialog><script>
 const $=s=>document.querySelector(s),modal=$('dialog')
 const film=$('#cover video')
 film.muted=true
@@ -833,7 +834,7 @@ const publicationStages=[
  {key:'unknown',label:'待确认',stages:['unknown'],color:'#8b9aab'}
 ];
 const publicationLabels={preparing:'待投稿',submitted:'已投稿',editor:'编辑处理',review:'同行评审',decision:'决定处理中',revision:'返修/可重投',accepted:'已录用',published:'已发表',rejected:'退稿',withdrawn:'撤稿',unknown:'待确认'};
-let publicationData={ready:false,records:[],stamp:null,canImport:false},publicationLoading=false,publicationPending=null;
+let publicationData={ready:false,records:[],stamp:null,canImport:false,visibility:null},publicationLoading=false,publicationPending=null;
 function pubNode(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
 function pubGroup(stage){return publicationStages.find(g=>g.stages.includes(stage))||publicationStages[publicationStages.length-1]}
 function pubCounts(records){return Object.fromEntries(publicationStages.map(g=>[g.key,records.filter(r=>g.stages.includes(r.stage)).length]))}
@@ -858,14 +859,14 @@ function renderSubmissionProgress(){
  const list=$('#pubList');list.replaceChildren();
  if(!ready||!filtered.length){
   const empty=pubNode('div','pub-empty');
-  if(!ready){empty.append(pubNode('strong','','等待接入真实投稿记录'),pubNode('span','','尚未导入扩展快照，不显示虚构数据。管理员可直接导入 mituan 投稿记录（.md）、JSON 或 CSV。'))}
+  if(!ready){if(publicationData.access==='private')empty.append(pubNode('strong','','投稿快照暂未开放'),pubNode('span','','管理员可选择是否向课题组成员展示。'));else empty.append(pubNode('strong','','等待接入真实投稿记录'),pubNode('span','','尚未导入扩展快照，不显示虚构数据。管理员可直接导入 mituan 投稿记录（.md）、JSON 或 CSV。'))}
   else empty.append(pubNode('strong','',records.length?'没有匹配的论文':'暂无论文记录'),pubNode('span','','可切换阶段或清除搜索条件。'));
   list.append(empty);return;
  }
  for(const r of filtered){
   const group=pubGroup(r.stage),article=pubNode('article','pub-paper');article.style.setProperty('--pub-accent',group.color);
   const head=pubNode('div','pub-paper-head');head.append(pubNode('h4','',r.title),pubNode('span','pub-pill',publicationLabels[r.stage]||'待确认'));
-  article.append(head,pubNode('div','pub-meta',[r.journal||'期刊待补充',r.author||null].filter(Boolean).join(' · ')));
+  article.append(head,pubNode('div','pub-meta',[r.journal||'期刊待补充',r.attemptOrdinal?'第 '+r.attemptOrdinal+' 次投稿':null,r.author||null].filter(Boolean).join(' · ')));
   const raw=pubNode('div','pub-raw');raw.append(pubNode('span','','原始状态：'),pubNode('b','',r.status));article.append(raw);
   const dates=pubNode('div','pub-dates');
   for(const [label,value] of [['投稿日期',r.submittedAt],['状态更新日期',r.updatedAt]]){const d=pubNode('div','',label);d.append(pubNode('strong','',value||'待确认'));dates.append(d)}article.append(dates);
@@ -886,13 +887,14 @@ async function loadSubmissionProgress(){
   const data=await api('submission-progress');
   if(!Array.isArray(data.records)||typeof data.ready!=='boolean')throw Error('投稿数据格式无效');
   publicationData=data;$('#pubImport').hidden=!data.canImport;
-  $('#pubSource').textContent=data.ready?'数据来源：'+data.source+' · 导入时间 '+data.stamp+'（非实时查询）':'投稿扩展数据尚未同步 · 等待实际记录';
+  $('#pubSource').textContent=data.ready?'数据来源：'+data.source+' · 导入时间 '+data.stamp+'（非实时查询）'+(data.visibility==='owner'?' · 仅管理员可见':' · 团队成员可见'):data.access==='private'?'投稿快照暂未向团队开放':'投稿扩展数据尚未同步 · 等待实际记录';
   renderSubmissionProgress();
  }catch(e){$('#pubSource').textContent=publicationData.ready?'暂时无法刷新 · 上次导入 '+publicationData.stamp:'暂时无法获取投稿快照';renderSubmissionProgress()}
  finally{publicationLoading=false;$('#pubRefresh').disabled=false}
 }
 function inferPublicationStage(status){
  const x=status.normalize('NFKC').trim().toLowerCase();
+ if(/\br\s*拒|已返修[-· ]*r拒/i.test(x))return 'unknown';
  // Reviewer responses are not editorial decisions. Explicit resubmission invitations are grouped with action needed.
  if(/reviewer|referee|审稿人|审稿邀请|专家接受|专家拒绝/.test(x)&&/accept|agree|declin|reject|invited|assigned|接受|同意|拒绝|邀请|分配/.test(x))return 'review';
  if(/transfer offer accepted|author agrees to transfer|submission transferred|转投已接受|已转投|revision option expired|resubmission offer expired/.test(x))return 'unknown';
@@ -959,12 +961,13 @@ function parseMituanMarkdown(text){
   if(!inFence){
    const paper=raw.match(/^###\s+(.+)$/);
    if(paper){if(attempt)throw Error('mituan 记录缺少闭合代码块');title=paper[1].trim();continue}
-   const version=raw.match(/^####\s+\d+\.\s+(.+)$/);
+   const version=raw.match(/^####\s+(\d+)\.\s+(.+)$/);
    if(version){
     if(!title||attempt)throw Error('mituan 稿件标题或记录格式不完整');
     // The final bracketed field is the manuscript number; do not store or expose it.
-    const journal=version[1].replace(/\s*(?:（[^（）]*）|\([^()]*\))\s*$/,'').trim();
-    attempt={title,journal,author:'',status:'',submittedAt:'',updatedAt:''};continue;
+    const journal=version[2].replace(/\s*(?:（[^（）]*）|\([^()]*\))\s*$/,'').trim();
+    const attemptOrdinal=Number(version[1]);if(!Number.isSafeInteger(attemptOrdinal)||attemptOrdinal<1||attemptOrdinal>300)throw Error('mituan 投稿序号异常');
+    attempt={title,journal,author:'',status:'',submittedAt:'',updatedAt:'',attemptOrdinal};continue;
    }
    continue;
   }
@@ -1014,7 +1017,9 @@ function parsePublicationFile(text){
   const explicit=pick('stage','阶段'),stage=typeof explicit==='string'&&allStages.has(explicit)?explicit:inferPublicationStage(status);
   const submittedAt=pubDate(pick('submittedAt','submittedDate','submissionDate','submitted_on','投稿日期','投稿时间','提交日期','提交时间')),
    updatedAt=pubDate(pick('updatedAt','updatedDate','lastUpdate','lastUpdated','statusDate','状态更新时间','更新日期','更新时间','状态更新日期'));
-  const r={title,journal,author,status,stage,submittedAt,updatedAt},key=JSON.stringify([title.normalize('NFKC').toLowerCase(),journal.normalize('NFKC').toLowerCase(),submittedAt]);
+  const rawOrdinal=pick('attemptOrdinal','attemptNumber','投稿序号','投稿次序'),attemptOrdinal=rawOrdinal===undefined?0:Number(rawOrdinal);
+  if(!Number.isSafeInteger(attemptOrdinal)||attemptOrdinal<0||attemptOrdinal>300)throw Error('第 '+(i+1)+' 条投稿序号无效');
+  const r={title,journal,author,status,stage,submittedAt,updatedAt,attemptOrdinal},key=JSON.stringify([title.normalize('NFKC').toLowerCase(),journal.normalize('NFKC').toLowerCase(),submittedAt,attemptOrdinal]);
   if(out.has(key)&&JSON.stringify(out.get(key))!==JSON.stringify(r))throw Error('存在同一论文的不同状态，请先核对最新记录：'+title.slice(0,45));
   out.set(key,r);
  }
@@ -1028,21 +1033,21 @@ const pubDialog=$('#pubImportDialog');
 $('#pubImportClose').onclick=$('#pubImportCancel').onclick=()=>pubDialog.close();
 $('#pubFile').onchange=async()=>{
  const file=$('#pubFile').files?.[0];$('#pubFile').value='';if(!file)return;
- publicationPending=null;$('#pubPreviewList').replaceChildren();$('#pubImportError').textContent='';$('#pubImportConfirm').disabled=true;
+ publicationPending=null;$('#pubPreviewList').replaceChildren();$('#pubImportError').textContent='';$('#pubImportConfirm').disabled=true;$('#pubShareTeam').checked=publicationData.visibility==='team';
  $('#pubImportHint').textContent='仅导入论文题目、期刊、作者、状态、日期；导入成功会替换当前快照。';
  if(!pubDialog.open)pubDialog.showModal();
  try{
   if(file.size>2000000)throw Error('文件超过2 MB，请仅导出论文状态记录');
   publicationPending=parsePublicationFile(await file.text());
   $('#pubImportHint').textContent='识别到 '+publicationPending.length+' 条投稿记录。请核对题目、期刊及原始状态，确认将替换当前快照。';
-  for(const r of publicationPending)$('#pubPreviewList').append(pubNode('div','',r.title+' · '+(r.journal||'期刊待补充')+' · '+r.status+'（'+publicationLabels[r.stage]+'）'));
+  for(const r of publicationPending)$('#pubPreviewList').append(pubNode('div','',r.title+' · '+(r.journal||'期刊待补充')+(r.attemptOrdinal?' · 第 '+r.attemptOrdinal+' 次投稿':'')+' · '+r.status+'（'+publicationLabels[r.stage]+'）'));
   $('#pubImportConfirm').disabled=false;
  }catch(e){$('#pubImportError').textContent=e.message||'无法读取文件，可将扩展原始导出发给 Leo。'}
 };
 $('#pubImportConfirm').onclick=async()=>{
  if(!publicationPending)return;
  $('#pubImportConfirm').disabled=true;$('#pubImportError').textContent='';
- try{const data=await api('submission-progress-import',{records:publicationPending});publicationPending=null;pubDialog.close();publicationData=data;$('#pubSource').textContent='数据来源：'+data.source+' · 导入时间 '+data.stamp+'（非实时查询）';$('#pubImport').hidden=!data.canImport;renderSubmissionProgress()}
+ try{const data=await api('submission-progress-import',{records:publicationPending,visibility:$('#pubShareTeam').checked?'team':'owner'});publicationPending=null;pubDialog.close();publicationData=data;$('#pubSource').textContent='数据来源：'+data.source+' · 导入时间 '+data.stamp+'（非实时查询）'+(data.visibility==='owner'?' · 仅管理员可见':' · 团队成员可见');$('#pubImport').hidden=!data.canImport;renderSubmissionProgress()}
  catch(e){$('#pubImportError').textContent=e.message||'导入失败';$('#pubImportConfirm').disabled=false}
 };
 setInterval(()=>{if(token&&!document.hidden&&!$('#submissionPanel').hidden)loadSubmissionProgress()},120000);
