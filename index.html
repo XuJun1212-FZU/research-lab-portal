@@ -602,7 +602,7 @@ body:not(.lock) .brand{font-size:16px}
  <div id="resultsList"></div>
 </section>
 <section id="submissionPanel" hidden aria-label="成果进度">
-<div class="pub-hero"><div><small>PUBLICATION PIPELINE</small><h2>成果进度</h2><p id="pubSource" role="status" aria-live="polite">论文投稿进度 · 正在读取</p></div><div class="pub-actions"><button id="pubRefresh" type="button" class="pub-btn">刷新快照</button><button id="pubImport" type="button" class="pub-btn primary" hidden>导入投稿记录</button><input id="pubFile" type="file" accept=".json,.csv,.tsv,application/json,text/csv" hidden></div></div>
+<div class="pub-hero"><div><small>PUBLICATION PIPELINE</small><h2>成果进度</h2><p id="pubSource" role="status" aria-live="polite">论文投稿进度 · 正在读取</p></div><div class="pub-actions"><button id="pubRefresh" type="button" class="pub-btn">刷新快照</button><button id="pubImport" type="button" class="pub-btn primary" hidden>导入投稿记录</button><input id="pubFile" type="file" accept=".md,.markdown,.json,.csv,.tsv,text/markdown,application/json,text/csv" hidden></div></div>
 <div id="pubMetrics" class="pub-metrics" aria-label="论文进度概览"></div>
 <section class="pub-section" aria-label="投稿阶段分布"><h3>投稿阶段分布</h3><div id="pubDistribution" class="pub-distribution" aria-label="按当前状态统计"></div><div id="pubStages" class="pub-stages"></div></section>
 <section class="pub-section" aria-label="论文跟进"><div class="pub-controls"><h3>论文跟进</h3><small id="pubMatch"></small><select id="pubFilter" aria-label="按投稿阶段筛选"><option value="">全部阶段</option></select><input id="pubQuery" type="search" placeholder="搜索论文、期刊、人员" aria-label="搜索论文记录"></div><div id="pubList" class="pub-list"></div></section>
@@ -827,12 +827,12 @@ const publicationStages=[
  {key:'submitted',label:'投稿 / 编辑',stages:['submitted','editor'],color:'#4188c8'},
  {key:'review',label:'同行评审',stages:['review'],color:'#426cb8'},
  {key:'decision',label:'决定处理中',stages:['decision'],color:'#6b68b8'},
- {key:'revision',label:'返修',stages:['revision'],color:'#d39536'},
+ {key:'revision',label:'返修/可重投',stages:['revision'],color:'#d39536'},
  {key:'accepted',label:'录用 / 发表',stages:['accepted','published'],color:'#359777'},
  {key:'closed',label:'退稿 / 撤稿',stages:['rejected','withdrawn'],color:'#bd6470'},
  {key:'unknown',label:'待确认',stages:['unknown'],color:'#8b9aab'}
 ];
-const publicationLabels={preparing:'待投稿',submitted:'已投稿',editor:'编辑处理',review:'同行评审',decision:'决定处理中',revision:'待返修',accepted:'已录用',published:'已发表',rejected:'退稿',withdrawn:'撤稿',unknown:'待确认'};
+const publicationLabels={preparing:'待投稿',submitted:'已投稿',editor:'编辑处理',review:'同行评审',decision:'决定处理中',revision:'返修/可重投',accepted:'已录用',published:'已发表',rejected:'退稿',withdrawn:'撤稿',unknown:'待确认'};
 let publicationData={ready:false,records:[],stamp:null,canImport:false},publicationLoading=false,publicationPending=null;
 function pubNode(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
 function pubGroup(stage){return publicationStages.find(g=>g.stages.includes(stage))||publicationStages[publicationStages.length-1]}
@@ -840,8 +840,8 @@ function pubCounts(records){return Object.fromEntries(publicationStages.map(g=>[
 function renderSubmissionProgress(){
  const {ready,records}=publicationData,counts=pubCounts(records);
  const metrics=[
-  ['全部论文',records.length,'#356898'],['在投 / 处理中',counts.submitted+counts.review+counts.decision,'#426cb8'],
-  ['待返修',counts.revision,'#d39536'],['已录用 / 发表',counts.accepted,'#359777'],['退稿 / 撤稿',counts.closed,'#bd6470']
+  ['全部投稿',records.length,'#356898'],['在投 / 处理中',counts.submitted+counts.review+counts.decision,'#426cb8'],
+  ['返修 / 可重投',counts.revision,'#d39536'],['已录用 / 发表',counts.accepted,'#359777'],['退稿 / 撤稿',counts.closed,'#bd6470']
  ];
  $('#pubMetrics').replaceChildren(...metrics.map(([label,n,color])=>{const box=pubNode('div','pub-metric');box.style.setProperty('--pub-accent',color);box.append(pubNode('small','',label),pubNode('strong','',ready?n:'—'));return box}));
  const filter=$('#pubFilter'),chosen=filter.value;
@@ -854,11 +854,11 @@ function renderSubmissionProgress(){
  $('#pubDistribution').replaceChildren(...bands);
  const query=$('#pubQuery').value.trim().toLowerCase();
  const filtered=records.filter(r=>(!chosen||pubGroup(r.stage).key===chosen)&&(!query||[r.title,r.journal,r.author,r.status].join(' ').toLowerCase().includes(query))).sort((a,b)=>(b.updatedAt||b.submittedAt||'').localeCompare(a.updatedAt||a.submittedAt||'')||a.title.localeCompare(b.title));
- $('#pubMatch').textContent=ready?'显示 '+filtered.length+' / '+records.length+' 篇':'';
+ $('#pubMatch').textContent=ready?'显示 '+filtered.length+' / '+records.length+' 条':'';
  const list=$('#pubList');list.replaceChildren();
  if(!ready||!filtered.length){
   const empty=pubNode('div','pub-empty');
-  if(!ready){empty.append(pubNode('strong','','等待接入真实投稿记录'),pubNode('span','','尚未导入扩展快照，不显示虚构数据。管理员可导入 JSON / CSV，也可将扩展导出的文件交给 Leo 处理。'))}
+  if(!ready){empty.append(pubNode('strong','','等待接入真实投稿记录'),pubNode('span','','尚未导入扩展快照，不显示虚构数据。管理员可直接导入 mituan 投稿记录（.md）、JSON 或 CSV。'))}
   else empty.append(pubNode('strong','',records.length?'没有匹配的论文':'暂无论文记录'),pubNode('span','','可切换阶段或清除搜索条件。'));
   list.append(empty);return;
  }
@@ -893,15 +893,23 @@ async function loadSubmissionProgress(){
 }
 function inferPublicationStage(status){
  const x=status.normalize('NFKC').trim().toLowerCase();
- if(/reject|declin|not accepted|未录用|退稿|拒稿/.test(x))return 'rejected';
+ // Reviewer responses are not editorial decisions. Explicit resubmission invitations are grouped with action needed.
+ if(/reviewer|referee|审稿人|审稿邀请|专家接受|专家拒绝/.test(x)&&/accept|agree|declin|reject|invited|assigned|接受|同意|拒绝|邀请|分配/.test(x))return 'review';
+ if(/transfer offer accepted|author agrees to transfer|submission transferred|转投已接受|已转投|revision option expired|resubmission offer expired/.test(x))return 'unknown';
  if(/withdraw|撤稿|撤回/.test(x))return 'withdrawn';
- if(/published|publication online|online published|已发表|正式发表/.test(x))return 'published';
- if(/\baccepted\b|录用|接收/.test(x))return 'accepted';
- if(/revision submitted|resubmitted|返修已提交|已提交返修|重投已提交/.test(x))return 'submitted';
- if(/decision|reviews? completed|审稿完成|决定中|待决定|待决策/.test(x))return 'decision';
- if(/under review|peer review|reviewers? assigned|reviewers? invited|审稿中|外审|同行评审/.test(x))return 'review';
- if(/major revision|minor revision|revision required|revise|revision|返修|大修|小修/.test(x))return 'revision';
- if(/with editor|editor assigned|editor invited|editorial|编辑/.test(x))return 'editor';
+ if(/not yet accepted|pending acceptance|尚未录用/.test(x))return 'unknown';
+ if(/not yet sent (?:out )?for (?:peer )?review|尚未送审/.test(x))return 'submitted';
+ if(/(?:not|never) (?:been )?accepted|not accept|未录用|不录用|拒稿|退稿/.test(x)&&!/可重投|建议重投|允许重投/.test(x))return 'rejected';
+ if(/reject.{0,30}(?:do not|no invitation|cannot|not permitted|not allowed).{0,25}resubmi|resubmission.{0,12}not (?:permitted|allowed|encouraged)/.test(x))return 'rejected';
+ if(/reject(?:ed)?(?: and | & | - |\/| )resubmit|revise and resubmit|(?:reject|return).{0,60}(?:may be resubmitted|please resubmit|encourage resubmi|invitation to resubmit)|provisionally rejected|可重投|建议重投|允许重投/.test(x))return 'revision';
+ if(/reject|declin|拒稿|退稿/.test(x))return 'rejected';
+ if(/published|publication online|online published|已发表|正式发表|已见刊|已出版/.test(x))return 'published';
+ if(/revision (?:has been )?submitted|a revision has been submitted|resubmitted|已提交修改稿|返修已提交|已提交返修|重投已提交/.test(x))return 'submitted';
+ if(/decision|reviews? completed|awaiting.{0,30}recommendation|审稿完成|决定中|待决定|待决策/.test(x))return 'decision';
+ if(/under review|peer review|awaiting reviewer|reviewers? assigned|reviewers? invited|审稿中|外审|同行评审/.test(x))return 'review';
+ if(/major revision|minor revision|revision required|revision requested|revision needed|awaiting.{0,20}revision|in revision|revise|返修|大修|小修|待修改|退改/.test(x))return 'revision';
+ if(/\baccepted\b|^accept\b|录用|已接收|in production|in press|sent to production|待出版/.test(x))return 'accepted';
+ if(/with editor|editor assigned|editor invited|awaiting.{0,20}editor|editorial|编辑/.test(x))return 'editor';
  if(/submitted|submission complete|已投稿|已提交|投稿成功/.test(x))return 'submitted';
  if(/draft|preparing|准备|待投稿/.test(x))return 'preparing';
  return 'unknown';
@@ -931,10 +939,62 @@ function parsePubDelimited(text){
  if(new Set(head).size!==head.length)throw Error('CSV 表头重复');
  return rows.map((r,i)=>{if(r.length!==head.length)throw Error('第 '+(i+2)+' 行的字段数与表头不一致');return Object.fromEntries(head.map((k,j)=>[k,r[j]]))});
 }
+
+function parseMituanMarkdown(text){
+ const months=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+ const dateFrom=(d,m,y)=>{const n=months.indexOf(m.toLowerCase());if(n<0)throw Error('无法识别 mituan 日期：'+d+'-'+m+'-'+y);return pubDate(y+'-'+String(n+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'))};
+ const rows=[];let title='',attempt=null,inFence=false;
+ function finish(){
+  if(!attempt)return;
+  if(!attempt.status)attempt.status='待确认（导出未包含状态）';
+  rows.push(attempt);attempt=null;
+ }
+ for(const line of text.split(/\r?\n/)){
+  const raw=line.trim();
+  if(/^```(?:\s*text)?\s*$/.test(raw)){
+   if(!attempt)throw Error('mituan 代码块前缺少稿件记录');
+   if(inFence){inFence=false;finish()}else inFence=true;
+   continue;
+  }
+  if(!inFence){
+   const paper=raw.match(/^###\s+(.+)$/);
+   if(paper){if(attempt)throw Error('mituan 记录缺少闭合代码块');title=paper[1].trim();continue}
+   const version=raw.match(/^####\s+\d+\.\s+(.+)$/);
+   if(version){
+    if(!title||attempt)throw Error('mituan 稿件标题或记录格式不完整');
+    // The final bracketed field is the manuscript number; do not store or expose it.
+    const journal=version[1].replace(/\s*(?:（[^（）]*）|\([^()]*\))\s*$/,'').trim();
+    attempt={title,journal,author:'',status:'',submittedAt:'',updatedAt:''};continue;
+   }
+   continue;
+  }
+  if(!attempt||!raw)continue;
+  const event=raw.match(/^(?:(\d{1,2})-([A-Za-z]{3})-(\d{4}))?\s*:\s*(.+)$/);
+  if(event){
+   const date=event[1]?dateFrom(event[1],event[2],event[3]):'';
+   let status=event[4].trim();
+   // These are review-count/date events, not status transitions.
+   if(/^(?:审稿进度[：:]|review progress:|站点有更新|站点更新了审稿进度|site updated|决定日期|decision date)/i.test(status))continue;
+   if(!attempt.status&&/^submitted$/i.test(status)&&date)attempt.submittedAt=date;
+   status=status.replace(/\s*(?:（首次记录）|\(first recorded\))\s*$/i,'').trim();
+   if(status){attempt.status=status;attempt.updatedAt=date}
+   continue;
+  }
+  // Only an explicitly labeled author is retained, never editor/reviewer names or review-count details.
+  const authored=[...raw.matchAll(/(?:^|[；;])\s*(?:author|corresponding author|first author|作者|通讯作者|第一作者)\s*[:：]\s*([^；;]+)/gi)].map(m=>m[1].trim());
+  if(authored.length)attempt.author=[...new Set(authored)].join('、');
+ }
+ if(inFence||attempt)throw Error('mituan 导出记录不完整，请重新下载 Markdown');
+ if(!rows.length)throw Error('未识别到 mituan 稿件记录，请导出投稿记录而非账号备份');
+ return rows;
+}
+
 function parsePublicationFile(text){
  text=text.replace(/^\uFEFF/,'').trim();
  let records;
- if(/^[\[{]/.test(text)){
+ if(/^<!--\s*mituan\b/i.test(text)||(/^###\s+/m.test(text)&&/^####\s+\d+\./m.test(text))){
+  records=parseMituanMarkdown(text);
+ }else if(/^[\[{]/.test(text)){
   const obj=JSON.parse(text);
   records=Array.isArray(obj)?obj:['records','papers','manuscripts','submissions','data'].map(k=>obj?.[k]).find(Array.isArray);
  }else records=parsePubDelimited(text);
@@ -974,7 +1034,7 @@ $('#pubFile').onchange=async()=>{
  try{
   if(file.size>2000000)throw Error('文件超过2 MB，请仅导出论文状态记录');
   publicationPending=parsePublicationFile(await file.text());
-  $('#pubImportHint').textContent='识别到 '+publicationPending.length+' 篇论文。请核对题目、期刊及原始状态，确认将替换当前快照。';
+  $('#pubImportHint').textContent='识别到 '+publicationPending.length+' 条投稿记录。请核对题目、期刊及原始状态，确认将替换当前快照。';
   for(const r of publicationPending)$('#pubPreviewList').append(pubNode('div','',r.title+' · '+(r.journal||'期刊待补充')+' · '+r.status+'（'+publicationLabels[r.stage]+'）'));
   $('#pubImportConfirm').disabled=false;
  }catch(e){$('#pubImportError').textContent=e.message||'无法读取文件，可将扩展原始导出发给 Leo。'}
