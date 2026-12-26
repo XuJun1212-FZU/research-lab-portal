@@ -320,6 +320,37 @@ body:not(.lock) .brand{font-size:16px}
 .halfmonth-panel{background:linear-gradient(135deg,#f8fbff,#eef6fd);border:1px solid #d6e5f3;border-radius:18px;padding:16px 18px;box-shadow:0 8px 22px rgba(61,105,145,.08)}.halfmonth-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.halfmonth-heading h3{margin:0;color:#234f83;font-size:20px}.halfmonth-heading small{color:#7393b2;letter-spacing:1.5px;font-size:11px}.halfmonth-heading p{margin:5px 0 0;color:#6a8096;font-size:13px}.halfmonth-panel button{border:1px solid #cbddec;border-radius:9px;background:#fff;color:#315d88;padding:6px 10px}.halfmonth-status{font-size:12px;color:#74879a;margin:10px 0}.halfmonth-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}.halfmonth-list details{background:#fff;border:1px solid #e1ebf4;border-radius:13px;padding:11px 14px}.halfmonth-list summary{cursor:pointer;color:#285986;font-weight:650}.halfmonth-list article{border-top:1px solid #edf2f7;margin-top:9px;padding-top:9px}.halfmonth-list h4{margin:0 0 5px;font-size:13px;color:#416b92}.halfmonth-list p{margin:0 0 10px;white-space:pre-wrap;line-height:1.75;font-size:13px;color:#40566d}.halfmonth-list a{font-size:12px;color:#06c}
 @media(max-width:1000px){.growth-body{display:flex;flex-direction:column}.growth-heading{padding:16px}#growthPanel{min-height:65vh}.growth-controls{gap:5px}}
 #myTaskList .task-detail{display:block;font-size:11px;line-height:1.6;color:#765f48;margin-top:4px;overflow-wrap:anywhere}.growth-body:has(#growthCalendar[hidden]){grid-template-columns:1fr}
+#desk.viewer-open #results{display:none}
+#results{display:flex;flex:1;min-height:0;flex-direction:column;gap:12px;color:#173553;padding:18px;border:1px solid #dfe8f2;border-radius:18px;background:linear-gradient(120deg,#f7fbff,#fff 55%)}
+#results .resultsTop{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#desk #results h2{font-size:22px;letter-spacing:0;margin:0}
+#results small,#resultsStatus{font-size:12px;color:#586e85}
+#resultsStatus{margin-left:auto}
+#results button{font-size:14px;color:#225582;cursor:pointer}
+#results input{padding:8px 12px;border-radius:10px;border:1px solid #d5e1ec;font-size:14px;width:min(100%,245px);background:#fff;color:#18374f;margin-left:auto}
+#resultsTabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+#resultsTabs button{background:var(--tint);border-radius:14px;text-align:left;padding:12px;color:var(--ink);border:1px solid transparent}
+#resultsTabs button:is(:hover,[aria-pressed=true]){border-color:currentColor}
+#resultsTabs button[aria-pressed=true]{box-shadow:inset 0 -3px var(--ink)}
+#resultsTabs strong{display:block;font-size:26px;line-height:1.3;font-variant-numeric:tabular-nums}
+#resultsTabs i{display:block;width:100%;height:4px;background:#12325410;border-radius:6px;margin-top:7px}
+#resultsTabs em{display:block;height:100%;border-radius:6px;background:currentColor;opacity:.65}
+#results .resultsTop button[aria-pressed=true]{color:white;background:#245e98}
+#results .resultsTop button{padding:6px 10px;background:#edf4fc;border-radius:9px}
+#resultsList{overflow:auto;scrollbar-width:thin;flex:1;min-height:0}
+#resultsList details{border-top:1px solid #e0eaf3;padding:12px 4px;overflow-wrap:anywhere}
+#resultsList summary{cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:5px 12px;align-items:start;list-style:none;font-size:15px;line-height:1.55;font-weight:600}
+#resultsList summary:after{content:'＋';grid-area:1/3;color:#577da0}
+#resultsList details[open] summary:after{content:'－'}
+#resultsList summary span{font-size:12px;border-radius:6px;padding:3px 8px;background:var(--tint);color:var(--ink)}
+#resultsList summary small{grid-column:2;font-weight:400}
+#resultsList dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;background:#f6f9fd;border-radius:12px;padding:14px;font-size:14px;line-height:1.6;margin:10px 0}
+#resultsList dt{color:#526781}
+#resultsList dd{margin:0;white-space:pre-wrap}
+#resultsList a{font-size:14px;color:#06c}
+@media(max-width:1150px){#resultsTabs{grid-template-columns:repeat(4,1fr)}#resultsTabs button{padding:8px}#resultsTabs strong{font-size:21px}}
+@media(max-width:999px){#results{margin:16px 0;padding:12px}#resultsList{max-height:65vh;flex:auto}#resultsStatus{margin:0}#results input{width:100%}}
+@media(max-width:480px){#resultsTabs{grid-template-columns:repeat(3,1fr)}#resultsList summary{gap:6px}#resultsList summary small{grid-column:1/-1}}
 </style></head>
 <body class="lock"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -3 -3 -3 1 7.9"/></filter></defs></svg>
 <header><nav><div class="brand"><span class="marks"><img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" alt="福州大学"><img src="https://xujun1212-fzu.github.io/assets/academic/hydraulic-institute-logo.webp" alt="福州大学液压与气动技术研究所"><img src="https://xujun1212-fzu.github.io/assets/academic/zhixiao-heavy-load-logo.webp" alt="福州智效重载科技有限公司"><span><img src="https://xujun1212-fzu.github.io/assets/academic/dynamic-hydraulics-fz-lab.webp" alt="流体动力与电液智能控制团队"></span></span>分布式重载电液角单元系统与控制·课题小组</div><button id="account">成员登录</button></nav><div class="today"><time id="todayDate"></time><time id="todayTime" title="北京时间"></time><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="天气数据来自 Open-Meteo">福州闽侯　<span id="todayWeather">获取中…</span></a></div></header>
@@ -369,7 +400,21 @@ body:not(.lock) .brand{font-size:16px}
 <a class="rig layout-banner" href="https://xuqixu-fzu.github.io/102-labspace/" target="_blank" rel="noopener noreferrer"><div class="eyebrow">实验室空间与设备</div><h3>102 实验室<br>三维布局平台</h3><span class="pill">进入系统</span></a>
 </section>
 
-</div><section id="appViewer" hidden aria-label="系统内查看"><div class="appViewerHead"><strong id="appTitle">系统查看</strong><div><a id="appExternal" target="_blank" rel="noopener noreferrer">新窗口打开</a><button id="appClose" type="button">返回门户</button></div></div><iframe id="appFrame" title="系统内容" referrerpolicy="no-referrer" allow="fullscreen"></iframe></section><footer style="width:100%">福州大学 · 分布式重载电液角单元系统与控制·课题小组</footer></main>
+</div><section id="results" hidden aria-label="课题小组成果">
+ <div class="resultsTop">
+  <h2>课题小组成果</h2><small id="resultsCount"></small>
+  <span id="resultsStatus" role="status"></span><button id="resultsRefresh">刷新</button>
+ </div>
+ <div id="resultsTabs" role="group" aria-label="成果分类"></div>
+ <div class="resultsTop">
+  <button id="resultsAll" aria-pressed="true">全部成果</button>
+  <button id="resultsPending" hidden>待补名称</button>
+  <small id="resultsMatch" aria-live="polite"></small>
+  <input type="search" id="resultsSearch" placeholder="搜索名称、人员、年份" aria-label="搜索成果">
+ </div>
+ <div id="resultsList"></div>
+</section>
+<section id="appViewer" hidden aria-label="系统内查看"><div class="appViewerHead"><strong id="appTitle">系统查看</strong><div><a id="appExternal" target="_blank" rel="noopener noreferrer">新窗口打开</a><button id="appClose" type="button">返回门户</button></div></div><iframe id="appFrame" title="系统内容" referrerpolicy="no-referrer" allow="fullscreen"></iframe></section><footer style="width:100%">福州大学 · 分布式重载电液角单元系统与控制·课题小组</footer></main>
 <dialog id="glassDialog"><button id="hideTasks" class="quit" aria-label="关闭任务列表">×</button><h2>进行中的任务列表</h2><p></p><div id="gFull"></div></dialog><script>
 const $=s=>document.querySelector(s),modal=$('dialog')
 const film=$('#cover video')
@@ -521,6 +566,97 @@ $('#desk').addEventListener('click',event=>{
 let growthRows=[],growthLoaded=false,growthMode='month',growthDate=new Date(),growthPending=false,growthSource='growth'
 const localDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')
 function growthElement(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+const resultsColors=[
+ ['#e4efff','#235a9b'],['#dcf4f1','#126664'],['#efebfc','#65519b'],
+ ['#e6f1fa','#2b6387'],['#e5f3e8','#346d49'],['#fff1db','#8a5714'],['#fbeaf1','#924869']
+]
+let resultItems=[],resultFilter='all',resultsBusy=false
+function resultColor(node,index){
+ const [tint,ink]=resultsColors[index%resultsColors.length]
+ node.style.setProperty('--tint',tint)
+ node.style.setProperty('--ink',ink)
+}
+function selectResults(filter){
+ resultFilter=filter
+ $('#resultsSearch').value=''
+ renderResultList()
+}
+function renderResultList(){
+ const query=$('#resultsSearch').value.trim().toLowerCase()
+ $('#resultsAll').setAttribute('aria-pressed',resultFilter==='all')
+ $('#resultsPending').setAttribute('aria-pressed',resultFilter==='pending')
+ Array.from($('#resultsTabs').children).forEach((button,i)=>button.setAttribute('aria-pressed',resultFilter===i))
+ const matches=resultItems.filter(item=>{
+  const included=resultFilter==='pending'?!item.title:item.title&&(resultFilter==='all'||item.index===resultFilter)
+  return included&&item.search.includes(query)
+ })
+ $('#resultsMatch').textContent=matches.length+' 条'
+ const list=$('#resultsList')
+ const expanded=new Set([...list.querySelectorAll('details[open]')].map(node=>node.dataset.key))
+ const fragment=document.createDocumentFragment()
+ if(!matches.length)fragment.append(growthElement('p',query?'没有匹配的成果，请更换关键词。':'暂无记录','growth-empty'))
+ for(const item of matches){
+  const entry=document.createElement('details')
+  entry.dataset.key=item.table+'-'+item.id
+  entry.open=expanded.has(entry.dataset.key)
+  resultColor(entry,item.index)
+  const summary=document.createElement('summary')
+  summary.append(growthElement('span',item.category),growthElement('b',item.title||'名称待补充'))
+  const meta=item.fields.filter(([label,value])=>value.length<65&&!label.includes('引用格式')).slice(0,3)
+  if(meta.length)summary.append(growthElement('small',meta.map(([label,value])=>label+' '+value).join('　·　')))
+  entry.append(summary)
+  const info=document.createElement('dl')
+  for(const [label,value] of item.fields)info.append(growthElement('dt',label),growthElement('dd',value))
+  if(info.children.length)entry.append(info)
+  const link=growthElement('a','查看钉钉原记录')
+  link.target='_blank'
+  link.rel='noopener noreferrer'
+  link.href='https://alidocs.dingtalk.com/notable/record?dentryUuid=l6Pm2Db8D4Qj675ese4RkErE8xLq0Ee4&sheetId='+encodeURIComponent(item.table)+'&rowId='+encodeURIComponent(item.id)
+  entry.append(link)
+  fragment.append(entry)
+ }
+ list.replaceChildren(fragment)
+}
+async function loadResults(){
+ if(!token||resultsBusy||$('#results').hidden)return
+ resultsBusy=true
+ const status=$('#resultsStatus')
+ status.textContent='正在读取成果…'
+ try{
+  const {groups,stamp}=await api('results')
+  if(!groups?.length){status.textContent='等待首次同步';return}
+  const counts=groups.map(g=>g.rows.filter(row=>row.title).length)
+  const total=counts.reduce((sum,n)=>sum+n,0)
+  const max=Math.max(1,...counts)
+  resultItems=groups.flatMap((g,index)=>g.rows.map(row=>({
+   ...row,index,category:g.name,table:g.id,
+   search:[g.name,row.title,...row.fields.flat()].join(' ').toLowerCase()
+  })))
+  $('#resultsCount').textContent='共 '+total+' 条具名记录'
+  const pending=resultItems.length-total
+  $('#resultsPending').hidden=!pending
+  $('#resultsPending').textContent='待补名称 '+pending
+  if(!pending&&resultFilter==='pending')resultFilter='all'
+  $('#resultsTabs').replaceChildren(...groups.map((group,index)=>{
+   const button=growthElement('button',group.name)
+   resultColor(button,index)
+   const bar=document.createElement('i'),fill=document.createElement('em')
+   fill.style.width=100*counts[index]/max+'%'
+   bar.append(fill)
+   button.append(growthElement('strong',String(counts[index])),bar)
+   button.onclick=()=>selectResults(index)
+   return button
+  }))
+  renderResultList()
+  status.textContent='同步于 '+new Date(stamp).toLocaleString('zh-CN')
+ }catch(e){status.textContent=e.message}
+ finally{resultsBusy=false}
+}
+$('#resultsRefresh').onclick=loadResults
+$('#resultsAll').onclick=()=>selectResults('all')
+$('#resultsPending').onclick=()=>selectResults('pending')
+$('#resultsSearch').oninput=renderResultList
+setInterval(()=>{if(!document.hidden)loadResults()},300000)
 function ensureGrowthSource(){
  if($('#growthSource'))return
  const select=document.createElement('select');select.id='growthSource';select.setAttribute('aria-label','成长内容类型');select.append(new Option('更新日志','growth'),new Option('半月志','halfmonth'));$('#growthYear').before(select)
@@ -842,6 +978,8 @@ const panels=[$('#tasks'),$('.grid'),$('.rig'),$('.chassis-banner'),$('.layout-b
 categories.forEach((button,index)=>button.onclick=()=>{
  const i=[0,7,6,1,2,3,5][index]
  $('#appClose').click()
+ $('#results').hidden=i!==2
+ if(i===2)loadResults()
  $('#growthPanel').hidden=i!==7
  if(i===7)loadGrowth()
  $('#quickLinks').hidden=i!==6
