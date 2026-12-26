@@ -380,6 +380,7 @@ body:not(.lock) .brand{font-size:16px}
 .team-card:hover{border-color:#bdd4e9;box-shadow:0 8px 18px #28466b15}
 .team-photo{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;aspect-ratio:3/4;background:linear-gradient(145deg,#eaf3fc,#d8e6f2);border-radius:12px;color:#6382a5;font-size:28px;font-weight:600}
 .team-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.team-photo.full-portrait img{object-fit:contain;object-position:center;background:#fff;border-radius:inherit}
 .team-info{min-width:0}
 #desk .team-info h4{margin:0;font-size:17px;letter-spacing:.02em;color:#173553;line-height:1.2}
 .team-role{display:inline-block;color:#255e98;background:#edf5fd;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:600;margin:5px 0;line-height:1.5}
@@ -659,7 +660,7 @@ async function loadTeamDirectory(){
 function renderTeam(){
  const build=(member,isAdvisor)=>{
   const card=teamNode('article','team-card'+(member.name==='徐浚'?' team-lead':''));
-  const photo=teamNode('div','team-photo',Array.from(member.name)[0]);
+  const photo=teamNode('div','team-photo'+(['孙辉','朱军'].includes(member.name)?' full-portrait':''),Array.from(member.name)[0]);
   if(member.photo){const img=teamNode('img');img.alt=member.name;img.loading='lazy';img.decoding='async';img.src=new URL(member.photo,teamPhotoBase).href;img.addEventListener('error',()=>img.remove());photo.append(img)}
   const info=teamNode('div','team-info');info.append(teamNode('h4','',member.name),teamNode('span','team-role',member.role||'团队成员'));
   if(member.intro)info.append(teamNode('p','team-intro',member.intro));
