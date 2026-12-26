@@ -392,7 +392,7 @@ body:not(.lock) .brand{font-size:16px}
 .team-meta .team-pending{color:#8492a1;font-weight:400}
 .team-contact{grid-column:1/-1;border-top:1px solid #e8eef6;padding:7px 0 0;margin:0;gap:4px}.team-contact div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:7px;align-items:start}.team-contact dd{text-align:right;overflow-wrap:anywhere;word-break:break-word;line-height:1.45}.team-contact dt{white-space:nowrap}
 .team-extra{font-size:11px;color:#607b97;margin-top:5px}
-.team-note{font-size:11px;color:#71849a;margin:0;padding:3px 2px}
+.team-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 .team-attendance{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .team-attendance-stat{background:#edf6ff;border:1px solid #d8e7f6;border-radius:10px;padding:7px 8px;min-width:0;color:#245c91}
@@ -477,7 +477,7 @@ body:not(.lock) .brand{font-size:16px}
 <section id="teamPanel" hidden aria-label="团队之家">
 <section aria-labelledby="advisorHeading"><div class="team-section-head"><h3 id="advisorHeading">指导老师</h3><small>学术指导与科研引领</small></div><div id="teamAdvisorCards" class="team-advisors"></div></section>
 <section aria-labelledby="studentHeading"><div class="team-section-head"><h3 id="studentHeading">团队成员</h3><small>携手成长 · 协同创新</small></div><div id="teamStudentCards" class="team-students"></div></section>
-<p class="team-note">资料及照片来源：徐浚学术简历。入组日期按实际记录填写；工龄为入组至今的连续时长，未确认的日期不作推测。 <span id="teamDateStatus" role="status" aria-live="polite"></span><span id="teamAttendanceStatus" role="status" aria-live="polite">人事考勤数据待同步。</span></p>
+<div class="team-status"><span id="teamDateStatus" role="status" aria-live="polite"></span><span id="teamAttendanceStatus" role="status" aria-live="polite">人事考勤数据待同步。</span></div>
 </section>
 <section id="appViewer" hidden aria-label="系统内查看"><div class="appViewerHead"><strong id="appTitle">系统查看</strong><div><a id="appExternal" target="_blank" rel="noopener noreferrer">新窗口打开</a><button id="appClose" type="button">返回门户</button></div></div><iframe id="appFrame" title="系统内容" referrerpolicy="no-referrer" allow="fullscreen"></iframe></section><footer style="width:100%">福州大学 · 分布式重载电液角单元系统与控制·课题小组</footer></main>
 <dialog id="glassDialog"><button id="hideTasks" class="quit" aria-label="关闭任务列表">×</button><h2>进行中的任务列表</h2><p></p><div id="gFull"></div></dialog><script>
@@ -662,7 +662,7 @@ async function loadTeamDirectory(){
    teamAttendance=new Map(attendance.members.filter(m=>m&&typeof m.name==='string'&&['tripCount','tripDays','leaveCount','leaveDays'].every(k=>typeof m[k]==='number'&&Number.isFinite(m[k])&&m[k]>=0)).map(m=>[m.name,m]));
    $('#teamAttendanceStatus').textContent='考勤数据 · 钉钉人事考勤-管理系统 · 上次核对 '+attendance.stamp+'（仅已完成且同意的审批；2027年度出差按审批日期、2027年度请假按开始日期统计）。';
   }else $('#teamAttendanceStatus').textContent='人事考勤数据待同步。';
-  renderTeam();$('#teamDateStatus').textContent='工龄按北京时间当天精确计算至日。';
+  renderTeam();$('#teamDateStatus').textContent='入组时长按北京时间当天精确计算至日。';
  }catch{ $('#teamDateStatus').textContent='成员资料暂不可用，重新进入团队之家可重试。';if(teamAttendance.size===0)$('#teamAttendanceStatus').textContent='考勤数据暂不可用。'; }finally{teamDateLoading=false;}
 }
 function renderTeam(){
@@ -675,8 +675,8 @@ function renderTeam(){
   if(!isAdvisor){
    const data=teamProfiles.get(member.name)||{},joined=data.joined||null;
    const list=teamNode('dl','team-meta'),tenure=teamTenure(joined);
-   for(const [label,value] of [['入组日期',joined],['工龄',tenure]]){
-    const row=teamNode('div');row.append(teamNode('dt','',label),teamNode('dd',value?(label==='工龄'?'team-tenure':''):'team-pending',value||'待补充'));list.append(row)
+   for(const [label,value] of [['入组日期',joined],['入组',tenure]]){
+    const row=teamNode('div');row.append(teamNode('dt','',label),teamNode('dd',value?(label==='入组'?'team-tenure':''):'team-pending',value||'待补充'));list.append(row)
    }
    info.append(list);if(member.extra)info.append(teamNode('p','team-extra',member.extra));
   }
@@ -689,6 +689,7 @@ function renderTeam(){
    }
    card.append(contact);
    const stats=teamAttendance.get(member.name),attendanceBox=teamNode('div','team-attendance');
+   attendanceBox.title=$('#teamAttendanceStatus').textContent;
    for(const [label,kind,count,days] of [['2027年度出差','trip',stats?.tripCount,stats?.tripDays],['2027年度请假','leave',stats?.leaveCount,stats?.leaveDays]]){
     const ok=typeof count==='number'&&typeof days==='number';
     const stat=teamNode('div','team-attendance-stat '+kind+(ok?'':' pending'));
