@@ -664,9 +664,9 @@ async function loadTeamDirectory(){
   const {members,attendance}=await api('team-directory');
   if(!Array.isArray(members))throw Error('团队信息格式无效');
   teamProfiles=new Map(members.filter(m=>m&&typeof m.name==='string').map(m=>[m.name,{joined:teamTenure(m.joined)!==null?m.joined:null,studentId:typeof m.studentId==='string'?m.studentId:null,email:typeof m.email==='string'?m.email:null,birthday:typeof m.birthday==='string'?m.birthday:null}]));
-  if(attendance&&Array.isArray(attendance.members)&&typeof attendance.stamp==='string'){
+  if(attendance&&attendance.tripYear===2026&&attendance.leaveYear===2027&&Array.isArray(attendance.members)&&typeof attendance.stamp==='string'){
    teamAttendance=new Map(attendance.members.filter(m=>m&&typeof m.name==='string'&&['tripCount','tripDays','leaveCount','leaveDays'].every(k=>typeof m[k]==='number'&&Number.isFinite(m[k])&&m[k]>=0)).map(m=>[m.name,m]));
-   $('#teamAttendanceStatus').textContent='考勤数据 · 钉钉人事考勤-管理系统 · 上次核对 '+attendance.stamp+'（已完成且同意的审批；按出差单、请假单分类，后者含公出）。';
+   $('#teamAttendanceStatus').textContent='考勤数据 · 钉钉人事考勤-管理系统 · 上次核对 '+attendance.stamp+'（仅已完成且同意的审批；2026年度出差按审批日期、2027年度请假按开始日期统计）。';
   }else $('#teamAttendanceStatus').textContent='人事考勤数据待同步。';
   renderTeam();$('#teamDateStatus').textContent='工龄按北京时间当天精确计算至日。';
  }catch{ $('#teamDateStatus').textContent='成员资料暂不可用，重新进入团队之家可重试。';if(teamAttendance.size===0)$('#teamAttendanceStatus').textContent='考勤数据暂不可用。'; }finally{teamDateLoading=false;}
@@ -695,7 +695,7 @@ function renderTeam(){
    }
    card.append(contact);
    const stats=teamAttendance.get(member.name),attendanceBox=teamNode('div','team-attendance');
-   for(const [label,kind,count,days] of [['出差','trip',stats?.tripCount,stats?.tripDays],['请假','leave',stats?.leaveCount,stats?.leaveDays]]){
+   for(const [label,kind,count,days] of [['2026年度出差','trip',stats?.tripCount,stats?.tripDays],['2027年度请假','leave',stats?.leaveCount,stats?.leaveDays]]){
     const ok=typeof count==='number'&&typeof days==='number';
     const stat=teamNode('div','team-attendance-stat '+kind+(ok?'':' pending'));
     stat.append(teamNode('small','',label),teamNode('strong','',ok?count+' 次 · '+new Intl.NumberFormat('zh-CN',{maximumFractionDigits:3}).format(days)+' 天':'待同步'));
