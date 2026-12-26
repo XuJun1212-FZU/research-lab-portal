@@ -365,13 +365,11 @@ body:not(.lock) .brand{font-size:16px}
 /* Team directory */
 #teamPanel{color:#173553;min-width:0;display:flex;flex-direction:column;gap:13px;min-height:0;flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#c0d2e3 transparent;padding:0 2px 8px}
 #desk.viewer-open>#teamPanel{display:none!important}
-.team-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 22px;background:linear-gradient(112deg,#f5faff,#e0edf9);border:1px solid #d4e4f4;border-radius:20px;color:#244d78}
-.team-head small{font-size:11px;letter-spacing:2px;color:#6482a3;font-weight:600}
-#desk .team-head h2{font-size:28px;letter-spacing:0;margin:2px 0}
-.team-head p{font-size:13px;color:#54708e}
-.team-counts{display:flex;gap:10px;flex-shrink:0}
-.team-counts div{display:grid;grid-template-columns:auto auto;align-items:baseline;gap:8px;padding:9px 14px;background:#ffffffb8;border:1px solid #d6e5f4;border-radius:12px;font-size:12px;color:#45617d}
-.team-counts strong{font-size:25px;color:#265e99;line-height:1.2}
+.team-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:5px 14px;background:linear-gradient(112deg,#f5faff,#e0edf9);border:1px solid #d4e4f4;border-radius:14px;color:#244d78}
+#desk .team-head h2{font-size:20px;letter-spacing:0;margin:0;line-height:1.2}
+.team-counts{display:flex;flex-wrap:wrap;gap:6px;flex-shrink:0}
+.team-counts div{display:grid;grid-template-columns:auto auto;align-items:baseline;gap:6px;padding:2px 9px;background:#ffffffb8;border:1px solid #d6e5f4;border-radius:9px;font-size:12px;color:#45617d;white-space:nowrap}
+.team-counts strong{font-size:19px;color:#265e99;line-height:1.2}
 .team-section-head{display:flex;align-items:center;gap:9px;margin:1px 0 8px;color:#244d78}
 .team-section-head h3{font-size:17px;letter-spacing:0}
 .team-section-head small{color:#71869b;font-size:12px}
@@ -400,8 +398,8 @@ body:not(.lock) .brand{font-size:16px}
 .team-note{font-size:11px;color:#71849a;margin:0;padding:3px 2px}
 @media(min-width:1000px) and (max-width:1430px){.team-card{grid-template-columns:60px minmax(0,1fr);padding:11px;gap:9px}.team-intro,.team-meta{font-size:11px}}
 @media(max-width:1150px){.team-students{grid-template-columns:repeat(3,minmax(0,1fr))}.team-advisors{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:999px){#teamPanel{overflow:visible;min-height:0;flex:auto}.team-head{padding:16px}.team-advisors,.team-students{grid-template-columns:repeat(2,minmax(0,1fr))}.team-card{grid-template-columns:70px minmax(0,1fr)}}
-@media(max-width:590px){.team-head{align-items:flex-start;flex-direction:column;gap:10px}.team-counts{width:100%}.team-counts div{flex:1;justify-content:space-between}.team-advisors,.team-students{grid-template-columns:1fr}.team-card{grid-template-columns:80px minmax(0,1fr)}}
+@media(max-width:999px){#teamPanel{overflow:visible;min-height:0;flex:auto}.team-advisors,.team-students{grid-template-columns:repeat(2,minmax(0,1fr))}.team-card{grid-template-columns:70px minmax(0,1fr)}}
+@media(max-width:590px){ .team-head{padding:5px 10px;gap:5px 8px}.team-counts{gap:4px}.team-counts div{padding:2px 6px;font-size:11px}#desk .team-head h2{font-size:18px}.team-advisors,.team-students{grid-template-columns:1fr}.team-card{grid-template-columns:80px minmax(0,1fr)}}
 
 </style></head>
 <body class="lock"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -3 -3 -3 1 7.9"/></filter></defs></svg>
@@ -471,7 +469,7 @@ body:not(.lock) .brand{font-size:16px}
  <div id="resultsList"></div>
 </section>
 <section id="teamPanel" hidden aria-label="团队之家">
-<div class="team-head"><div><small>OUR RESEARCH TEAM</small><h2>团队之家</h2><p>分布式重载电液角单元系统与控制 · 课题小组</p></div><div class="team-counts" aria-label="团队人数"><div>指导老师<strong id="teamAdvisorCount">3</strong></div><div>学生成员<strong id="teamStudentCount">8</strong></div></div></div>
+<div class="team-head"><h2>团队之家</h2><div class="team-counts" aria-label="团队人数"><div>指导老师<strong id="teamAdvisorCount">3</strong></div><div>学生成员<strong id="teamStudentCount">8</strong></div></div></div>
 <section aria-labelledby="advisorHeading"><div class="team-section-head"><h3 id="advisorHeading">指导老师</h3><small>学术指导与科研引领</small></div><div id="teamAdvisorCards" class="team-advisors"></div></section>
 <section aria-labelledby="studentHeading"><div class="team-section-head"><h3 id="studentHeading">团队成员</h3><small>携手成长 · 协同创新</small></div><div id="teamStudentCards" class="team-students"></div></section>
 <p class="team-note">资料及照片来源：徐浚学术简历。入组日期按实际记录填写；工龄为入组至今的连续时长，未确认的日期不作推测。 <span id="teamDateStatus" role="status" aria-live="polite"></span></p>
