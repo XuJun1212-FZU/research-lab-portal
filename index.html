@@ -1073,7 +1073,7 @@ function inferPublicationStage(status){
  if(/decision|(?:required )?reviews? (?:completed|complete|received)|awaiting.{0,30}recommendation|审稿完成|决定中|待决定|待决策/.test(x))return 'decision';
  if(/under review|peer review|awaiting.{0,20}(?:reviewer|referee)|reviewers? assigned|reviewers? invited|reviewers? accepted|review in progress|reviewer scores|reviewer selection|reviewer assignment|reviewer invitation|reviewing|审稿中|外审|同行评审|审稿人|送审/.test(x))return 'review';
  if(/major revision|minor revision|revision required|revision requested|revision needed|awaiting.{0,20}revision|in revision|revise|返修|大修|小修|待修改|退改/.test(x))return 'revision';
- if(/\baccepted\b|^accept\b|录用|已接收|in production|in press|sent to production|待出版/.test(x))return 'accepted';
+ if(/\baccepted\b|^accept\b|\bcompleted\s*[-–—:]\s*accept\b|录用|已接收|in production|in press|sent to production|待出版/.test(x))return 'accepted';
  if(/with (?:the )?(?:handling |associate |chief )?editor|editor assigned|editor invited|(?:awaiting|pending).{0,30}(?:editor|eic|ae|adm)|(?:in|with) (?:the )?(?:eic|ae|editor|editorial|admin)(?:[ -]office)?\b|editor in chief|editorial|initial check|technical check|quality check|manuscript check|admin processing|under consideration|编辑|初审|形式审查/.test(x))return 'editor';
  if(/submitted|submission complete|manuscript received|^received$|new submission|已投稿|已提交|投稿成功/.test(x))return 'submitted';
  if(/draft|preparing|准备|待投稿/.test(x))return 'preparing';
