@@ -515,6 +515,8 @@ body:not(.lock) .brand{font-size:16px}
 .pub-paper h4{font-size:14px;line-height:1.48;margin:0;color:#213b57;overflow-wrap:anywhere}
 .pub-pill{font-size:11px;font-weight:700;color:var(--pub-accent);border:1px solid var(--pub-accent);background:white;border-radius:12px;padding:3px 7px;white-space:normal;overflow-wrap:anywhere;max-width:43%;flex-shrink:0}
 .pub-meta{font-size:12px;color:#60778e;line-height:1.5;overflow-wrap:anywhere}
+.pub-owners{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-radius:9px;background:#edf4fa;padding:6px 8px;min-width:0}.pub-owners>strong{font-size:11px;color:#536d87;white-space:nowrap}.pub-owner-chip{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #c8dcef;border-radius:20px;padding:3px 7px;color:#285987;font-size:12px;font-weight:650;overflow-wrap:anywhere}.pub-owner-empty{font-size:12px;color:#6a8197}.pub-owner-edit{margin-left:auto;font-size:11px;padding:4px 8px;white-space:nowrap}
+#pubOwnerDialog{box-sizing:border-box;width:min(580px,94vw);max-height:88svh;padding:26px 20px 18px}#pubOwnerDialog h2{font-size:21px;margin:0 22px 10px;text-align:center}#pubOwnerPaper{background:#edf4fa;font-size:13px;font-weight:650;color:#2b5075;border-radius:10px;padding:10px;overflow-wrap:anywhere;line-height:1.5;margin:8px 0 12px}#pubOwnerCount{color:#456f97;font-size:12px;margin:4px 0 8px}#pubOwnerChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;max-height:45svh;overflow:auto;padding:3px}.pub-owner-option{cursor:pointer;display:flex;align-items:center;gap:8px;border:1px solid #d8e5ef;background:#f8fafc;border-radius:11px;padding:10px 8px;color:#25496c;font-size:13px;min-width:0}.pub-owner-option:has(input:checked){border:1px solid #4784bb;background:#e8f2fd;box-shadow:inset 0 0 0 1px #4784bb}.pub-owner-option input{width:16px;height:16px;flex-shrink:0;margin:0;accent-color:#2d6ca5}.pub-owner-initial{width:29px;height:29px;flex-shrink:0;display:grid;place-items:center;background:#d8e8fa;border-radius:50%;color:#2a5d91;font-weight:700}.pub-owner-option b{display:block;overflow-wrap:anywhere}.pub-owner-option small{display:block;color:#7289a1;font-size:10px;font-weight:400;margin-top:2px}#pubOwnerError{font-size:12px;color:#ad3440;min-height:16px;margin:8px 0}#pubOwnerDialog .pub-actions{justify-content:flex-end;margin-top:10px}
 .pub-raw{font-size:12px;color:#304e6e;overflow-wrap:anywhere}
 .pub-raw b{font-weight:650;color:var(--pub-accent)}
 .pub-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px;color:#637991;font-size:11px}
@@ -523,6 +525,7 @@ body:not(.lock) .brand{font-size:16px}
 .pub-lane span{position:relative;font-size:10px;text-align:center;color:#8093a8;padding-top:10px;line-height:1.15}
 .pub-lane span::before{content:'';display:block;position:absolute;top:0;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#c6d4e3}
 .pub-lane span.current{color:var(--pub-accent);font-weight:700}.pub-lane span.current::before{background:var(--pub-accent);box-shadow:0 0 0 3px #dce9f7}
+.pub-history{font-size:12px;color:#345d85;border-top:1px dashed #d6e3ef;padding-top:6px}.pub-history summary{cursor:pointer;font-weight:650;color:#315e89;padding:3px 0}.pub-history-entry{border-left:2px solid #c4d9ee;background:#f0f5fb;border-radius:0 7px 7px 0;margin:6px 0 0;padding:6px 8px;overflow-wrap:anywhere}.pub-history-entry strong,.pub-history-entry small{display:block}.pub-history-entry small{font-size:10px;color:#698097;margin:3px 0}.pub-history-entry p{margin:2px 0;line-height:1.4}
 .pub-empty{grid-column:1/-1;text-align:center;background:#f5f8fc;border:1px dashed #cdddec;border-radius:13px;color:#607b95;padding:30px 15px;line-height:1.7}
 .pub-empty strong{display:block;color:#375a7b;font-size:16px;margin-bottom:3px}
 #pubImportDialog{width:min(720px,94vw);padding:30px 20px 18px;max-height:88svh;box-sizing:border-box}
@@ -723,7 +726,7 @@ body:not(.lock) .brand{font-size:16px}
 <div class="pub-hero"><div><small>PUBLICATION PIPELINE</small><h2>成果进度</h2><p id="pubSource" role="status" aria-live="polite">论文投稿进度 · 正在读取</p></div><div class="pub-actions"><button id="pubRefresh" type="button" class="pub-btn">刷新快照</button><button id="pubImport" type="button" class="pub-btn primary" hidden>导入投稿记录</button><input id="pubFile" type="file" accept=".md,.markdown,.json,.csv,.tsv,text/markdown,application/json,text/csv" hidden></div></div>
 <div id="pubMetrics" class="pub-metrics" aria-label="论文进度概览"></div>
 <section class="pub-section" aria-label="投稿阶段分布"><h3>投稿阶段分布</h3><div id="pubDistribution" class="pub-distribution" aria-label="按当前状态统计"></div><div id="pubStages" class="pub-stages"></div></section>
-<section class="pub-section" aria-label="论文跟进"><div class="pub-controls"><h3>论文跟进 · 按阶段分类</h3><small id="pubMatch"></small><select id="pubFilter" aria-label="按投稿阶段筛选"><option value="">全部阶段</option></select><input id="pubQuery" type="search" placeholder="搜索论文、期刊、人员" aria-label="搜索论文记录"></div><div id="pubList" class="pub-list"></div></section>
+<section class="pub-section" aria-label="论文跟进"><div class="pub-controls"><h3>论文跟进 · 按阶段分类</h3><small id="pubMatch"></small><select id="pubFilter" aria-label="按投稿阶段筛选"><option value="">全部阶段</option></select><input id="pubQuery" type="search" placeholder="搜索论文、期刊、负责人" aria-label="搜索论文记录"></div><div id="pubList" class="pub-list"></div></section>
 </section>
 <section id="teamPanel" hidden aria-label="团队之家">
 <section aria-labelledby="advisorHeading"><div class="team-section-head"><h3 id="advisorHeading">指导老师</h3><small>学术指导与科研引领</small></div><div id="teamAdvisorCards" class="team-advisors"></div></section>
@@ -731,7 +734,7 @@ body:not(.lock) .brand{font-size:16px}
 <div class="team-status"><span id="teamDateStatus" role="status" aria-live="polite"></span><span id="teamAttendanceStatus" role="status" aria-live="polite">人事考勤数据待同步。</span></div>
 </section>
 <section id="appViewer" hidden aria-label="系统内查看"><div class="appViewerHead"><strong id="appTitle">系统查看</strong><div><a id="appExternal" target="_blank" rel="noopener noreferrer">新窗口打开</a><button id="appClose" type="button">返回门户</button></div></div><iframe id="appFrame" title="系统内容" referrerpolicy="no-referrer" allow="fullscreen"></iframe></section><footer style="width:100%">福州大学 · 分布式重载电液角单元系统与控制·课题小组</footer></main>
-<dialog id="pubImportDialog" aria-labelledby="pubImportTitle"><button id="pubImportClose" class="quit" type="button" aria-label="取消导入">×</button><h2 id="pubImportTitle">核对投稿数据</h2><p id="pubImportHint">仅导入论文题目、期刊、作者、状态和日期；不会保存账号密码、Cookie、审稿意见等内容。</p><p id="pubImportError" role="alert"></p><label class="pub-audience"><input id="pubShareTeam" type="checkbox"> 向已登录的课题组成员展示本次快照（不勾选则仅管理员可见）</label><div id="pubPreviewList"></div><div class="pub-actions" style="margin-top:12px;justify-content:flex-end"><button id="pubImportCancel" type="button" class="pub-btn">取消</button><button id="pubImportConfirm" type="button" class="pub-btn primary">确认替换投稿快照</button></div></dialog><dialog id="taskSankeyDialog" aria-labelledby="taskSankeyTitle"><button id="sankeyClose" class="quit" type="button" aria-label="关闭桑基图">×</button><h2 id="taskSankeyTitle">任务进度分布 · 人员跟进情况</h2><p>流带宽度 = 任务数量；共同负责按一组统计，不重复计数。点击右侧负责人可筛选任务列表。</p><figure id="taskSankeyLarge" class="sankey-figure" aria-label="任务进度分布和人员跟进情况桑基图"></figure></dialog><dialog id="glassDialog"><button id="hideTasks" class="quit" aria-label="关闭任务列表">×</button><h2>进行中的任务列表</h2><p></p><div id="gFull"></div></dialog><dialog id="journalDialog" aria-labelledby="journalTitle">
+<dialog id="pubImportDialog" aria-labelledby="pubImportTitle"><button id="pubImportClose" class="quit" type="button" aria-label="取消导入">×</button><h2 id="pubImportTitle">核对投稿数据</h2><p id="pubImportHint">仅导入论文题目、期刊、作者、状态和日期；不会保存账号密码、Cookie、审稿意见等内容。</p><p id="pubImportError" role="alert"></p><label class="pub-audience"><input id="pubShareTeam" type="checkbox"> 向已登录的课题组成员展示本次快照（不勾选则仅管理员可见）</label><div id="pubPreviewList"></div><div class="pub-actions" style="margin-top:12px;justify-content:flex-end"><button id="pubImportCancel" type="button" class="pub-btn">取消</button><button id="pubImportConfirm" type="button" class="pub-btn primary">确认替换投稿快照</button></div></dialog><dialog id="pubOwnerDialog" aria-labelledby="pubOwnerTitle"><button id="pubOwnerClose" class="quit" type="button" aria-label="关闭负责人选择">×</button><h2 id="pubOwnerTitle">选择稿件负责人</h2><div id="pubOwnerPaper"></div><p id="pubOwnerCount" role="status">可勾选多位系统成员</p><div id="pubOwnerChoices" role="group" aria-label="系统成员"></div><p id="pubOwnerError" role="alert"></p><div class="pub-actions"><button id="pubOwnerCancel" type="button" class="pub-btn">取消</button><button id="pubOwnerSave" type="button" class="pub-btn primary">保存负责人</button></div></dialog><dialog id="taskSankeyDialog" aria-labelledby="taskSankeyTitle"><button id="sankeyClose" class="quit" type="button" aria-label="关闭桑基图">×</button><h2 id="taskSankeyTitle">任务进度分布 · 人员跟进情况</h2><p>流带宽度 = 任务数量；共同负责按一组统计，不重复计数。点击右侧负责人可筛选任务列表。</p><figure id="taskSankeyLarge" class="sankey-figure" aria-label="任务进度分布和人员跟进情况桑基图"></figure></dialog><dialog id="glassDialog"><button id="hideTasks" class="quit" aria-label="关闭任务列表">×</button><h2>进行中的任务列表</h2><p></p><div id="gFull"></div></dialog><dialog id="journalDialog" aria-labelledby="journalTitle">
  <button class="quit" id="journalClose" type="button" aria-label="关闭每日进度窗口">×</button>
  <div class="journal-eyebrow">DAILY RESEARCH LOG</div>
  <h2 id="journalTitle">填写每日进度</h2><p class="journal-hint">选择正在执行的任务，记录今天的进展。人员与填写时间自动生成，修改保留历史版本。门户日志仅当前账户可见，不改动钉钉原记录。</p>
@@ -977,7 +980,8 @@ const publicationStages=[
  {key:'closed',label:'退稿 / 撤稿',stages:['rejected','withdrawn'],color:'#bd6470'}
 ];
 const publicationLabels={preparing:'待投稿',submitted:'已投稿',editor:'编辑处理',review:'同行评审',decision:'决定处理中',revision:'返修/可重投',accepted:'已录用',published:'已发表',rejected:'退稿',withdrawn:'撤稿',unknown:'原始状态'};
-let publicationData={ready:false,records:[],stamp:null,canImport:false,visibility:null},publicationLoading=false,publicationPending=null;
+let publicationData={ready:false,records:[],stamp:null,canImport:false,canAssign:false,visibility:null},publicationLoading=false,publicationPending=null;
+let pubOwnerEditing=null,pubOwnerSaving=false;
 function pubNode(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
 function pubRawStatus(r){const raw=String(r.status||'').trim();return !raw||/^待确认（导出未包含状态）$/.test(raw)?'未提供状态':raw}
 function pubStage(r){const inferred=inferPublicationStage(pubRawStatus(r));return inferred!=='unknown'?inferred:(r.stage in publicationLabels?r.stage:'unknown')}
@@ -989,16 +993,67 @@ function pubGroup(r){
  return {key:'source:'+label.normalize('NFKC').toLowerCase(),label,stages:['unknown'],color:'#607d98'}
 }
 function pubLabel(r){const stage=pubStage(r);return stage==='unknown'?pubGroup(r).label:publicationLabels[stage]}
+function pubMergeRecords(rawRecords){
+ // Only join an explicitly resubmitted revision to the next version of the same title and journal.
+ // Keep independent/new-journal attempts and all original snapshot data intact.
+ const norm=x=>String(x||'').normalize('NFKC').trim().replace(/\s+/gu,' ').toLowerCase();
+ const isRevisionSubmitted=r=>/revision\s+(?:has\s+been\s+)?submitted|revision submitted|已提交(?:修改稿|返修)|返修已提交/i.test(String(r.status||''));
+ const buckets=new Map;
+ for(const r of rawRecords){const key=JSON.stringify([norm(r.title),norm(r.journal)]);if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(r)}
+ const out=[];
+ const make=chain=>{
+  if(chain.length===1)return chain[0];
+  const first=chain[0],latest=chain[chain.length-1];
+  // Keep the last user-confirmed responsibility across subsequent revised versions.
+  const ownerAnchor=chain.find(r=>Number(r.ownerRevision)>0)||first;
+  return {...latest,recordId:ownerAnchor.recordId,owners:ownerAnchor.owners||[],ownerRevision:ownerAnchor.ownerRevision||0,submittedAt:chain.find(r=>r.submittedAt)?.submittedAt||latest.submittedAt,history:chain}
+ };
+ for(const bucket of buckets.values()){
+  const sorted=[...bucket].sort((a,b)=>(a.attemptOrdinal||0)-(b.attemptOrdinal||0)||(a.submittedAt||'').localeCompare(b.submittedAt||''));
+  const ordinalCounts=new Map;for(const r of sorted)ordinalCounts.set(r.attemptOrdinal,(ordinalCounts.get(r.attemptOrdinal)||0)+1);
+  let chain=[];
+  for(const r of sorted){
+   const last=chain[chain.length-1];
+   const matches=last&&norm(last.title)&&norm(last.journal)&&Number.isInteger(last.attemptOrdinal)&&last.attemptOrdinal>0&&r.attemptOrdinal===last.attemptOrdinal+1&&ordinalCounts.get(last.attemptOrdinal)===1&&ordinalCounts.get(r.attemptOrdinal)===1&&isRevisionSubmitted(last)&&(!last.submittedAt||!r.submittedAt||r.submittedAt>=last.submittedAt);
+   if(last&&!matches){out.push(make(chain));chain=[]}chain.push(r)
+  }
+  if(chain.length)out.push(make(chain))
+ }
+ return out
+}
 function pubGroups(records){
  const groups=new Map(publicationStages.map(g=>[g.key,{...g,count:0}]));
  for(const r of records){const g=pubGroup(r);if(!groups.has(g.key))groups.set(g.key,{...g,count:0});groups.get(g.key).count++}
  return [...groups.values()].filter(g=>g.count>0)
 }
+function pubOwnerDisplay(r){
+ const row=pubNode('div','pub-owners');row.append(pubNode('strong','','稿件负责人'));
+ const owners=Array.isArray(r.owners)?r.owners:[];
+ if(owners.length){for(const member of owners)row.append(pubNode('span','pub-owner-chip',member.name))}else row.append(pubNode('span','pub-owner-empty','尚未分配'));
+ if(publicationData.canAssign&&r.recordId){const edit=pubNode('button','pub-btn pub-owner-edit',owners.length?'修改负责人':'＋ 选择负责人');edit.type='button';edit.onclick=()=>openPubOwner(r);row.append(edit)}
+ return row
+}
+function openPubOwner(r){
+ if(!publicationData.canAssign||!r.recordId||pubOwnerSaving)return;
+ pubOwnerEditing={recordId:r.recordId,expectedRevision:r.ownerRevision||0};
+ const selected=new Set((r.owners||[]).map(m=>m.id)),options=publicationData.ownerOptions||[];
+ $('#pubOwnerPaper').textContent=r.title+(r.journal?' · '+r.journal:'')+(r.attemptOrdinal?' · 第 '+r.attemptOrdinal+' 次投稿':'');
+ $('#pubOwnerError').textContent='';const choices=$('#pubOwnerChoices');choices.replaceChildren();
+ const update=()=>{$('#pubOwnerCount').textContent='已选 '+choices.querySelectorAll('input:checked').length+' 人 · 可多选'};
+ for(const person of options){
+  const tile=pubNode('label','pub-owner-option'),input=pubNode('input');input.type='checkbox';input.value=person.id;input.checked=selected.has(person.id);input.onchange=update;
+  const initial=pubNode('span','pub-owner-initial',Array.from(person.name||'?')[0]);initial.setAttribute('aria-hidden','true');
+  const label=pubNode('span');label.append(pubNode('b','',person.name));if(!person.active)label.append(pubNode('small','','账号待激活'));
+  tile.append(input,initial,label);choices.append(tile)
+ }
+ update();$('#pubOwnerSave').disabled=!options.length;
+ if(!$('#pubOwnerDialog').open)$('#pubOwnerDialog').showModal()
+}
 function renderSubmissionProgress(){
- const {ready,records}=publicationData,groups=pubGroups(records),counts=Object.fromEntries(groups.map(g=>[g.key,g.count]));
+ const {ready}=publicationData,records=pubMergeRecords(publicationData.records),groups=pubGroups(records),counts=Object.fromEntries(groups.map(g=>[g.key,g.count]));
  const n=k=>counts[k]||0;
  const metrics=[
-  ['全部投稿记录',records.length,'#356898'],['在投 / 处理中',n('submitted')+n('editor')+n('review')+n('decision'),'#426cb8'],
+  ['全部稿件',records.length,'#356898'],['在投 / 处理中',n('submitted')+n('editor')+n('review')+n('decision'),'#426cb8'],
   ['返修 / 可重投',n('revision'),'#d39536'],['已录用 / 发表',n('accepted'),'#359777'],['退稿 / 撤稿',n('closed'),'#bd6470']
  ];
  $('#pubMetrics').replaceChildren(...metrics.map(([label,n,color])=>{const box=pubNode('div','pub-metric');box.style.setProperty('--pub-accent',color);box.append(pubNode('small','',label),pubNode('strong','',ready?n:'—'));return box}));
@@ -1012,8 +1067,8 @@ function renderSubmissionProgress(){
  const bands=ready&&records.length?groups.map(g=>{const b=pubNode('span');b.style.width=(counts[g.key]/records.length*100)+'%';b.style.background=g.color;b.title=g.label+'：'+counts[g.key]+' 项';return b}):[];
  $('#pubDistribution').replaceChildren(...bands);
  const query=$('#pubQuery').value.trim().toLowerCase();
- const filtered=records.filter(r=>(!chosen||pubGroup(r).key===chosen)&&(!query||[r.title,r.journal,r.author,r.status].join(' ').toLowerCase().includes(query))).sort((a,b)=>(b.updatedAt||b.submittedAt||'').localeCompare(a.updatedAt||a.submittedAt||'')||a.title.localeCompare(b.title));
- $('#pubMatch').textContent=ready?'显示 '+filtered.length+' / '+records.length+' 条':'';
+ const filtered=records.filter(r=>(!chosen||pubGroup(r).key===chosen)&&(!query||[r.title,r.journal,r.author,r.status,...(r.owners||[]).map(m=>m.name)].join(' ').toLowerCase().includes(query))).sort((a,b)=>(b.updatedAt||b.submittedAt||'').localeCompare(a.updatedAt||a.submittedAt||'')||a.title.localeCompare(b.title));
+ $('#pubMatch').textContent=ready?'显示 '+filtered.length+' / '+records.length+' 篇'+(publicationData.records.length!==records.length?' · 原始记录 '+publicationData.records.length+' 条':''):'';
  const list=$('#pubList');list.replaceChildren();
  if(!ready||!filtered.length){
   const empty=pubNode('div','pub-empty');
@@ -1024,25 +1079,30 @@ function renderSubmissionProgress(){
  for(const currentGroup of groups){
  const matching=filtered.filter(r=>pubGroup(r).key===currentGroup.key);if(!matching.length)continue;
  const section=pubNode('section','pub-group');section.style.setProperty('--pub-accent',currentGroup.color);
- const heading=pubNode('h4','pub-group-heading',currentGroup.label);heading.append(pubNode('span','',matching.length+' 条记录'));section.append(heading);const cards=pubNode('div','pub-group-cards');section.append(cards);list.append(section);
+ const heading=pubNode('h4','pub-group-heading',currentGroup.label);heading.append(pubNode('span','',matching.length+' 篇'));section.append(heading);const cards=pubNode('div','pub-group-cards');section.append(cards);list.append(section);
  for(const r of matching){
   const group=currentGroup,stage=pubStage(r),article=pubNode('article','pub-paper');article.style.setProperty('--pub-accent',group.color);
   const head=pubNode('div','pub-paper-head');head.append(pubNode('h4','',r.title),pubNode('span','pub-pill',pubLabel(r)));
-  article.append(head,pubNode('div','pub-meta',[r.journal||'期刊待补充',r.attemptOrdinal?'第 '+r.attemptOrdinal+' 次投稿':null,r.author||null].filter(Boolean).join(' · ')));
+  article.append(head,pubNode('div','pub-meta',[r.journal||'期刊待补充',r.history?'已合并 '+r.history.length+' 条版本记录':r.attemptOrdinal?'第 '+r.attemptOrdinal+' 次投稿':null,r.author||null].filter(Boolean).join(' · ')),pubOwnerDisplay(r));
   const raw=pubNode('div','pub-raw');raw.append(pubNode('span','','原始状态：'),pubNode('b','',pubRawStatus(r)));article.append(raw);
   const dates=pubNode('div','pub-dates');
-  for(const [label,value] of [['投稿日期',r.submittedAt],['状态更新日期',r.updatedAt]]){const d=pubNode('div','',label);d.append(pubNode('strong','',value||'—'));dates.append(d)}article.append(dates);
+  for(const [label,value] of [[r.history?'首次投稿日期':'投稿日期',r.submittedAt],['状态更新日期',r.updatedAt]]){const d=pubNode('div','',label);d.append(pubNode('strong','',value||'—'));dates.append(d)}article.append(dates);
   const laneStages=[['preparing','准备'],['submitted','投稿'],['editor','编辑'],['review','外审'],['decision','决定'],['revision','返修'],['accepted','录用/发表']];
   if(!['rejected','withdrawn','unknown'].includes(stage)){
    const lane=pubNode('div','pub-lane');lane.setAttribute('aria-label','当前阶段，仅显示当前状态而非完成率');lane.title='仅标注当前阶段，不推断论文已完成其他节点';
    for(const [key,label] of laneStages){const current=key===stage||(key==='accepted'&&stage==='published');const step=pubNode('span',current?'current':'',label);if(current)step.setAttribute('aria-current','step');lane.append(step)}article.append(lane);
+  }
+  if(r.history){
+   const details=pubNode('details','pub-history'),summary=pubNode('summary','','查看投稿历程（'+r.history.length+' 条原始记录）');details.append(summary);
+   for(const h of r.history){const entry=pubNode('div','pub-history-entry');entry.append(pubNode('strong','','第 '+h.attemptOrdinal+' 次投稿 · '+pubLabel(h)),pubNode('small','','投稿 '+(h.submittedAt||'—')+' ｜ 更新 '+(h.updatedAt||'—')),pubNode('p','',pubRawStatus(h)));details.append(entry)}
+   article.append(details)
   }
   cards.append(article);
  }
  }
 }
 async function loadSubmissionProgress(){
- if(!token||publicationLoading)return;
+ if(!token||publicationLoading||$('#pubOwnerDialog').open)return;
  publicationLoading=true;$('#pubRefresh').disabled=true;
  if(!publicationData.ready)renderSubmissionProgress();
  $('#pubSource').textContent='正在读取论文投稿快照…';
@@ -1189,6 +1249,23 @@ function parsePublicationFile(text){
  return [...out.values()];
 }
 $('#pubFilter').onchange=$('#pubQuery').oninput=renderSubmissionProgress;
+const pubOwnerDialog=$('#pubOwnerDialog');
+const closePubOwner=()=>{if(!pubOwnerSaving)pubOwnerDialog.close()};
+$('#pubOwnerClose').onclick=$('#pubOwnerCancel').onclick=closePubOwner;
+pubOwnerDialog.addEventListener('cancel',event=>{if(pubOwnerSaving)event.preventDefault()});
+pubOwnerDialog.addEventListener('close',()=>{pubOwnerEditing=null});
+$('#pubOwnerSave').onclick=async()=>{
+ if(!pubOwnerEditing||pubOwnerSaving)return;
+ const editing=pubOwnerEditing,ownerIds=Array.from($('#pubOwnerChoices').querySelectorAll('input:checked'),el=>el.value);
+ pubOwnerSaving=true;$('#pubOwnerSave').disabled=true;$('#pubOwnerCancel').disabled=true;$('#pubOwnerClose').disabled=true;$('#pubOwnerError').textContent='';
+ try{
+  const data=await api('submission-progress-assign',{...editing,ownerIds});
+  if(!data.ok||data.recordId!==editing.recordId)throw Error('保存结果未确认，请刷新后核对');
+  publicationData.records=publicationData.records.map(r=>r.recordId===data.recordId?{...r,owners:data.owners,ownerRevision:data.ownerRevision}:r);
+  pubOwnerDialog.close();renderSubmissionProgress()
+ }catch(e){$('#pubOwnerError').textContent=e.message||'保存失败，请关闭后刷新重试'}
+ finally{pubOwnerSaving=false;$('#pubOwnerSave').disabled=false;$('#pubOwnerCancel').disabled=false;$('#pubOwnerClose').disabled=false}
+};
 $('#pubRefresh').onclick=loadSubmissionProgress;
 $('#pubImport').onclick=()=>$('#pubFile').click();
 const pubDialog=$('#pubImportDialog');
