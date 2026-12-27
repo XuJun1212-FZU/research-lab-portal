@@ -628,6 +628,11 @@ $('#enter').onclick=$('#account').onclick=openLogin
 $('#close').onclick=()=>modal.close()
 let taskTimer
 let personalRows=[],personalOwners=[]
+function isScheduledUnfinished(r){
+ if(!Array.isArray(r)||typeof r[2]!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(r[2]))return false
+ const ms=Date.parse(r[2])
+ return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===r[2]&&!/已完成|^完成$|^completed$/i.test(String(r[4]||'').trim())
+}
 function personalTasks(rows=personalRows){
  personalRows=rows
  const box=$('#myTasks'),list=$('#myTaskList'),note=$('#myTaskNote')
@@ -748,7 +753,7 @@ function taskBoard(urls){
  filter.add(new Option('全部负责人',''))
  for(const name of new Set(d.rows.map(row=>row[1])))filter.add(new Option(name,name))
  function render(){
- const scheduled=d.rows.filter(row=>/^\d{4}-\d{2}-\d{2}$/.test(row[2])&&Number.isFinite(Date.parse(row[2]))&&!/已完成/.test(row[4]))
+ const scheduled=d.rows.filter(isScheduledUnfinished)
  const rows=scheduled.filter(row=>!filter.value||row[1]===filter.value)
  $('#listTitle').textContent='进行中任务列表 · '+rows.length+' 条'
  $('#scope').textContent='仅显示已明确排期且尚未完成的任务，共 '+scheduled.length+' 条；未排期和已完成任务已隐藏。'
@@ -762,7 +767,7 @@ function taskBoard(urls){
  if(Array.from(filter.options).some(o=>o.value===previous))filter.value=previous
  filter.onchange=render;render()
 
- const scheduledRows=d.rows.filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r[2])&&Number.isFinite(Date.parse(r[2]))&&!/已完成/.test(r[4]));
+ const scheduledRows=d.rows.filter(isScheduledUnfinished);
  const diagram=taskSankeyModel(scheduledRows),chartDialog=$('#taskSankeyDialog');
  $('#sankeyCaption').textContent=diagram.total+' 项已排期未完成 · 多人任务不重复计数';
  const selectOwner=name=>{if(Array.from(filter.options).some(o=>o.value===name)){filter.value=name;render();if(chartDialog.open)chartDialog.close()}};
@@ -1613,15 +1618,17 @@ async function publicTasks(){
  if(!response.ok)throw Error()
  const d=await response.json()
  $('#gActive').textContent=d.active;$('#gTotal').textContent=d.total;$('#gRisk').textContent=d.risk
- $('#gDay').textContent=(d.stamp||d.day)+' 快照 · '+d.rows.length+' 条'
- $('#glassDialog p').textContent=(d.stamp||d.day)+' 钉钉快照。列表共 '+d.rows.length+' 条，进行中指标为 '+d.active+' 项，沿用原看板各自的筛选条件。'
- const rows=d.rows.map(row=>{
+ const scheduled=d.rows.filter(isScheduledUnfinished)
+ $('#gDay').textContent=(d.stamp||d.day)+' 快照 · '+scheduled.length+' 条'
+ $('#glassDialog p').textContent=(d.stamp||d.day)+' 钉钉快照。仅显示已明确排期且尚未完成的任务，共 '+scheduled.length+' 条。上方统计指标沿用原看板。'
+ const rows=scheduled.map(row=>{
  const el=document.createElement('div');el.className='gitem'
  for(const v of row.slice(0,5)){const span=document.createElement('span');span.textContent=v||'未排期';el.append(span)}
  return el})
+ if(!rows.length){const empty=document.createElement('div');empty.className='gitem';empty.textContent='暂无已明确排期且尚未完成的任务';rows.push(empty)}
  $('#gRows').replaceChildren(...rows)
  $('#gFull').replaceChildren(...rows.map(r=>r.cloneNode(true)))
- $('#moreTasks').hidden=false
+ $('#moreTasks').hidden=scheduled.length===0
  }catch{if(!$('#gRows').childElementCount)$('#gDay').textContent='暂时无法获取任务'}
 }
 publicTasks();setInterval(publicTasks,60000)
