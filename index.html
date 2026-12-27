@@ -581,6 +581,64 @@ body:not(.lock) .brand{font-size:16px}
 #journalHistoryBody{display:flex;flex-direction:column;gap:8px}
 @media(max-width:640px){#journalDialog,#journalHistoryDialog{padding:17px 14px;max-height:94svh;border-radius:15px}.journal-metadata{grid-template-columns:1fr 1fr}#journalTasks{grid-template-columns:1fr;max-height:175px}#journalSearch{flex:1}#journalText{min-height:120px}.growth-heading{align-items:flex-start}.growth-heading-actions{flex-direction:column;align-items:stretch}#growthPanel #journalNew{padding:7px 9px;font-size:12px}}
 
+#desk[data-category="9"]>.bulletin{display:none!important}
+#desk.viewer-open>#news{display:none!important}
+#desk #news{width:auto;max-width:none;margin:0;border:1px solid #e2e6eb;border-radius:13px;padding:0;min-width:0;min-height:0;flex:1;overflow:auto;display:flex;flex-direction:column;background:#fff;color:#26384b;box-shadow:0 5px 16px #102c5108;scrollbar-width:thin}
+.notice-masthead{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 25px 15px;border-bottom:3px solid #a82d34;background:white}
+.notice-masthead>div{min-width:0}.notice-masthead small{font-size:12px;font-weight:750;color:#a82d34;letter-spacing:1px}
+#desk .notice-masthead h2{margin:4px 0 0;font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:25px;color:#293641;letter-spacing:.3px;text-align:left}
+.notice-masthead .notice-toolbar{display:flex;gap:8px;flex-wrap:wrap;flex:none}
+.notice-toolbar button,.notice-page-more{padding:7px 12px;border:1px solid #d3d9df;border-radius:5px;background:white;color:#3c5269;font-size:13px;cursor:pointer}
+.notice-toolbar #noticeCompose{color:#fff;background:#9d252c;border-color:#9d252c;font-weight:700}.notice-toolbar #noticeCompose:hover{background:#812028}
+.notice-path{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 25px;font-size:12px;color:#717d89;background:#f6f7f8;border-bottom:1px solid #e7eaef}
+#news>output{margin:0;padding:0 25px;font-size:13px;color:#a22c35}
+#posts{padding:0 25px;min-height:0;width:100%;box-sizing:border-box}
+#posts .notice-document{border:0;border-bottom:1px solid #d9dee4;border-radius:0;padding:24px clamp(4px,3vw,44px) 18px;max-width:1100px;margin:0 auto;background:#fff;overflow-wrap:anywhere}
+#posts .notice-document:last-child{border-bottom:0}
+#posts .notice-doc-header{text-align:center;border-bottom:1px solid #dfe3e7;padding:0 0 14px;margin:0 0 16px}
+#posts .notice-doc-header h3{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:clamp(20px,2vw,28px);font-weight:760;line-height:1.55;color:#252d37;margin:0 0 10px;overflow-wrap:anywhere;letter-spacing:.2px}
+#posts .notice-meta{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;color:#68727f}
+#posts .notice-meta>span+span{border-left:1px solid #d4d9dd;padding-left:14px}
+#posts .notice-meta .notice-kind{color:#a32a31;font-weight:650}
+#posts .hot{font-size:10px;vertical-align:middle;margin-right:5px}
+#posts .notice-body{font-family:"Noto Serif SC","Songti SC","SimSun",serif;color:#242c35;font-size:18px;line-height:1.95;white-space:pre-wrap;text-align:justify;margin:0 0 18px;overflow-wrap:anywhere;min-height:12px}
+#posts .notice-attachments{border-top:1px solid #ebedf0;margin-top:12px;padding-top:12px}
+#posts .notice-attachments h4{font-size:14px;color:#293c4e;margin:0 0 9px}
+#posts .notice-attachment-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;align-items:start}
+#posts .notice-figure{margin:0;min-width:0;background:#f8f9fa;border:1px solid #e2e5ea;border-radius:5px;padding:8px;text-align:center}
+#posts .notice-figure img{display:block;max-width:100%;max-height:430px;object-fit:contain;margin:0 auto 6px;border-radius:3px}
+#posts .notice-figure figcaption{color:#64707b;font-size:12px;overflow-wrap:anywhere}
+#posts .notice-figure button{font-size:12px;padding:6px 9px;color:#8e2c32;border:1px solid #dedce0;border-radius:4px;background:#fff;cursor:pointer}
+#posts .notice-actions{padding-top:7px;gap:7px;margin-top:10px}
+#posts .notice-actions button{border-radius:5px;border:1px solid #dce0e5;background:#fff;color:#455c73;font-size:12px;padding:5px 9px}
+#posts .notice-actions button:hover{color:#a32a31;border-color:#a32a31}
+#posts .notice-comments{margin:14px 0 0;background:#f6f7f8;border:1px solid #e7eaed;border-radius:5px;padding:10px 12px}
+#posts .notice-comments strong{color:#525e6a;font-size:13px}
+#posts .comment-item{border-radius:4px;background:#fff;border:1px solid #eceef1}
+#posts .comment-form textarea{border-radius:4px;font-size:13px}
+#posts .comment-form button{border-radius:4px;background:#506479!important;font-size:12px;cursor:pointer;padding:6px 11px}
+#posts .notice-retract{display:block;margin:10px 0 0 auto;color:#9f3035;background:transparent;border:0;font-size:12px;cursor:pointer}
+#news #older{align-self:center;margin:18px 0 20px;color:#43596d;background:#fff;border:1px solid #d7dde3;padding:8px 20px;border-radius:5px;font-size:13px}
+.notice-empty{text-align:center;color:#74808b;padding:45px 15px;font-size:14px}
+#writer{width:min(800px,95vw);padding:23px 25px 20px;border-radius:18px;color:#26384b;background:#fbfcfe}
+#writer h2{margin:0 35px 5px 0;font-size:24px;text-align:left;color:#86272c}
+#writer label{font-size:13px;font-weight:600;margin-top:12px;color:#304355}
+#writer input:not([type=file]){margin-top:5px;padding:10px 12px;border-radius:6px;font-size:14px;border-color:#cfd9e5}
+#writer textarea[name=body]{margin:0;min-height:160px;padding:12px 13px;border:0;outline:0;resize:vertical;border-radius:0;font:inherit;font-size:15px;line-height:1.8}
+#writer .notice-writer-subtitle{font-size:12px;color:#728191;line-height:1.6;margin:0}
+#writer .notice-editor-label{display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px;gap:8px}
+#writer .notice-editor-label label{margin:0}
+#writer .notice-writer-actions{display:flex;justify-content:flex-end;gap:8px;align-items:center;margin-top:12px}
+#writer .notice-writer-actions .pill{width:auto;font-size:15px;padding:9px 22px;background:#9d252c;border-radius:6px}
+#writer .notice-writer-actions .pill:hover{background:#802028}
+#writer .journal-compose{border-radius:6px}
+#writer .journal-toolbar{background:#f3f5f7}
+#writer .notice-writer-hint{color:#65778a;display:block;font-size:12px;margin-top:8px;line-height:1.6}
+#writer output{margin:8px 0 0}
+#writer .journal-attachments{padding-bottom:8px}
+@media(max-width:999px){#desk #news{min-height:75vh}.notice-masthead{position:relative;padding:16px 18px}#posts{padding:0 15px}.notice-path{padding:9px 18px}}
+@media(max-width:600px){.notice-masthead{align-items:flex-start;flex-direction:column;gap:9px;padding:12px 13px}#desk .notice-masthead h2{font-size:22px}#posts{padding:0 10px}#posts .notice-document{padding:20px 3px 14px}#posts .notice-meta{gap:7px}#posts .notice-meta>span+span{padding-left:7px}#posts .notice-body{font-size:16px;line-height:1.85}#writer{padding:18px 14px}}
+
 </style></head>
 <body class="lock"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -3 -3 -3 1 7.9"/></filter></defs></svg>
 <header><nav><div class="brand"><span class="marks"><img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" alt="福州大学"><img src="https://xujun1212-fzu.github.io/assets/academic/hydraulic-institute-logo.webp" alt="福州大学液压与气动技术研究所"><img src="https://xujun1212-fzu.github.io/assets/academic/zhixiao-heavy-load-logo.webp" alt="福州智效重载科技有限公司"><span><img src="https://xujun1212-fzu.github.io/assets/academic/dynamic-hydraulics-fz-lab.webp" alt="流体动力与电液智能控制团队"></span></span>分布式重载电液角单元系统与控制·课题小组</div><button id="account">成员登录</button></nav><div class="today"><time id="todayDate"></time><time id="todayTime" title="北京时间"></time><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="天气数据来自 Open-Meteo">福州闽侯　<span id="todayWeather">获取中…</span></a></div></header>
@@ -593,14 +651,27 @@ body:not(.lock) .brand{font-size:16px}
 <section class="bulletin" aria-label="小组通知">
 <button id="allNews">小组通知</button><button id="ticker" aria-label="查看最新通知"><b class="hot" hidden>NEW</b><span class="track"><span id="headline">正在读取通知…</span></span></button>
 <button id="compose">发布通知</button></section>
-<dialog id="news"><button class="quit" type="button" aria-label="关闭通知">×</button>
-<h2>小组通知</h2><div id="posts"></div><button class="blue" id="older" hidden>加载更早的通知</button><output></output></dialog>
-<dialog id="writer"><button class="quit" type="button" aria-label="关闭发布窗口">×</button>
-<form><h2>发布通知</h2><label>标题<input name="subject" required maxlength="80" placeholder="填写通知标题"></label><label>正文（选填）<textarea name="body" maxlength="2000" rows="5" placeholder="补充时间、地点或其他说明"></textarea></label><label>发布人<input name="publisher" maxlength="40" required placeholder="默认使用当前账号用户名"></label><label>附件（可选）<input name="attachment" type="file" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.rar,.7z,.txt"></label><small>发布后，所有已登录成员均可查看，支持照片、PDF、Word、Excel、PPT、压缩包等常见文件。</small><output></output><button class="pill">发布</button></form></dialog>
-<aside class="overview"><button id="edit"><span id="myface"></span><span id="myname"></span><small>个人设置</small></button><div id="categories" role="group" aria-label="功能分类"><button aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>全部功能</button><button id="growthTab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v17H4zM4 9h16M8 2v5M16 2v5M8 15l3 3 5-6"/></svg>我的每日成长</button><button id="quickTab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg>常用系统</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 12l3 3 5-6"/></svg>任务跟进</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>知识与协作</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10"/></svg>设计与仿真</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V3h18v18zM3 11h9V3M15 21v-6h6"/></svg>实验室空间</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a7 6 0 0 0-14 0v2M13 7a4 4 0 1 0-8 0 4 4 0 0 0 8 0M17 4q6 4 0 7M18 14q4 1 4 7"/></svg>团队成员</button><button id="submissionTab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8M8 16h5"/><path d="m14 17 2 2 4-4"/></svg>成果进度</button></div>
+<dialog id="writer" aria-labelledby="noticeWriterTitle"><button class="quit" type="button" aria-label="关闭发布窗口">×</button>
+<form><h2 id="noticeWriterTitle">发布通知</h2><p class="notice-writer-subtitle">课题小组内部公告 · 发布后所有已登录成员可查看</p>
+ <label>通知标题<input name="subject" required maxlength="80" placeholder="填写正式、简明的通知标题"></label>
+ <label>发布人<input name="publisher" maxlength="40" required placeholder="默认使用当前账号用户名"></label>
+ <div class="notice-editor-label"><label for="noticeBody">通知正文（选填）</label><small id="noticeCharCount">0 / 2000</small></div>
+ <div class="journal-compose" id="noticeComposeBox"><div class="journal-toolbar" aria-label="通知编辑工具栏">
+ <button type="button" class="journal-emoji" data-notice-emoji="📌" aria-label="插入重点表情">📌</button><button type="button" class="journal-emoji" data-notice-emoji="✅" aria-label="插入完成表情">✅</button><button type="button" class="journal-emoji" data-notice-emoji="📅" aria-label="插入日历表情">📅</button><button type="button" class="journal-emoji" data-notice-emoji="📢" aria-label="插入公告表情">📢</button><button type="button" class="journal-emoji" data-notice-emoji="💡" aria-label="插入提示表情">💡</button><button type="button" id="noticeInsertImage">🖼 插入图片</button><button type="button" id="noticeInsertFile">📎 插入文件</button></div>
+ <textarea id="noticeBody" name="body" maxlength="2000" rows="6" placeholder="填写通知的具体内容、时间地点、工作要求等，可粘贴图片或拖入文件。"></textarea><div class="journal-attachments" id="noticeDraftFiles"></div>
+ <input type="file" id="noticeImages" accept="image/*" multiple hidden><input name="attachment" type="file" id="noticeFiles" multiple hidden></div>
+ <small class="notice-writer-hint">支持文字、表情、图片、PDF、Word、Excel、PPT、压缩包等。最多20个附件，单个≤8 MB，总计≤20 MB。</small>
+ <output role="alert"></output><div class="notice-writer-actions"><button type="button" id="noticeWriterCancel" class="journal-secondary">取消</button><button class="pill" type="submit">发布通知</button></div></form></dialog>
+
+<aside class="overview"><button id="edit"><span id="myface"></span><span id="myname"></span><small>个人设置</small></button><div id="categories" role="group" aria-label="功能分类"><button aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>全部功能</button><button id="growthTab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v17H4zM4 9h16M8 2v5M16 2v5M8 15l3 3 5-6"/></svg>我的每日成长</button><button id="quickTab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg>常用系统</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 12l3 3 5-6"/></svg>任务跟进</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>知识与协作</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10"/></svg>设计与仿真</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V3h18v18zM3 11h9V3M15 21v-6h6"/></svg>实验室空间</button><button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a7 6 0 0 0-14 0v2M13 7a4 4 0 1 0-8 0 4 4 0 0 0 8 0M17 4q6 4 0 7M18 14q4 1 4 7"/></svg>团队成员</button><button id="submissionTab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8M8 16h5"/><path d="m14 17 2 2 4-4"/></svg>成果进度</button><button id="noticeTab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM7 9h10M7 13h10M7 16h6"/></svg>小组通知</button></div>
 <div class="summary"><div><small id="date"></small><strong id="time"></strong></div><div><small>福州闽侯 · 今日天气</small><strong id="weather">获取中…</strong><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></div><div><small>今日访问</small><strong id="visits">—</strong></div><div><small>累计访问</small><strong id="totalVisits">—</strong></div></div>
 <div class="friends"><b id="who">近 7 天在线</b><div id="people"></div></div>
 <div id="tones" role="group" aria-label="工作栏颜色">配色<button title="深海蓝" aria-label="深海蓝" style="--tone:#214f91"></button><button title="松石绿" aria-label="松石绿" style="--tone:#11665e"></button><button title="暮光紫" aria-label="暮光紫" style="--tone:#604594"></button><button title="石墨灰" aria-label="石墨灰" style="--tone:#424c60"></button><button title="赤陶红" aria-label="赤陶红" style="--tone:#923e46"></button></div></aside>
+<section id="news" hidden aria-labelledby="noticePageTitle">
+ <div class="notice-masthead"><div><small>DHLab · 电液角单元小组</small><h2 id="noticePageTitle">小组通知公告</h2></div><div class="notice-toolbar"><button type="button" id="noticeRefresh">刷新公告</button><button type="button" id="noticeCompose">发布通知</button></div></div>
+ <div class="notice-path"><span>科研门户　›　小组通知</span><span id="noticeCount" role="status">正在读取公告…</span></div><output></output><div id="posts"></div><button class="notice-page-more" id="older" type="button" hidden>加载更早的通知</button>
+</section>
+
 <section id="resultOverview" aria-label="成果分类概览"><div id="homeResultCounts"></div></section>
 <section id="growthPanel" hidden><div class="growth-heading"><div><small>MY DAILY GROWTH</small><h2>我的每日成长</h2><p id="growthSummary">每一步积累，都值得记录</p></div><div class="growth-heading-actions"><button id="journalNew" type="button">＋ 填写每日进度</button><button id="growthRefresh" type="button">刷新</button></div></div><div class="growth-controls"><select id="growthYear" aria-label="年份"></select><select id="growthMode" aria-label="查看范围"><option value="year">全年</option><option value="month" selected>每月</option><option value="week">每周</option><option value="day">每日</option></select><button id="growthPrev" aria-label="上一时段">‹</button><strong id="growthPeriod"></strong><button id="growthNext" aria-label="下一时段">›</button><button id="growthToday">今天</button><button id="growthUnknown">日期待确认</button></div><p id="growthStatus" role="status"></p><div class="growth-body"><div id="growthCalendar"></div><div id="growthEntries"></div></div></section><section id="quickLinks" hidden><h2>常用系统</h2><div><a href="https://info22.fzu.edu.cn/" target="_blank" rel="noopener noreferrer"><span class="siteIcon">福<img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true"></span><b>福州大学信息门户</b><small>info22.fzu.edu.cn</small></a>
 <a href="https://mail.fzu.edu.cn/" target="_blank" rel="noopener noreferrer"><span class="siteIcon">邮<img src="https://mail.fzu.edu.cn/favicon.ico" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true"></span><b>福州大学邮件系统</b><small>mail.fzu.edu.cn</small></a>
@@ -863,7 +934,7 @@ let token='',me,avatar='',timer
 const settings=$('#settings'),profile=$('#profile'),login=modal.querySelector('form')
 const clock=(date,seconds=false)=>new Date(date).toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',second:seconds?'2-digit':undefined,hour12:false})
 async function api(op,data={}){
- const res=await fetch('https://research-lab-hub.fzdd85922.chatgpt.site/',{method:'POST',credentials:'omit',body:JSON.stringify({op,token,...data}),signal:AbortSignal.timeout(['progress-journal-save','progress-journal-file'].includes(op)?90000:18000)}).catch(()=>{throw Error('连接超时，请检查网络后重试')})
+ const res=await fetch('https://research-lab-hub.fzdd85922.chatgpt.site/',{method:'POST',credentials:'omit',body:JSON.stringify({op,token,...data}),signal:AbortSignal.timeout(['progress-journal-save','progress-journal-file','publish','attachment'].includes(op)?90000:18000)}).catch(()=>{throw Error('连接超时，请检查网络后重试')})
  const info=await res.json().catch(()=>{throw Error('服务连接失败，请稍后重试')})
  if(!res.ok){if(res.status===401&&token)location.reload();throw Error(info.error||'请求失败')}
  return info
@@ -1621,7 +1692,8 @@ $('#growthYear').onchange=e=>{growthDate=new Date(Number(e.target.value),growthD
 for(let y=new Date().getFullYear()+1;y>=2020;y--){let o=new Option(y+'年',y);o.selected=y===new Date().getFullYear();$('#growthYear').add(o)}
 
 const news=$('#news'),writer=$('#writer'),postForm=writer.querySelector('form'),posts=$('#posts'),headline=$('#headline')
-let delta=0,cursor,latestID
+let delta=0,cursor,latestID,noticeSeq=0,noticePrefetched=null,noticeWantedId=null
+let noticeDraftFiles=[],noticePublishing=false,noticeImagesObserver=null
 function flag(el,stamp){
  el.dataset.stamp=stamp
  el.hidden=!stamp||Date.now()+delta>=stamp+72*3600000
@@ -1639,96 +1711,149 @@ setInterval(()=>document.querySelectorAll('.hot[data-stamp]').forEach(el=>flag(e
 function noticeUrl(id){return location.origin+location.pathname+'#notice-'+id}
 async function shareNotice(n){
  const url=noticeUrl(n.id)
- try{
-  if(navigator.share){await navigator.share({title:n.title,text:n.body||n.title,url});return}
- }catch(e){if(e.name==='AbortError')return}
+ try{if(navigator.share){await navigator.share({title:n.title,text:n.body||n.title,url});return}}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(url);alert('通知链接已复制，可粘贴到微信或钉钉发送')}catch{prompt('请复制通知链接',url)}
 }
-async function copyNoticeLink(n){
- const url=noticeUrl(n.id)
- try{await navigator.clipboard.writeText(url);alert('通知链接已复制，可粘贴到微信或钉钉发送')}catch{prompt('请复制通知链接',url)}
+async function copyNoticeLink(n){const url=noticeUrl(n.id);try{await navigator.clipboard.writeText(url);alert('通知链接已复制，可粘贴到微信或钉钉发送')}catch{prompt('请复制通知链接',url)}}
+const noticeDate=stamp=>new Date(stamp).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})
+const noticeImage=t=>['image/png','image/jpeg','image/gif','image/webp','image/bmp','image/avif'].includes(String(t||'').toLowerCase())
+async function noticeFile(n,index){
+ const file=await api('attachment',{noticeId:n.id,attachmentIndex:index})
+ if(typeof file.data!=='string'||!/^data:[^;,]+;base64,/i.test(file.data))throw Error('附件格式错误')
+ return {file,blob:await (await fetch(file.data)).blob()}
 }
 async function downloadNoticeAttachment(n,index,button){
  button.disabled=true
- try{
-  const file=await api('attachment',{noticeId:n.id,attachmentIndex:index})
-  const blob=await (await fetch(file.data)).blob()
-  const url=URL.createObjectURL(blob),link=document.createElement('a')
-  link.href=url;link.download=file.name||'通知附件';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
- }catch(e){news.querySelector('output').textContent=e.message}finally{button.disabled=false}
+ try{const {file,blob}=await noticeFile(n,index),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=file.name||'通知附件';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+ catch(e){news.querySelector('output').textContent=e.message}finally{button.disabled=false}
+}
+function makeNoticeImage(n,file,index){
+ const figure=growthElement('figure',undefined,'notice-figure'),caption=growthElement('figcaption',file.name||'通知图片'),button=growthElement('button','加载图片');button.type='button'
+ let loaded=false,working=false
+ button.onclick=async()=>{
+  if(working||loaded)return
+  working=true;button.disabled=true;button.textContent='正在读取图片…'
+  try{
+   const {file:actual,blob}=await noticeFile(n,index)
+   if(!noticeImage(actual.type)||!noticeImage(blob.type))throw Error('可下载此附件查看')
+   const url=URL.createObjectURL(blob),img=new Image();img.src=url;img.alt=actual.name||'通知图片';img.loading='lazy'
+   img.onload=()=>URL.revokeObjectURL(url);img.onerror=()=>{URL.revokeObjectURL(url);img.remove();button.hidden=false;button.textContent='图片无法预览，请下载附件';button.disabled=true}
+   figure.prepend(img);button.hidden=true;loaded=true
+  }catch(e){button.textContent='重试预览';caption.textContent=(file.name||'通知图片')+' · '+e.message}
+  finally{working=false;button.disabled=loaded}
+ }
+ figure.append(button,caption)
+ if('IntersectionObserver' in window){
+  if(!noticeImagesObserver)noticeImagesObserver=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){noticeImagesObserver.unobserve(e.target);e.target.querySelector('button')?.click()}},{root:news,rootMargin:'100px'})
+  noticeImagesObserver.observe(figure)
+ }
+ return figure
 }
 function renderNotices(data,append=false){
  delta=data.now-Date.now()
- if(!append){posts.replaceChildren();updateLatest(data.list[0],data.now)}
+ if(!append){if(noticeImagesObserver)noticeImagesObserver.disconnect();posts.replaceChildren();cursor=null;updateLatest(data.list[0],data.now)}
  $('#older').hidden=data.list.length<=20
- if(!data.list.length&&!append)posts.textContent='暂无通知'
+ if(!data.list.length&&!append)posts.append(growthElement('p','暂无小组通知公告。','notice-empty'))
  for(const n of data.list.slice(0,20)){
-  cursor=n.id
-  const card=document.createElement('article'),heading=document.createElement('h3'),tag=document.createElement('b'),meta=document.createElement('small'),body=document.createElement('p')
-  card.id='notice-'+n.id
-  tag.className='hot';tag.textContent='NEW';flag(tag,n.stamp)
-  heading.append(tag,' '+n.title)
-  meta.className='notice-meta'
-  meta.textContent='发布人：'+(n.publisher||n.author)+' · '+new Date(n.stamp).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})
-  body.textContent=n.body||'（无正文）'
-  card.append(heading,meta,body)
-  const actions=document.createElement('div');actions.className='notice-actions'
-  const share=document.createElement('button');share.type='button';share.textContent='分享';share.onclick=()=>shareNotice(n)
-  const copy=document.createElement('button');copy.type='button';copy.textContent='复制微信/钉钉链接';copy.onclick=()=>copyNoticeLink(n)
-  actions.append(share,copy)
-  if(Array.isArray(n.attachments))n.attachments.forEach((file,index)=>{
-   const link=document.createElement('button');link.type='button';link.textContent='下载附件'+(n.attachments.length>1?' '+(index+1):'')+'：'+(file.name||'通知附件');link.onclick=()=>downloadNoticeAttachment(n,index,link);actions.append(link)
-  })
-  card.append(actions)
-  const comments=document.createElement('section');comments.className='notice-comments'
-  const commentTitle=document.createElement('strong');commentTitle.textContent='评论区'
-  const commentList=document.createElement('div');commentList.className='comment-list'
-  for(const item of n.comments||[]){
-   const row=document.createElement('div');row.className='comment-item'
-   const author=document.createElement('small');author.textContent=item.author+' · '+new Date(item.stamp).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',hour12:false})
-   const text=document.createElement('span');text.textContent=item.body
-   row.append(author,text);commentList.append(row)
+  cursor=n.id;if(document.getElementById('notice-'+n.id))continue
+  const card=growthElement('article',undefined,'notice-document'),head=growthElement('header',undefined,'notice-doc-header'),heading=growthElement('h3'),tag=growthElement('b','NEW','hot'),meta=growthElement('div',undefined,'notice-meta'),body=growthElement('p',n.body||'（无正文）','notice-body')
+  card.id='notice-'+n.id;flag(tag,n.stamp);heading.append(tag,document.createTextNode(n.title));const kind=growthElement('span','小组内部通知','notice-kind')
+  meta.append(kind,growthElement('span','发布人：'+(n.publisher||n.author)),growthElement('span','发布时间：'+noticeDate(n.stamp)))
+  head.append(heading,meta);card.append(head,body)
+  const actions=growthElement('div',undefined,'notice-actions'),share=growthElement('button','分享'),copy=growthElement('button','复制通知链接');share.type=copy.type='button';share.onclick=()=>shareNotice(n);copy.onclick=()=>copyNoticeLink(n)
+  const attachments=Array.isArray(n.attachments)?n.attachments:[]
+  if(attachments.length){
+   const files=growthElement('section',undefined,'notice-attachments'),gallery=growthElement('div',undefined,'notice-attachment-gallery'),downloads=growthElement('div',undefined,'notice-actions')
+   files.append(growthElement('h4','附件（'+attachments.length+'）'))
+   attachments.forEach((f,i)=>{if(noticeImage(f.type))gallery.append(makeNoticeImage(n,f,i));const button=growthElement('button','下载附件：'+(f.name||'通知附件'));button.type='button';button.onclick=()=>downloadNoticeAttachment(n,i,button);downloads.append(button)})
+   if(gallery.children.length)files.append(gallery)
+   files.append(downloads);card.append(files)
   }
-  if(!(n.comments||[]).length){const empty=document.createElement('small');empty.textContent='还没有评论，欢迎留下想法。';commentList.append(empty)}
-  const commentForm=document.createElement('form');commentForm.className='comment-form'
-  const commentInput=document.createElement('textarea');commentInput.rows=1;commentInput.maxLength=500;commentInput.required=true;commentInput.placeholder='写下你的评论…'
-  const commentButton=document.createElement('button');commentButton.type='submit';commentButton.textContent='发布'
-  commentForm.append(commentInput,commentButton)
-  commentForm.onsubmit=async e=>{e.preventDefault();commentButton.disabled=true;try{renderNotices(await api('comment',{noticeId:n.id,body:commentInput.value.trim()}),false)}catch(err){news.querySelector('output').textContent=err.message}finally{commentButton.disabled=false}}
+  actions.append(share,copy);card.append(actions)
+  const comments=growthElement('section',undefined,'notice-comments'),commentTitle=growthElement('strong','交流意见（'+(n.comments||[]).length+'）'),commentList=growthElement('div',undefined,'comment-list')
+  for(const item of n.comments||[]){const row=growthElement('div',undefined,'comment-item'),author=growthElement('small',item.author+' · '+noticeDate(item.stamp)),text=growthElement('span',item.body);row.append(author,text);commentList.append(row)}
+  if(!(n.comments||[]).length)commentList.append(growthElement('small','暂无交流意见。'))
+  const commentForm=growthElement('form',undefined,'comment-form'),commentInput=document.createElement('textarea'),commentButton=growthElement('button','发布');commentInput.rows=1;commentInput.maxLength=500;commentInput.required=true;commentInput.placeholder='写下你的评论…';commentButton.type='submit'
+  commentForm.append(commentInput,commentButton);commentForm.onsubmit=async e=>{e.preventDefault();commentButton.disabled=true;try{const d=await api('comment',{noticeId:n.id,body:commentInput.value.trim()});renderNotices(d,false)}catch(err){news.querySelector('output').textContent=err.message}finally{commentButton.disabled=false}}
   comments.append(commentTitle,commentList,commentForm);card.append(comments)
-  if(n.mine){
-   const remove=document.createElement('button');remove.type='button';remove.textContent='撤回通知'
-   remove.onclick=async()=>{if(!confirm('确定撤回这条通知？'))return;try{renderNotices(await api('remove',{noticeId:n.id}))}catch(e){news.querySelector('output').textContent=e.message}}
-   card.append(remove)
-  }
+  if(n.mine){const remove=growthElement('button','撤回通知','notice-retract');remove.type='button';remove.onclick=async()=>{if(!confirm('确定撤回这条通知？'))return;try{renderNotices(await api('remove',{noticeId:n.id}))}catch(e){news.querySelector('output').textContent=e.message}};card.append(remove)}
   posts.append(card)
  }
+ $('#noticeCount').textContent='已加载 '+posts.querySelectorAll('.notice-document').length+' 条公告'
 }
 async function listNotices(append=false){
- const out=news.querySelector('output')
- out.textContent=''
- if(!append){posts.textContent='正在读取…';$('#older').hidden=true;news.showModal();news.scrollTop=0}
+ if(!token)return
+ const seq=++noticeSeq,out=news.querySelector('output')
+ out.textContent='';if(!append){posts.replaceChildren(growthElement('p','正在读取小组通知…','notice-empty'));$('#older').hidden=true;news.scrollTop=0}
  $('#older').disabled=true
- try{renderNotices(await api('notices',{before:append?cursor:undefined}),append)}
- catch(e){if(!append)posts.textContent='';out.textContent=e.message}
- finally{$('#older').disabled=false}
-}
-$('#ticker').onclick=$('#allNews').onclick=()=>listNotices()
-$('#older').onclick=()=>listNotices(true)
-$('#compose').onclick=()=>{postForm.querySelector('output').textContent='';postForm.elements.publisher.value=me?.name||'';writer.showModal()}
-for(const d of [news,writer])d.querySelector('.quit').onclick=()=>d.close()
-postForm.onsubmit=async e=>{
- e.preventDefault()
- const btn=postForm.querySelector('.pill');btn.disabled=true
  try{
-  const selected=[...postForm.elements.attachment.files]
-  const attachments=await Promise.all(selected.map(file=>new Promise((resolve,reject)=>{
-   const reader=new FileReader();reader.onload=()=>resolve({name:file.name,type:file.type||'application/octet-stream',data:reader.result});reader.onerror=reject;reader.readAsDataURL(file)
-  })))
-  const data=await api('publish',{title:postForm.elements.subject.value.trim(),body:postForm.elements.body.value.trim(),publisher:postForm.elements.publisher.value.trim()||me.name,attachments})
-  postForm.reset();writer.close();renderNotices(data);news.showModal();news.scrollTop=0
- }catch(e){postForm.querySelector('output').textContent=e.message}finally{btn.disabled=false}
+  const d=!append&&noticePrefetched?noticePrefetched:await api('notices',{before:append?cursor:undefined});noticePrefetched=null
+  if(seq!==noticeSeq)return
+  renderNotices(d,append)
+  if(!append&&noticeWantedId!==null){
+   // Resolve shared notice URLs after authentication without losing the sidebar.
+   let target=document.getElementById('notice-'+noticeWantedId),pages=0
+   while(!target&&!$('#older').hidden&&cursor&&pages++<30&&seq===noticeSeq){
+    const extra=await api('notices',{before:cursor});if(seq!==noticeSeq)return
+    renderNotices(extra,true);target=document.getElementById('notice-'+noticeWantedId)
+   }
+   if(target){requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'smooth'}))}
+   else out.textContent='这条分享通知可能已撤回，或未找到对应公告。'
+   noticeWantedId=null
+  }
+ }catch(e){if(seq===noticeSeq){if(!append)posts.replaceChildren();out.textContent=e.message}}
+ finally{if(seq===noticeSeq)$('#older').disabled=false}
 }
+function noticeOpen(data=null,id=null){noticePrefetched=data;noticeWantedId=id;$('#noticeTab').click()}
+function noticeFollowHash(){const m=location.hash.match(/^#notice-(\d+)$/);if(m&&token){noticeOpen(null,Number(m[1]));return true}return false}
+window.addEventListener('hashchange',noticeFollowHash)
+$('#ticker').onclick=$('#allNews').onclick=()=>noticeOpen()
+$('#older').onclick=()=>listNotices(true)
+$('#noticeRefresh').onclick=()=>listNotices()
+function noticeDraftCount(){$('#noticeCharCount').textContent=postForm.elements.body.value.length+' / 2000'}
+function noticeClearDraft(){for(const f of noticeDraftFiles)if(f.preview)URL.revokeObjectURL(f.preview);noticeDraftFiles=[];$('#noticeDraftFiles').replaceChildren()}
+function noticeRenderDraft(){
+ const box=$('#noticeDraftFiles');box.replaceChildren()
+ for(const f of noticeDraftFiles){const card=growthElement('div',undefined,'journal-file'),top=growthElement('div',undefined,'journal-file-top'),name=growthElement('b',f.file.name||'粘贴图片','journal-file-name'),remove=growthElement('button','移除','journal-remove')
+  remove.type='button';remove.disabled=noticePublishing;remove.onclick=()=>{if(noticePublishing)return;if(f.preview)URL.revokeObjectURL(f.preview);noticeDraftFiles=noticeDraftFiles.filter(x=>x!==f);noticeRenderDraft()}
+  top.append(growthElement('span',f.preview?'🖼':'📎'),name,growthElement('small',journalBytes(f.file.size)),remove);card.append(top);if(f.preview){const img=new Image();img.src=f.preview;img.alt=f.file.name;card.append(img)}box.append(card)}
+}
+function noticeAddFiles(files){
+ if(noticePublishing)return
+ let message=''
+ for(const f of Array.from(files||[])){
+  if(noticeDraftFiles.length>=20){message='最多可添加20个附件';break}
+  if(!f.size||f.size>8*1024*1024){message='单个文件必须大于0且不超过8 MB';continue}
+  if(noticeDraftFiles.reduce((s,x)=>s+x.file.size,0)+f.size>20*1024*1024){message='附件总大小不能超过20 MB';continue}
+  noticeDraftFiles.push({file:f,preview:noticeImage(f.type)?URL.createObjectURL(f):null})
+ }
+ postForm.querySelector('output').textContent=message;noticeRenderDraft()
+}
+function noticeOpenWriter(){if(noticePublishing)return;postForm.querySelector('output').textContent='';postForm.elements.publisher.value=me?.name||'';noticeDraftCount();noticeRenderDraft();writer.showModal()}
+$('#compose').onclick=$('#noticeCompose').onclick=noticeOpenWriter
+writer.querySelector('.quit').onclick=$('#noticeWriterCancel').onclick=()=>{if(!noticePublishing)writer.close()}
+writer.addEventListener('cancel',e=>{if(noticePublishing)e.preventDefault()})
+$('#noticeInsertImage').onclick=()=>$('#noticeImages').click()
+$('#noticeInsertFile').onclick=()=>$('#noticeFiles').click()
+for(const input of [$('#noticeImages'),$('#noticeFiles')])input.onchange=()=>{noticeAddFiles(input.files);input.value=''}
+const noticeBody=$('#noticeBody')
+noticeBody.oninput=noticeDraftCount
+document.querySelectorAll('[data-notice-emoji]').forEach(b=>b.onclick=()=>{if(noticePublishing)return;const s=noticeBody.selectionStart,e=noticeBody.selectionEnd,emoji=b.dataset.noticeEmoji;if(noticeBody.value.length-e+s+emoji.length>2000)return;noticeBody.setRangeText(emoji,s,e,'end');noticeBody.focus();noticeDraftCount()})
+noticeBody.addEventListener('paste',e=>{const files=[...(e.clipboardData?.files||[])];if(files.length){e.preventDefault();noticeAddFiles(files)}})
+$('#noticeComposeBox').addEventListener('dragover',e=>{e.preventDefault();$('#noticeComposeBox').classList.add('dragging')})
+$('#noticeComposeBox').addEventListener('dragleave',()=>$('#noticeComposeBox').classList.remove('dragging'))
+$('#noticeComposeBox').addEventListener('drop',e=>{e.preventDefault();$('#noticeComposeBox').classList.remove('dragging');noticeAddFiles(e.dataTransfer?.files)})
+function noticeWriterBusy(b){noticePublishing=b;postForm.querySelector('.pill').disabled=b;$('#noticeWriterCancel').disabled=b;writer.querySelector('.quit').disabled=b;noticeBody.disabled=b;postForm.elements.subject.disabled=b;postForm.elements.publisher.disabled=b;writer.querySelectorAll('.journal-toolbar button,.journal-remove').forEach(x=>x.disabled=b)}
+postForm.onsubmit=async e=>{
+ e.preventDefault();if(noticePublishing)return
+ noticeWriterBusy(true)
+ try{
+  const attachments=await Promise.all(noticeDraftFiles.map(({file})=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve({name:file.name||'通知附件',type:file.type||'application/octet-stream',data:reader.result});reader.onerror=()=>reject(Error('读取附件失败'));reader.readAsDataURL(file)})))
+  const data=await api('publish',{title:postForm.elements.subject.value.trim(),body:postForm.elements.body.value.trim(),publisher:postForm.elements.publisher.value.trim()||me.name,attachments})
+  postForm.reset();noticeClearDraft();noticeWriterBusy(false);writer.close();noticeOpen(data)
+ }catch(e){postForm.querySelector('output').textContent=e.message}finally{noticeWriterBusy(false)}
+}
+
 async function statusNow(){
  if(document.hidden||!token)return
  try{
@@ -1804,12 +1929,12 @@ $('.rig').href=urls[3]
 const designCategory=$('#categories').children[5]
 const labCategory=$('#categories').children[6]
 if(designCategory&&labCategory)labCategory.remove()
-const categoryLabels=['门户首页','每日成长','外部系统','任务追踪','知识协同','自研系统','团队之家','成果进度']
+const categoryLabels=['门户首页','每日成长','外部系统','任务追踪','知识协同','自研系统','团队之家','成果进度','小组通知']
 ;[...$('#categories').children].forEach((button,i)=>{const text=button.lastChild;if(text&&text.nodeType===Node.TEXT_NODE)text.nodeValue=categoryLabels[i]})
 const categories=[...$('#categories').children], tones=[...$('#tones').children]
 const panels=[$('#tasks'),$('.grid'),$('.rig'),$('.chassis-banner'),$('.layout-banner'),$('.person'),$('#resultOverview')]
 categories.forEach((button,index)=>button.onclick=()=>{
- const i=[0,7,6,1,2,3,5,8][index]
+ const i=[0,7,6,1,2,3,5,8,9][index]
  $('#appClose').click()
  $('#results').hidden=i!==2
  if(i===2)loadResults()
@@ -1819,6 +1944,8 @@ categories.forEach((button,index)=>button.onclick=()=>{
  $('#teamPanel').hidden=i!==5
  $('#submissionPanel').hidden=i!==8
  if(i===8)loadSubmissionProgress()
+ $('#news').hidden=i!==9
+ if(i===9)listNotices()
  if(i===5){renderTeam();loadTeamDirectory()}
  categories.forEach(b=>b.setAttribute('aria-pressed',b===button))
  panels.forEach((node,j)=>node.classList.toggle('excluded',!!i&&[1,2,3,3,3,-1,0][j]!==i))
@@ -1843,6 +1970,7 @@ $('#account').onclick=async()=>{clearInterval(timer);try{await api('logout')}fin
 statusNow();timer=setInterval(statusNow,45000)
 document.addEventListener('visibilitychange',statusNow)
 window.scrollTo(0,0)
+noticeFollowHash()
 }
 tick();setInterval(tick,1000);weather();setInterval(weather,900000)
 const glassDialog=$('#glassDialog')
