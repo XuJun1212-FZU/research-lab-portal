@@ -215,7 +215,7 @@ body:not(.lock) nav{width:100%;padding-inline:clamp(12px,2vw,40px)}
 #links .person p{display:none}
 #links .blue{color:#06c}
 #desk #systems .rig{min-height:130px;border-radius:17px;padding:14px 18px;background-size:100% 100%,cover;background-position:center}
-#systems h3{font-size:clamp(16px,1.35vw,25px);margin:5px 0 9px;text-shadow:0 1px 5px #051830}
+#systems h3{font-size:clamp(15px,1.25vw,23px);line-height:1.3;max-width:100%;overflow-wrap:anywhere;margin:5px 0 9px;text-shadow:0 1px 5px #051830}
 #systems .pill{padding:4px 12px;font-size:12px}
 #systems .eyebrow{font-size:11px;letter-spacing:1px}
 #desk footer{padding:0;font-size:11px}
@@ -715,10 +715,10 @@ body:not(.lock) .brand{font-size:16px}
 <details><summary>修改密码</summary><label>原密码<input id="current" type="password" autocomplete="current-password"></label><label>新密码<input id="newpw" type="password" minlength="10" maxlength="128" placeholder="至少 10 位" autocomplete="new-password"></label><label>确认新密码<input id="repeat" type="password" autocomplete="new-password"></label></details>
 <output></output><button class="pill">保存修改</button></form></dialog>
 <div id="links"><div class="grid"></div><a class="tile person" href="https://xujun1212-fzu.github.io/" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="https://xujun1212-fzu.github.io/personal_data/portrait-20261029.jpg" alt="徐浚"><div><h3>课题组长 · 徐浚</h3><p>重型多轴运载装备电液智能控制技术</p></div><span class="blue">查看学术简历</span></a></div><div id="systems">
-<a class="rig" target="_blank" rel="noopener noreferrer"><div class="eyebrow">设计与仿真</div><h3>角单元悬架试验台架<br>联合设计模拟系统</h3><span class="pill">进入系统</span></a>
+<a class="rig" target="_blank" rel="noopener noreferrer" data-system-name="试制选型平台·电液角单元悬架台虚拟选型与仿真系统" aria-label="试制选型平台·电液角单元悬架台虚拟选型与仿真系统"><div class="eyebrow">设计与仿真</div><h3>试制选型平台·<wbr>电液角单元悬架台虚拟选型与仿真系统</h3><span class="pill">进入系统</span></a>
 <section class="system-banners" aria-label="102 实验室三维系统">
-<a class="rig chassis-banner" href="https://xuqixu-fzu.github.io/102-lab-visualization/chassis.html" target="_blank" rel="noopener noreferrer"><div class="eyebrow">整车设计与仿真</div><h3>六轴底盘总览<br>车辆系统三维展示</h3><span class="pill">进入系统</span></a>
-<a class="rig layout-banner" href="https://xuqixu-fzu.github.io/102-labspace/" target="_blank" rel="noopener noreferrer"><div class="eyebrow">实验室空间与设备</div><h3>102 实验室<br>三维布局平台</h3><span class="pill">进入系统</span></a>
+<a class="rig chassis-banner" href="https://xuqixu-fzu.github.io/102-lab-visualization/chassis.html" target="_blank" rel="noopener noreferrer" data-system-name="转悬虚拟平台·同源异驱电液角单元转训悬一体化虚拟试验系统" aria-label="转悬虚拟平台·同源异驱电液角单元转训悬一体化虚拟试验系统"><div class="eyebrow">整车设计与仿真</div><h3>转悬虚拟平台·<wbr>同源异驱电液角单元转训悬一体化虚拟试验系统</h3><span class="pill">进入系统</span></a>
+<a class="rig layout-banner" href="https://xuqixu-fzu.github.io/102-labspace/" target="_blank" rel="noopener noreferrer" data-system-name="实验管理平台·机械楼南102实验室虚拟空间及物资管理系统" aria-label="实验管理平台·机械楼南102实验室虚拟空间及物资管理系统"><div class="eyebrow">实验室空间与设备</div><h3>实验管理平台·<wbr>机械楼南102实验室虚拟空间及物资管理系统</h3><span class="pill">进入系统</span></a>
 </section>
 
 </div><section id="results" hidden aria-label="课题小组成果">
@@ -967,7 +967,7 @@ function face(person){
 function paint(p){me=p;personalTasks();$('#myname').textContent=p.taskOwner||p.name;$('#myface').replaceChildren(face(p))}
 const appViewer=$('#appViewer'),appFrame=$('#appFrame'),appTitle=$('#appTitle'),appExternal=$('#appExternal')
 function showAppInPortal(link){
- appTitle.textContent=link.textContent.trim()||'系统查看'
+ appTitle.textContent=link.dataset.systemName||link.textContent.trim()||'系统查看'
  appExternal.href=link.href
  appFrame.src=link.href
  appViewer.hidden=false
