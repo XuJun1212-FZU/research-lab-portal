@@ -658,6 +658,65 @@ body:not(.lock) .brand{font-size:16px}
 @media(max-width:999px){#desk #news{min-height:75vh}.notice-masthead{position:relative;padding:16px 18px}#posts{padding:0 15px}.notice-path{padding:9px 18px}}
 @media(max-width:600px){.notice-masthead{align-items:flex-start;flex-direction:column;gap:9px;padding:12px 13px}#desk .notice-masthead h2{font-size:22px}#posts{padding:0 10px}#posts .notice-document{padding:20px 3px 14px}#posts .notice-meta{gap:7px}#posts .notice-meta>span+span{padding-left:7px}#posts .notice-body{font-size:16px;line-height:1.85}#writer{padding:18px 14px}}
 
+
+/* Login cover: keep visit summary, online members and lab footer compact. */
+#coverStats{margin-top:8px;padding:6px 12px;font-size:13px}
+#coverStats .visitline{gap:4px 22px;line-height:1.25}
+#coverStats .visitline b{font-size:19px}
+#coverPeople{margin-top:6px;gap:6px 16px}
+#coverPeople:empty{margin-top:0}
+#coverPeople .friend{gap:6px;font-size:13px;line-height:1.2}
+#coverPeople .face{width:26px;height:26px;font-size:12px;flex:none}
+#cover #coverPeople small,#cover .ghead small{position:static;inset:auto;width:auto;letter-spacing:0;line-height:1.25}
+#cover #coverPeople small{font-size:11px}
+#cover .labname{padding:6px 10px max(10px,env(safe-area-inset-bottom));line-height:1.3}
+@media(min-width:791px) and (max-height:900px){
+ #cover{padding-top:max(116px,15svh)}
+ #cover h1{font-size:min(5.45vw,6.4svh,3.5rem);line-height:1.3}
+ #cover .pill{margin-top:12px;margin-bottom:14px;padding:9px 25px}
+ #glass{padding:12px 22px 9px}
+ #glass .ghead{margin-top:8px;padding-top:8px}
+ #gRows{max-height:clamp(76px,15svh,145px)}
+ #glass .gitem{padding-block:7px}
+}
+@media(max-width:790px){
+ #cover{padding-top:max(138px,17svh)}
+ #cover .pill{margin-top:12px;margin-bottom:18px}
+ #coverStats{padding:6px 5px}
+ #coverStats .visitline{gap:4px 12px;font-size:12px}
+ #coverStats .visitline b{font-size:16px}
+ #coverPeople{gap:6px 12px}
+ #coverPeople .friend{font-size:12px}
+ #cover .labname{padding-inline:8px}
+}
+@media(max-width:790px) and (max-height:740px){
+ #cover{padding-top:132px}
+ #cover .pill{padding:8px 20px;margin-top:10px;margin-bottom:12px}
+ #glass{padding:9px 12px 7px}
+ #glass .figures b{font-size:21px}
+ #glass .ghead{margin-top:7px;padding:7px 0 4px}
+ #gRows{max-height:clamp(62px,13svh,100px)}
+ #glass .gitem{padding-block:6px}
+ #coverPeople{gap:4px 8px}
+}
+
+@media(min-width:791px){
+ #cover{height:100svh;min-height:520px}
+ #cover h1,#cover>.pill,#coverStats,#cover .labname{flex-shrink:0}
+ #glass{display:flex;flex-direction:column;min-height:0;flex:0 1 auto}
+ #glass .figures,#glass .ghead{flex-shrink:0}
+ #gRows{min-height:0;flex:0 1 auto}
+}
+@media(min-width:791px) and (max-height:650px){
+ #cover{padding-top:112px}
+ #cover h1{font-size:min(5.45vw,6svh,2.5rem);line-height:1.18}
+ #cover .pill{margin-top:9px;margin-bottom:9px;padding:7px 22px}
+ #glass{padding:9px 18px 7px}
+ #coverStats{margin-top:5px;padding-block:4px}
+ #coverPeople{margin-top:4px;gap:4px 12px}
+ #cover .labname{padding-top:5px;padding-bottom:7px}
+}
+
 </style></head>
 <body class="lock"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -3 -3 -3 1 7.9"/></filter></defs></svg>
 <header><nav><div class="brand"><span class="marks"><img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" alt="福州大学"><img src="https://xujun1212-fzu.github.io/assets/academic/hydraulic-institute-logo.webp" alt="福州大学液压与气动技术研究所"><img src="https://xujun1212-fzu.github.io/assets/academic/zhixiao-heavy-load-logo.webp" alt="福州智效重载科技有限公司"><span><img src="https://xujun1212-fzu.github.io/assets/academic/dynamic-hydraulics-fz-lab.webp" alt="流体动力与电液智能控制团队"></span></span>分布式重载电液角单元系统与控制·课题小组</div><button id="account">成员登录</button></nav><div class="today"><time id="todayDate"></time><time id="todayTime" title="北京时间"></time><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="天气数据来自 Open-Meteo">福州闽侯　<span id="todayWeather">获取中…</span></a></div></header>
