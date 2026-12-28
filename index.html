@@ -384,6 +384,8 @@ body:not(.lock) .brand{font-size:16px}
 .team-photo.full-portrait img{object-fit:contain;object-position:center;background:#fff;border-radius:inherit}
 .team-info{min-width:0}
 #desk .team-info h4{margin:0;font-size:17px;letter-spacing:.02em;color:#173553;line-height:1.2}
+.team-degree{display:inline-block;margin-left:6px;vertical-align:middle;font-size:11px;font-weight:650;color:#255e98;background:#edf5fd;border-radius:5px;padding:2px 5px;line-height:1.25;letter-spacing:0;white-space:nowrap}
+.team-degree.doctoral{color:#6d28a8;background:#f2e9fc}
 .team-role{display:inline-block;color:#255e98;background:#edf5fd;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:600;margin:5px 0;line-height:1.5}
 .team-lead{border-color:#b4d2ed;background:linear-gradient(130deg,#f2f8fe,#fff 72%)}
 .team-lead .team-role{background:#dcecff;color:#12559b}
@@ -1341,6 +1343,7 @@ setInterval(checkVisibleSubmissions,120000);
 document.addEventListener('visibilitychange',checkVisibleSubmissions);
 
 const teamDirectory={advisors:[{"name":"杜恒","photo":"assets/academic/advisor-du-heng.webp","role":"福州大学教授 · 博士生导师","intro":"国家级青年人才，研究方向为重型车辆智能转向与无人驾驶、重大装备智能液压元件与系统、重载机器人及高端机电液装备智能控制。","url":"https://jxxy.fzu.edu.cn/info/1391/11651.htm"},{"name":"魏凌涛","photo":"personal_data/advisor-wei-lingtao.png","role":"福州大学副教授 · 硕士生导师","intro":"新能源与车辆工程系教师，研究方向为车辆动力学、线控底盘设计与车辆智能化，重点开展域控制器、横纵向稳定性控制及规划控制研究。","url":"https://jxxy.fzu.edu.cn/info/1400/11794.htm"},{"name":"郭锐","photo":"personal_data/advisor-guo-rui.png?v=20261016","role":"燕山大学教授 · 博士生导师","intro":"机械电子工程机电控制工程系主任，研究方向为特大运载机器人、智能电液诊断及机电装备电液控制系统可靠性。","url":"https://web.ysu.edu.cn/GR/zh_CN/index.htm"}],students:[{"name":"徐浚","photo":"personal_data/portrait-20261029.jpg","role":"课题组长","url":"https://xujun1212-fzu.github.io/","joined":null},{"name":"许其旭","photo":"personal_data/team-xu-qixu.png","role":"团队成员","joined":null},{"name":"孔翁睿","photo":"assets/academic/team-kong-wengrui.webp","role":"团队成员","joined":null},{"name":"时佳琳","photo":"assets/academic/team-shi-jialin.webp","role":"团队成员","joined":null},{"name":"施宇晋","photo":"assets/academic/team-shi-yujin.webp","role":"团队成员","joined":null},{"name":"何震宇","photo":"assets/academic/team-he-zhenyu.webp","role":"团队成员","joined":null},{"name":"孙辉","photo":"https://xujun1212-fzu.github.io/research-lab-portal/assets/sun-hui-full-20261226.jpg","role":"团队成员","joined":null},{"name":"朱军","photo":"assets/academic/team-zhu-jun.jpg","role":"团队成员","joined":null}]};
+const teamDegree={"徐浚":"博士","时佳琳":"硕士","孔翁睿":"硕士"};
 const teamPhotoBase='https://xujun1212-fzu.github.io/';
 function teamTenure(date,now=new Date()){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return null;
@@ -1381,7 +1384,9 @@ function renderTeam(){
   const card=teamNode('article','team-card'+(member.name==='徐浚'?' team-lead':''));
   const photo=teamNode('div','team-photo'+(['孙辉','朱军'].includes(member.name)?' full-portrait':''),Array.from(member.name)[0]);
   if(member.photo){const img=teamNode('img');img.alt=member.name;img.loading='lazy';img.decoding='async';img.src=new URL(member.photo,teamPhotoBase).href;img.addEventListener('error',()=>img.remove());photo.append(img)}
-  const info=teamNode('div','team-info');info.append(teamNode('h4','',member.name),teamNode('span','team-role',member.role||'团队成员'));
+  const info=teamNode('div','team-info'),heading=teamNode('h4','',member.name),degree=!isAdvisor?teamDegree[member.name]:null;
+  if(degree)heading.append(teamNode('span','team-degree'+(degree==='博士'?' doctoral':''),degree));
+  info.append(heading,teamNode('span','team-role',member.role||'团队成员'));
   if(member.intro)info.append(teamNode('p','team-intro',member.intro));
   if(!isAdvisor){
    const data=teamProfiles.get(member.name)||{},joined=data.joined||null;
