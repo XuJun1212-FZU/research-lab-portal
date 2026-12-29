@@ -770,7 +770,7 @@ body:not(.lock) .brand{font-size:16px}
 <section class="pub-section" aria-label="投稿阶段分布"><h3>投稿阶段分布</h3><div id="pubDistribution" class="pub-distribution" aria-label="按当前状态统计"></div><div id="pubStages" class="pub-stages"></div></section>
 <section class="pub-section" aria-label="论文跟进"><div class="pub-controls"><h3>论文跟进 · 按阶段分类</h3><small id="pubMatch"></small><select id="pubFilter" aria-label="按投稿阶段筛选"><option value="">全部阶段</option></select><input id="pubQuery" type="search" placeholder="搜索论文、期刊、负责人" aria-label="搜索论文记录"></div><div id="pubList" class="pub-list"></div></section>
 </div>
-<div id="progress-patents" hidden><div class="pub-hero"><div><h2>发明专利</h2><p id="patentStamp"></p></div><select id="patentOwner"><option value="">全部成员</option></select><button class="pub-btn" id="patentRefresh">刷新</button></div><p class="pub-meta">匹配福州大学与成员姓名的中国公开发明专利，同名结果需结合发明人核对。每 30 分钟尝试同步，未公开申请不在检索范围内。状态以官方登记为准。</p><div id="patentList" class="pub-group-cards"></div><div id="patentQueries" class="pub-actions" style="margin-top:15px"></div></div>
+<div id="progress-patents" hidden><div class="pub-hero"><div><h2>发明专利</h2><p id="patentStamp"></p></div><select id="patentOwner"><option value="">全部成员</option></select><button class="pub-btn" id="patentRefresh">刷新</button></div><p class="pub-meta">检索条件：申请人含福州大学，发明人匹配课题组成员姓名，仅收录中国公开发明专利。现有列表为谷歌专利候选数据（同名需核实），<strong>国知局实时同步暂未接通</strong>；授权、法律状态以国家知识产权局官方登记为准。</p><div class="pub-actions" style="margin:8px 0"><a class="pub-btn primary" href="https://cpquery.cponline.cnipa.gov.cn/chinesepatent/index" target="_blank" rel="noopener noreferrer" id="patentOfficialLink">国知局 · 官方审查信息查询 ↗</a></div><div id="patentList" class="pub-group-cards"></div><div id="patentQueries" class="pub-actions" style="margin-top:15px"></div></div>
 <div id="progress-results" hidden></div></section>
 <section id="teamPanel" hidden aria-label="团队之家">
 <section aria-labelledby="advisorHeading"><div class="team-section-head"><h3 id="advisorHeading">指导老师</h3><small>学术指导与科研引领</small></div><div id="teamAdvisorCards" class="team-advisors"></div></section>
@@ -1007,7 +1007,7 @@ $('#appClose').onclick=()=>{
 }
 $('#desk').addEventListener('click',event=>{
  const link=event.target.closest('a[target="_blank"]')
- if(!link||link.id==='appExternal'||link.id==='liveAppExternal'||link.closest('#appViewer'))return
+ if(!link||link.id==='appExternal'||link.id==='liveAppExternal'||link.id==='patentOfficialLink'||link.closest('#appViewer'))return
  event.preventDefault();showAppInPortal(link)
 })
 
@@ -2411,7 +2411,7 @@ coverPresence();setInterval(coverPresence,45000);document.addEventListener('visi
 
 let patentLoaded=false;
 async function showPatents(){
- const box=$('#patentList');box.textContent='正在读取谷歌专利数据…';
+ const box=$('#patentList');box.textContent='正在读取现有专利候选数据…';
  try{
   const data=await api('patent-progress');patentLoaded=true;
   const owners=['徐浚','许其旭','孔翁睿','施宇晋','时佳琳','孙辉','何震宇','朱军'];
@@ -2419,7 +2419,7 @@ async function showPatents(){
   select.replaceChildren(new Option('全部成员',''),...owners.map(n=>new Option(n,n)));select.value=owners.includes(previous)?previous:'';
   const render=()=>{
    const rows=data.records.filter(r=>!select.value||r.owners.includes(select.value));
-   $('#patentStamp').textContent='共 '+rows.length+' 项 · 已授权 '+rows.filter(r=>r.granted).length+' 项'+(data.stamp?' · 最近同步 '+pubLocalTime(data.stamp):'');
+   $('#patentStamp').textContent='谷歌候选 '+rows.length+' 项 · 显示授权日期 '+rows.filter(r=>r.granted).length+' 项'+(data.stamp?' · 数据更新时间 '+pubLocalTime(data.stamp):'');
    box.replaceChildren();
    for(const r of rows){
     const card=pubNode('article','pub-paper');card.append(pubNode('h4','',r.title),pubNode('div','pub-meta',r.number+' · '+r.owners.join('、')),pubNode('div','pub-meta','申请人 '+r.assignee));
@@ -2427,7 +2427,7 @@ async function showPatents(){
     card.append(pubTimeline(events));
     const link=pubNode('a','pub-btn','查看谷歌专利详情');link.href='https://patents.google.com/patent/'+encodeURIComponent(r.number)+'/zh';link.target='_blank';link.rel='noopener noreferrer';card.append(link);box.append(card)
    }
-   if(!rows.length)box.textContent=data.stamp?'暂未检索到匹配的公开发明专利。':'尚未完成首次同步，Google 当前限制自动查询。可使用下方查询入口查看。'
+   if(!rows.length)box.textContent=data.stamp?'本次候选数据暂无匹配记录，不代表官方无结果。':'尚无候选数据，可使用官方查询入口核实。'
   };select.onchange=render;render()
  }catch(e){box.textContent='专利数据读取失败，点击刷新重试。'}
 }
