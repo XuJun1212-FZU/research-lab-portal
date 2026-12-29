@@ -533,15 +533,40 @@ body:not(.lock) .brand{font-size:16px}
 .pub-meta{font-size:12px;color:#60778e;line-height:1.5;overflow-wrap:anywhere}
 .pub-owners{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-radius:9px;background:#edf4fa;padding:6px 8px;min-width:0}.pub-owners>strong{font-size:11px;color:#536d87;white-space:nowrap}.pub-owner-chip{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #c8dcef;border-radius:20px;padding:3px 7px;color:#285987;font-size:12px;font-weight:650;overflow-wrap:anywhere}.pub-owner-empty{font-size:12px;color:#6a8197}.pub-owner-edit{margin-left:auto;font-size:11px;padding:4px 8px;white-space:nowrap}
 #pubOwnerDialog{box-sizing:border-box;width:min(580px,94vw);max-height:88svh;padding:26px 20px 18px}#pubOwnerDialog h2{font-size:21px;margin:0 22px 10px;text-align:center}#pubOwnerPaper{background:#edf4fa;font-size:13px;font-weight:650;color:#2b5075;border-radius:10px;padding:10px;overflow-wrap:anywhere;line-height:1.5;margin:8px 0 12px}#pubOwnerCount{color:#456f97;font-size:12px;margin:4px 0 8px}#pubOwnerChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;max-height:45svh;overflow:auto;padding:3px}.pub-owner-option{cursor:pointer;display:flex;align-items:center;gap:8px;border:1px solid #d8e5ef;background:#f8fafc;border-radius:11px;padding:10px 8px;color:#25496c;font-size:13px;min-width:0}.pub-owner-option:has(input:checked){border:1px solid #4784bb;background:#e8f2fd;box-shadow:inset 0 0 0 1px #4784bb}.pub-owner-option input{width:16px;height:16px;flex-shrink:0;margin:0;accent-color:#2d6ca5}.pub-owner-initial{width:29px;height:29px;flex-shrink:0;display:grid;place-items:center;background:#d8e8fa;border-radius:50%;color:#2a5d91;font-weight:700}.pub-owner-option b{display:block;overflow-wrap:anywhere}.pub-owner-option small{display:block;color:#7289a1;font-size:10px;font-weight:400;margin-top:2px}#pubOwnerError{font-size:12px;color:#ad3440;min-height:16px;margin:8px 0}#pubOwnerDialog .pub-actions{justify-content:flex-end;margin-top:10px}
-.pub-raw{font-size:12px;color:#304e6e;overflow-wrap:anywhere}
-.pub-raw b{font-weight:650;color:var(--pub-accent)}
-.pub-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px;color:#637991;font-size:11px}
-.pub-dates strong{display:block;font-size:12px;color:#314e6c;font-variant-numeric:tabular-nums}
-.pub-lane{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:5px 0 0;align-items:center}
-.pub-lane span{position:relative;font-size:10px;text-align:center;color:#8093a8;padding-top:10px;line-height:1.15}
-.pub-lane span::before{content:'';display:block;position:absolute;top:0;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#c6d4e3}
-.pub-lane span.current{color:var(--pub-accent);font-weight:700}.pub-lane span.current::before{background:var(--pub-accent);box-shadow:0 0 0 3px #dce9f7}
-.pub-history{font-size:12px;color:#345d85;border-top:1px dashed #d6e3ef;padding-top:6px}.pub-history summary{cursor:pointer;font-weight:650;color:#315e89;padding:3px 0}.pub-history-entry{border-left:2px solid #c4d9ee;background:#f0f5fb;border-radius:0 7px 7px 0;margin:6px 0 0;padding:6px 8px;overflow-wrap:anywhere}.pub-history-entry strong,.pub-history-entry small{display:block}.pub-history-entry small{font-size:10px;color:#698097;margin:3px 0}.pub-history-entry p{margin:2px 0;line-height:1.4}
+.pub-paper{container-type:inline-size}
+.pub-journey{border-top:1px solid #dfe8f1;padding:9px 0 1px;min-width:0}
+.pub-journey-head{display:flex;align-items:center;justify-content:space-between;gap:9px;color:#395878;font-size:12px;margin-bottom:9px}
+.pub-journey-head span{font-size:11px;font-variant-numeric:tabular-nums;color:#5c748c}
+.pub-timeline{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.pub-step{position:relative;display:grid;grid-template-columns:80px 18px minmax(0,1fr);align-items:start;line-height:18px;gap:0 5px;min-width:0;font-size:12px;padding:0 0 10px}
+.pub-step:last-child{padding-bottom:0}
+.pub-event-date{font-variant-numeric:tabular-nums;color:#365573;font-weight:600;white-space:nowrap;text-align:right;letter-spacing:.1px}
+.pub-event-date.undated{color:#6c7f92;font-size:11px}
+.pub-track{position:relative;display:block;justify-self:stretch;align-self:stretch}
+.pub-track:before{content:'';position:absolute;top:9px;bottom:-19px;left:calc(50% - 1px);width:2px;background:#d6e3f0}
+.pub-step:last-child .pub-track:before{display:none}
+.pub-track:after{content:'';box-sizing:border-box;position:absolute;left:50%;top:9px;width:8px;height:8px;transform:translate(-50%,-50%);border-radius:50%;background:var(--step-color);box-shadow:0 0 0 2px #f9fbfd}
+.pub-step[aria-current] .pub-track:after{width:10px;height:10px;box-shadow:0 0 0 2px #f9fbfd,0 0 0 3px var(--step-color)}
+.pub-step-info{display:flex;align-items:center;flex-wrap:wrap;gap:2px 7px;color:#284562;overflow-wrap:anywhere;min-width:0}
+.pub-step-info strong{font-size:12px;font-weight:650}
+.pub-source-note{display:inline-block;font-size:10.5px;color:#865814;background:#fff2d8;padding:0 5px;border-radius:5px;line-height:17px}
+.pub-original{color:#59728b;font-size:11px;line-height:1.42;overflow-wrap:anywhere}
+@container (min-width:610px){
+ .pub-timeline.short{display:flex;align-items:stretch}
+ .pub-timeline.short .pub-step{display:flex;flex-direction:column;align-items:center;flex:1;padding:0;text-align:center}
+ .pub-timeline.short .pub-track{height:23px;flex:none}
+ .pub-timeline.short .pub-track:before{left:0;top:10px;width:100%;height:2px}
+ .pub-timeline.short .pub-step:first-child .pub-track:before{left:50%;width:50%}
+ .pub-timeline.short .pub-step:last-child:not(:only-child) .pub-track:before{display:block;width:50%}
+ .pub-timeline.short .pub-track:after{top:11px}
+ .pub-timeline.short .pub-step-info{padding:0 5px;justify-content:center}
+ .pub-timeline.short .pub-original{flex-basis:100%}
+}
+@container(max-width:315px){
+ .pub-step{grid-template-columns:72px 14px minmax(0,1fr);gap:0 4px}
+ .pub-event-date{font-size:11px}
+ .pub-original{flex-basis:100%}
+}
 .pub-empty{grid-column:1/-1;text-align:center;background:#f5f8fc;border:1px dashed #cdddec;border-radius:13px;color:#607b95;padding:30px 15px;line-height:1.7}
 .pub-empty strong{display:block;color:#375a7b;font-size:16px;margin-bottom:3px}
 #pubImportDialog{width:min(720px,94vw);padding:30px 20px 18px;max-height:88svh;box-sizing:border-box}
@@ -1065,6 +1090,60 @@ function openPubOwner(r){
  update();$('#pubOwnerSave').disabled=!options.length;
  if(!$('#pubOwnerDialog').open)$('#pubOwnerDialog').showModal()
 }
+// Build a timeline from the individual submissions, before using the merged
+// card's date (which denotes only the first round).
+function pubAttemptEvents(r){
+ if(r.events?.length)return r.events;
+ const events=[];
+ if(r.submittedAt)events.push({kind:'submitted',stage:'submitted',status:'Submitted',date:r.submittedAt});
+ const raw=pubRawStatus(r);
+ if(events.length&&/^(submitted|已投稿)$/i.test(raw))return events;
+ let e;
+ try{e=pubImportEvent({status:raw,stage:pubStage(r),date:r.updatedAt||'',kind:'first'})}catch{}
+ if(!e)e={kind:'first',stage:pubStage(r),status:raw,date:''};
+ if(e.stage==='published'&&/^completed\s*[-–—]\s*accept(ed)?$/i.test(e.status)){
+  events.push({...e,stage:'accepted'},{kind:'confirmed',stage:'published',status:'已发表',date:''});
+ }else events.push(e);
+ return events
+}
+function pubMilestones(record){
+ return (record.history||[record]).flatMap((attempt,round)=>pubAttemptEvents(attempt).map(event=>{
+  let label=pubLabel(event),raw=event.status;
+  if(event.kind==='submitted'){
+   label=round?'第 '+round+' 次修回':record.history?'首次投稿':'投稿';
+   raw='';
+  }else if(/^(?:minor|major) revision\b/i.test(raw)){
+   label=/^minor/i.test(raw)?'小修':'大修';
+   if(record.history?.[round+1])raw=raw.replace(/\s*\/\s*a revision has been submitted$/i,'');
+  }else if(/^assigned to (?:the )?ae\b/i.test(raw))label='已分配副编辑';
+  else if(event.stage==='revision'&&/^revision (?:required|requested)/i.test(raw))label='要求返修';
+  return {...event,label,raw:raw===label?'':raw}
+ }))
+}
+function pubTimeline(events){
+ const box=pubNode('div','pub-journey'),head=pubNode('div','pub-journey-head');
+ head.append(pubNode('strong','','投稿历程'),pubNode('span','',events.length+' 个节点'));
+ const list=pubNode('ol','pub-timeline'+(events.length<=4?' short':''));
+ list.setAttribute('aria-label','投稿状态时间轴');
+ for(const [i,e] of events.entries()){
+  const step=pubNode('li','pub-step'),body=pubNode('div','pub-step-info');
+  step.style.setProperty('--step-color',pubGroup(e).color);
+  if(i===events.length-1)step.setAttribute('aria-current','step');
+  const stamp=pubNode(e.date?'time':'span','pub-event-date'+(e.date?'':' undated'),e.date||'日期待确认');
+  if(e.date)stamp.dateTime=e.date;
+  const mark=pubNode('span','pub-track');mark.setAttribute('aria-hidden','true');
+  body.append(pubNode('strong','',e.label));
+  const note={first:'首次记录',observed:'检测到变更',confirmed:'已确认'}[e.kind];
+  if(note&&e.date&&e.kind!=='confirmed'){
+   const tag=pubNode('span','pub-source-note',note);
+   tag.title='该日期为系统记录到此状态的时间，期刊未提供确切日期';
+   body.append(tag);
+  }
+  if(e.raw){const original=pubNode('span','pub-original',e.raw);original.title=e.status;body.append(original)}
+  step.append(stamp,mark,body);list.append(step);
+ }
+ box.append(head,list);return box
+}
 function renderSubmissionProgress(){
  const {ready}=publicationData,records=pubMergeRecords(publicationData.records),groups=pubGroups(records),counts=Object.fromEntries(groups.map(g=>[g.key,g.count]));
  const n=k=>counts[k]||0;
@@ -1083,7 +1162,9 @@ function renderSubmissionProgress(){
  const bands=ready&&records.length?groups.map(g=>{const b=pubNode('span');b.style.width=(counts[g.key]/records.length*100)+'%';b.style.background=g.color;b.title=g.label+'：'+counts[g.key]+' 项';return b}):[];
  $('#pubDistribution').replaceChildren(...bands);
  const query=$('#pubQuery').value.trim().toLowerCase();
- const filtered=records.filter(r=>(!chosen||pubGroup(r).key===chosen)&&(!query||[r.title,r.journal,r.author,r.status,...(r.owners||[]).map(m=>m.name)].join(' ').toLowerCase().includes(query))).sort((a,b)=>(b.updatedAt||b.submittedAt||'').localeCompare(a.updatedAt||a.submittedAt||'')||a.title.localeCompare(b.title));
+ const timelines=new Map(records.map(r=>[r,pubMilestones(r)]));
+ const recent=r=>timelines.get(r).findLast(e=>e.date)?.date||r.updatedAt||r.submittedAt||'';
+ const filtered=records.filter(r=>(!chosen||pubGroup(r).key===chosen)&&(!query||[r.title,r.journal,r.author,r.status,...(r.owners||[]).map(m=>m.name),...timelines.get(r).flatMap(e=>[e.label,e.status,e.date])].join(' ').toLowerCase().includes(query))).sort((a,b)=>recent(b).localeCompare(recent(a))||a.title.localeCompare(b.title));
  $('#pubMatch').textContent=ready?'显示 '+filtered.length+' / '+records.length+' 篇'+(publicationData.records.length!==records.length?' · 原始记录 '+publicationData.records.length+' 条':''):'';
  const list=$('#pubList');list.replaceChildren();
  if(!ready||!filtered.length){
@@ -1097,22 +1178,10 @@ function renderSubmissionProgress(){
  const section=pubNode('section','pub-group');section.style.setProperty('--pub-accent',currentGroup.color);
  const heading=pubNode('h4','pub-group-heading',currentGroup.label);heading.append(pubNode('span','',matching.length+' 篇'));section.append(heading);const cards=pubNode('div','pub-group-cards');section.append(cards);list.append(section);
  for(const r of matching){
-  const group=currentGroup,stage=pubStage(r),article=pubNode('article','pub-paper');article.style.setProperty('--pub-accent',group.color);
+  const group=currentGroup,article=pubNode('article','pub-paper');article.style.setProperty('--pub-accent',group.color);
   const head=pubNode('div','pub-paper-head');head.append(pubNode('h4','',r.title),pubNode('span','pub-pill',pubLabel(r)));
-  article.append(head,pubNode('div','pub-meta',[r.journal||'期刊待补充',r.history?'已合并 '+r.history.length+' 条版本记录':r.attemptOrdinal?'第 '+r.attemptOrdinal+' 次投稿':null,r.author||null].filter(Boolean).join(' · ')),pubOwnerDisplay(r));
-  const raw=pubNode('div','pub-raw');raw.append(pubNode('span','','原始状态：'),pubNode('b','',pubRawStatus(r)));article.append(raw);
-  const dates=pubNode('div','pub-dates');
-  for(const [label,value] of [[r.history?'首次投稿日期':'投稿日期',r.submittedAt],['状态更新日期',r.updatedAt]]){const d=pubNode('div','',label);d.append(pubNode('strong','',value||'—'));dates.append(d)}article.append(dates);
-  const laneStages=[['preparing','准备'],['submitted','投稿'],['editor','编辑'],['review','外审'],['decision','决定'],['revision','返修'],['accepted','录用/发表']];
-  if(!['rejected','withdrawn','unknown'].includes(stage)){
-   const lane=pubNode('div','pub-lane');lane.setAttribute('aria-label','当前阶段，仅显示当前状态而非完成率');lane.title='仅标注当前阶段，不推断论文已完成其他节点';
-   for(const [key,label] of laneStages){const current=key===stage||(key==='accepted'&&stage==='published');const step=pubNode('span',current?'current':'',label);if(current)step.setAttribute('aria-current','step');lane.append(step)}article.append(lane);
-  }
-  if(r.history){
-   const details=pubNode('details','pub-history'),summary=pubNode('summary','','查看投稿历程（'+r.history.length+' 条原始记录）');details.append(summary);
-   for(const h of r.history){const entry=pubNode('div','pub-history-entry');entry.append(pubNode('strong','','第 '+h.attemptOrdinal+' 次投稿 · '+pubLabel(h)),pubNode('small','','投稿 '+(h.submittedAt||'—')+' ｜ 更新 '+(h.updatedAt||'—')),pubNode('p','',pubRawStatus(h)));details.append(entry)}
-   article.append(details)
-  }
+  article.append(head,pubNode('div','pub-meta',[r.journal||'期刊待补充',r.history?r.history.length+' 轮投稿':r.attemptOrdinal?'第 '+r.attemptOrdinal+' 次投稿':null,r.author||null].filter(Boolean).join(' · ')),pubOwnerDisplay(r));
+  article.append(pubTimeline(timelines.get(r)));
   cards.append(article);
  }
  }
@@ -1183,7 +1252,7 @@ function inferPublicationStage(status){
  if(/under review|peer review|awaiting.{0,20}(?:reviewer|referee)|reviewers? assigned|reviewers? invited|reviewers? accepted|review in progress|reviewer scores|reviewer selection|reviewer assignment|reviewer invitation|reviewing|审稿中|外审|同行评审|审稿人|送审/.test(x))return 'review';
  if(/major revision|minor revision|revision required|revision requested|revision needed|awaiting.{0,20}revision|in revision|revise|返修|大修|小修|待修改|退改/.test(x))return 'revision';
  if(/\baccepted\b|^accept\b|\bcompleted\s*[-–—:]\s*accept\b|录用|已接收|in production|in press|sent to production|待出版/.test(x))return 'accepted';
- if(/with (?:the )?(?:handling |associate |chief )?editor|editor assigned|editor invited|(?:awaiting|pending).{0,30}(?:editor|eic|ae|adm)|(?:in|with) (?:the )?(?:eic|ae|editor|editorial|admin)(?:[ -]office)?\b|editor in chief|editorial|initial check|technical check|quality check|manuscript check|admin processing|under consideration|编辑|初审|形式审查/.test(x))return 'editor';
+ if(/with (?:the )?(?:handling |associate |chief )?editor|editor assigned|editor invited|assigned to (?:the )?(?:ae|eic|(?:associate |handling )?editor)\b|(?:awaiting|pending).{0,30}(?:editor|eic|ae|adm)|(?:in|with) (?:the )?(?:eic|ae|editor|editorial|admin)(?:[ -]office)?\b|editor in chief|editorial|initial check|technical check|quality check|manuscript check|admin processing|under consideration|编辑|初审|形式审查/.test(x))return 'editor';
  if(/submitted|submission complete|manuscript received|^received$|new submission|已投稿|已提交|投稿成功/.test(x))return 'submitted';
  if(/draft|preparing|准备|待投稿/.test(x))return 'preparing';
  return 'unknown';
@@ -1214,9 +1283,35 @@ function parsePubDelimited(text){
  return rows.map((r,i)=>{if(r.length!==head.length)throw Error('第 '+(i+2)+' 行的字段数与表头不一致');return Object.fromEntries(head.map((k,j)=>[k,r[j]]))});
 }
 
-function parseMituanMarkdown(text){
+function pubImportDate(value){
  const months=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
  const dateFrom=(d,m,y)=>{const n=months.indexOf(m.toLowerCase());if(n<0)throw Error('无法识别 mituan 日期：'+d+'-'+m+'-'+y);return pubDate(y+'-'+String(n+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'))};
+ const match=typeof value==='string'&&value.trim().match(/^(\d{1,2})-([a-z]{3})-(\d{4})$/i);
+ return match?dateFrom(match[1],match[2],match[3]):pubDate(value)
+}
+
+// Keep the full current status on the attempt. Timeline details exclude export
+// annotations and use a dated decision in preference to a tracker observation.
+function pubImportEvent(value){
+ if(!value||typeof value!=='object'||Array.isArray(value)||typeof value.status!=='string')throw Error('投稿历史节点缺少状态');
+ const first=/\s*[（(](?:首次记录|first recorded)[）)]\s*$/i;
+ const clean=value.status.replace(/(?:^|[;；,，|]?\s+|[;；|])(?:adm|ae|eic|editor|reviewer|(?:corresponding |first |submitting )?author|作者|通讯作者|第一作者|编辑|审稿人)\s*[:：].*$/i,'').trim();
+ const raw=clean.replace(first,'').trim();
+ if(!raw||/^(?:审稿进度[：:]|review progress:|站点有更新|站点更新了审稿进度|site updated)/i.test(raw))return null;
+ const dated=raw.match(/[（(]\s*(\d{1,2}-[a-z]{3}-\d{4}|\d{4}-\d{1,2}-\d{1,2})\s*[）)]/i);
+ const status=dated?raw.replace(dated[0],'').replace(/\s+/g,' ').trim():raw;
+ if(!status||status.length>200||/[\x00-\x1f\x7f]/.test(status))throw Error('投稿历史状态无效或超过 200 字符');
+ const date=pubImportDate(dated?dated[1]:value.date);
+ let stage=typeof value.stage==='string'&&Object.prototype.hasOwnProperty.call(publicationLabels,value.stage)?value.stage:inferPublicationStage(status);
+ if(/^(?:minor|major)\s+revision\b/i.test(status))stage='revision';
+ let kind=value.kind??(first.test(clean)?'first':'observed');
+ if(!['submitted','decision','observed','first','confirmed','status'].includes(kind))throw Error('投稿历史节点类型无效');
+ if(/^submitted$/i.test(status))kind='submitted';
+ else if(dated)kind=['accepted','rejected','revision','withdrawn'].includes(stage)?'decision':'status';
+ return {date,kind,status,stage}
+}
+
+function parseMituanMarkdown(text){
  const rows=[];let title='',attempt=null,inFence=false;
  function finish(){
   if(!attempt)return;
@@ -1239,20 +1334,25 @@ function parseMituanMarkdown(text){
     // The final bracketed field is the manuscript number; do not store or expose it.
     const journal=version[2].replace(/\s*(?:（[^（）]*）|\([^()]*\))\s*$/,'').trim();
     const attemptOrdinal=Number(version[1]);if(!Number.isSafeInteger(attemptOrdinal)||attemptOrdinal<1||attemptOrdinal>300)throw Error('mituan 投稿序号异常');
-    attempt={title,journal,author:'',status:'',submittedAt:'',updatedAt:'',attemptOrdinal};continue;
+    attempt={title,journal,author:'',status:'',submittedAt:'',updatedAt:'',attemptOrdinal,events:[]};continue;
    }
    continue;
   }
   if(!attempt||!raw)continue;
-  const event=raw.match(/^(?:(\d{1,2})-([A-Za-z]{3})-(\d{4}))?\s*:\s*(.+)$/);
+  const event=raw.match(/^(\d{1,2}-[A-Za-z]{3}-\d{4}|\d{4}-\d{1,2}-\d{1,2})?\s*[:：]\s*(.+)$/);
   if(event){
-   const date=event[1]?dateFrom(event[1],event[2],event[3]):'';
-   let status=event[4].trim();
-   // These are review-count/date events, not status transitions.
-   if(/^(?:审稿进度[：:]|review progress:|站点有更新|站点更新了审稿进度|site updated|决定日期|decision date)/i.test(status))continue;
-   if(!attempt.status&&/^submitted$/i.test(status)&&date)attempt.submittedAt=date;
-   status=status.replace(/\s*(?:（首次记录）|\(first recorded\))\s*$/i,'').trim();
-   if(status){attempt.status=status;attempt.updatedAt=date}
+   const date=pubImportDate(event[1]),status=event[2].replace(/\s*[（(](?:首次记录|first recorded)[）)]\s*$/i,'').trim();
+   if(/^(?:决定日期|decision date)(?:$|\s|[:：])/i.test(status)){
+    const prior=attempt.events.at(-1);
+    if(date&&prior&&prior.kind!=='decision'&&['accepted','rejected','withdrawn','revision'].includes(prior.stage)){
+     prior.date=date;prior.kind='decision';attempt.updatedAt=date;
+    }
+    continue;
+   }
+   const entry=pubImportEvent({date,status:event[2]});
+   if(!entry)continue;
+   if(!attempt.status&&/^submitted$/i.test(event[2].trim())&&date)attempt.submittedAt=date;
+   attempt.events.push(entry);attempt.status=status;attempt.updatedAt=entry.date;
    continue;
   }
   // Only an explicitly labeled author is retained, never editor/reviewer names or review-count details.
@@ -1292,6 +1392,11 @@ function parsePublicationFile(text){
   const rawOrdinal=pick('attemptOrdinal','attemptNumber','投稿序号','投稿次序'),attemptOrdinal=rawOrdinal===undefined?0:Number(rawOrdinal);
   if(!Number.isSafeInteger(attemptOrdinal)||attemptOrdinal<0||attemptOrdinal>300)throw Error('第 '+(i+1)+' 条投稿序号无效');
   const r={title,journal,author,status,stage,submittedAt,updatedAt,attemptOrdinal},key=JSON.stringify([title.normalize('NFKC').toLowerCase(),journal.normalize('NFKC').toLowerCase(),submittedAt,attemptOrdinal]);
+  const events=pick('events','状态节点');
+  if(events!==undefined){
+   if(!Array.isArray(events))throw Error('第 '+(i+1)+' 条投稿历史应为数组');
+   r.events=events.map(pubImportEvent).filter(Boolean);
+  }
   if(out.has(key)&&JSON.stringify(out.get(key))!==JSON.stringify(r))throw Error('存在同一论文的不同状态，请先核对最新记录：'+title.slice(0,45));
   out.set(key,r);
  }
@@ -1328,7 +1433,7 @@ $('#pubFile').onchange=async()=>{
   if(file.size>2000000)throw Error('文件超过2 MB，请仅导出论文状态记录');
   publicationPending=parsePublicationFile(await file.text());
   $('#pubImportHint').textContent='识别到 '+publicationPending.length+' 条投稿记录。请核对题目、期刊及原始状态，确认将替换当前快照。';
-  for(const r of publicationPending)$('#pubPreviewList').append(pubNode('div','',r.title+' · '+(r.journal||'期刊待补充')+(r.attemptOrdinal?' · 第 '+r.attemptOrdinal+' 次投稿':'')+' · '+pubRawStatus(r)+'（'+pubLabel(r)+'）'));
+  for(const r of publicationPending)$('#pubPreviewList').append(pubNode('div','',r.title+' · '+(r.journal||'期刊待补充')+(r.attemptOrdinal?' · 第 '+r.attemptOrdinal+' 次投稿':'')+' · '+pubRawStatus(r)+'（'+pubLabel(r)+'） · '+pubAttemptEvents(r).length+' 个节点'));
   $('#pubImportConfirm').disabled=false;
  }catch(e){$('#pubImportError').textContent=e.message||'无法读取文件，可将扩展原始导出发给 Leo。'}
 };
