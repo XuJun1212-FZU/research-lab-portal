@@ -683,7 +683,44 @@ body:not(.lock) .brand{font-size:16px}
 @media(max-width:999px){#desk #news{min-height:75vh}.notice-masthead{position:relative;padding:16px 18px}#posts{padding:0 15px}.notice-path{padding:9px 18px}}
 @media(max-width:600px){.notice-masthead{align-items:flex-start;flex-direction:column;gap:9px;padding:12px 13px}#desk .notice-masthead h2{font-size:22px}#posts{padding:0 10px}#posts .notice-document{padding:20px 3px 14px}#posts .notice-meta{gap:7px}#posts .notice-meta>span+span{padding-left:7px}#posts .notice-body{font-size:16px;line-height:1.85}#writer{padding:18px 14px}}
 
-#progress-papers,#progress-patents,#progress-results{min-height:0}#progressTabs{position:sticky;top:0;background:#fff;z-index:2;padding:7px}#progressTabs [aria-pressed=true]{background:#245e98;color:white}#progress-results #results{min-height:350px}#progress-results #resultsList{max-height:65vh}#patentOwner{padding:8px;border-radius:9px;border:1px solid #d5e1ec}</style></head>
+#progress-papers,#progress-patents,#progress-results{min-height:0}#progressTabs{position:sticky;top:0;background:#fff;z-index:2;padding:7px}#progressTabs [aria-pressed=true]{background:#245e98;color:white}#progress-results #results{min-height:350px}#progress-results #resultsList{max-height:65vh}#patentOwner{padding:8px;border-radius:9px;border:1px solid #d5e1ec}
+/* Consistent count cards across submission, patents and group achievements. */
+#patentTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+#patentTabs button,.pub-stage,.pub-metric{min-width:0;background:var(--tint);color:var(--ink);border:1px solid transparent;border-radius:14px;padding:12px;text-align:left;line-height:1.5}
+#patentTabs button{font-size:14px}
+#patentTabs button:is(:hover,[aria-pressed=true]),.pub-stage:is(:hover,[aria-pressed=true]){border-color:currentColor}
+#patentTabs button[aria-pressed=true],.pub-stage[aria-pressed=true]{box-shadow:inset 0 -3px var(--ink);background:var(--tint)}
+#patentTabs strong,.pub-metric strong,.pub-stage b{display:block;font-size:26px;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--ink);margin:0}
+.pub-metric small,.pub-stage span{display:block;color:var(--ink);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#patentTabs i,#pubMetrics i,#pubStages i{display:block;width:100%;height:4px;background:#12325410;border-radius:6px;margin-top:7px}
+#patentTabs em,#pubMetrics em,#pubStages em{display:block;height:100%;border-radius:6px;background:currentColor;opacity:.65}
+#pubStages{gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr))}
+#submissionPanel:has(#progress-results:not([hidden])),#submissionPanel:has(#progress-patents:not([hidden])){overflow:hidden}
+#submissionPanel:has(#progress-results:not([hidden])) #progressTabs,#submissionPanel:has(#progress-patents:not([hidden])) #progressTabs{flex:none;position:static}
+#progress-results:not([hidden]),#progress-patents:not([hidden]){display:flex;flex:1 1 0;min-height:0;min-width:0;flex-direction:column;overflow:hidden}
+#progress-results #results{flex:1 1 0;min-height:0;overflow:hidden;margin:0}
+#progress-results #results>:not(#resultsList),#progress-patents>:not(#patentScroll){flex:0 0 auto}
+#progress-results #resultsList,#patentScroll{flex:1 1 0;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-gutter:stable}
+#progress-patents{gap:9px}
+#patentScroll{min-width:0}
+#progress-patents .pub-hero{flex-wrap:wrap}
+#progress-patents .pub-meta{margin:0}
+@media(max-width:1150px){
+ #patentTabs button,.pub-stage,.pub-metric{padding:8px}
+ #patentTabs strong,.pub-metric strong,.pub-stage b{font-size:21px}
+}
+@media(max-width:999px){
+ #submissionPanel:has(#progress-results:not([hidden])),#submissionPanel:has(#progress-patents:not([hidden])){overflow:visible}
+ #progress-results:not([hidden]),#progress-patents:not([hidden]){flex:0 0 auto;height:max(470px,calc(100svh - 65px))}
+ #progress-results #results{margin:0}
+}
+@media(max-width:630px){#patentTabs{grid-template-columns:repeat(3,minmax(0,1fr))}.pub-metric small,.pub-stage span{font-size:12px}}
+@media(max-height:720px) and (min-width:1000px){
+ #progress-results #results{padding:12px;gap:8px}
+ #resultsTabs button,#patentTabs button{padding:8px}
+ #resultsTabs strong,#patentTabs strong{font-size:21px}
+}
+</style></head>
 <body class="lock"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -3 -3 -3 1 7.9"/></filter></defs></svg>
 <header><nav><div class="brand"><span class="marks"><img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" alt="福州大学"><img src="https://xujun1212-fzu.github.io/assets/academic/hydraulic-institute-logo.webp" alt="福州大学液压与气动技术研究所"><img src="https://xujun1212-fzu.github.io/assets/academic/zhixiao-heavy-load-logo.webp" alt="福州智效重载科技有限公司"><span><img src="https://xujun1212-fzu.github.io/assets/academic/dynamic-hydraulics-fz-lab.webp" alt="流体动力与电液智能控制团队"></span></span>分布式重载电液角单元系统与控制·课题小组</div><button id="account">成员登录</button></nav><div class="today"><time id="todayDate"></time><time id="todayTime" title="北京时间"></time><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="天气数据来自 Open-Meteo">福州闽侯　<span id="todayWeather">获取中…</span></a></div></header>
 <main id="cover"><h1><span>没有一辆多轴车不肩负使命，</span><span>它为工程而来，为国家而行！</span></h1><button class="pill" id="enter">科研小组门户登录</button><section id="glass" aria-label="任务概览">
@@ -770,7 +807,7 @@ body:not(.lock) .brand{font-size:16px}
 <section class="pub-section" aria-label="投稿阶段分布"><h3>投稿阶段分布</h3><div id="pubDistribution" class="pub-distribution" aria-label="按当前状态统计"></div><div id="pubStages" class="pub-stages"></div></section>
 <section class="pub-section" aria-label="论文跟进"><div class="pub-controls"><h3>论文跟进 · 按阶段分类</h3><small id="pubMatch"></small><select id="pubFilter" aria-label="按投稿阶段筛选"><option value="">全部阶段</option></select><input id="pubQuery" type="search" placeholder="搜索论文、期刊、负责人" aria-label="搜索论文记录"></div><div id="pubList" class="pub-list"></div></section>
 </div>
-<div id="progress-patents" hidden><div class="pub-hero"><div><h2>发明专利</h2><p id="patentStamp"></p></div><select id="patentOwner"><option value="">全部成员</option></select><button class="pub-btn" id="patentRefresh">刷新</button></div><p class="pub-meta">沿用学术简历的 Google Patents 公开记录整理方式：申请人福州大学、发明人匹配课题组成员；同一申请的公开与授权合并。已核对与同名候选分开显示，法律状态以国知局登记为准。</p><div class="pub-actions" style="margin:8px 0"><a class="pub-btn primary" href="https://cpquery.cponline.cnipa.gov.cn/chinesepatent/index" target="_blank" rel="noopener noreferrer" id="patentOfficialLink">国知局 · 官方审查信息查询 ↗</a></div><div id="patentList" class="pub-group-cards"></div><div id="patentQueries" class="pub-actions" style="margin-top:15px"></div></div>
+<div id="progress-patents" hidden><div class="pub-hero"><div><h2>发明专利</h2><p id="patentStamp"></p></div><select id="patentOwner"><option value="">全部成员</option></select><button class="pub-btn" id="patentRefresh">刷新</button></div><p class="pub-meta">沿用学术简历的 Google Patents 公开记录整理方式：申请人福州大学、发明人匹配课题组成员；同一申请的公开与授权合并。已核对与同名候选分开显示，法律状态以国知局登记为准。</p><div class="pub-actions" style="margin:8px 0"><a class="pub-btn primary" href="https://cpquery.cponline.cnipa.gov.cn/chinesepatent/index" target="_blank" rel="noopener noreferrer" id="patentOfficialLink">国知局 · 官方审查信息查询 ↗</a></div><div id="patentTabs" role="group" aria-label="发明专利分类"></div><div id="patentScroll"><div id="patentList" class="pub-group-cards"></div><div id="patentQueries" class="pub-actions" style="margin-top:15px"></div></div></div>
 <div id="progress-results" hidden></div></section>
 <section id="teamPanel" hidden aria-label="团队之家">
 <section aria-labelledby="advisorHeading"><div class="team-section-head"><h3 id="advisorHeading">指导老师</h3><small>学术指导与科研引领</small></div><div id="teamAdvisorCards" class="team-advisors"></div></section>
@@ -1149,6 +1186,12 @@ function pubTimeline(events){
  }
  box.append(head,list);return box
 }
+function addProgressCountBar(node,count,max){
+ const bar=pubNode('i'),fill=pubNode('em');fill.style.width=(Math.max(0,Math.min(1,count/Math.max(1,max)))*100)+'%';bar.append(fill);node.append(bar)
+}
+function applyProgressCountColor(node,ink,tint){
+ node.style.setProperty('--ink',ink);node.style.setProperty('--tint',tint||'color-mix(in srgb, '+ink+' 15%, white)')
+}
 function renderSubmissionProgress(){
  const {ready}=publicationData,records=pubMergeRecords(publicationData.records),groups=pubGroups(records),counts=Object.fromEntries(groups.map(g=>[g.key,g.count]));
  const n=k=>counts[k]||0;
@@ -1156,12 +1199,12 @@ function renderSubmissionProgress(){
   ['全部稿件',records.length,'#356898'],['在投 / 处理中',n('submitted')+n('editor')+n('review')+n('decision'),'#426cb8'],
   ['返修 / 可重投',n('revision'),'#d39536'],['已录用 / 发表',n('accepted'),'#359777'],['退稿 / 撤稿',n('closed'),'#bd6470']
  ];
- $('#pubMetrics').replaceChildren(...metrics.map(([label,n,color])=>{const box=pubNode('div','pub-metric');box.style.setProperty('--pub-accent',color);box.append(pubNode('small','',label),pubNode('strong','',ready?n:'—'));return box}));
+ $('#pubMetrics').replaceChildren(...metrics.map(([label,n,color])=>{const box=pubNode('div','pub-metric');applyProgressCountColor(box,color);box.append(pubNode('small','',label),pubNode('strong','',ready?n:'—'));addProgressCountBar(box,ready?n:0,records.length);return box}));
  const filter=$('#pubFilter'),previous=filter.value;
  filter.replaceChildren(new Option('全部阶段',''),...groups.map(g=>new Option(g.label+'（'+g.count+'）',g.key)));filter.value=groups.some(g=>g.key===previous)?previous:'';const chosen=filter.value;
  $('#pubStages').replaceChildren(...groups.map(g=>{
-  const b=pubNode('button','pub-stage');b.type='button';b.style.setProperty('--stage-color',g.color);
-  b.setAttribute('aria-pressed',chosen===g.key?'true':'false');b.append(pubNode('span','',g.label),pubNode('b','',ready?counts[g.key]:'—'));
+  const b=pubNode('button','pub-stage');b.type='button';applyProgressCountColor(b,g.color);
+  b.setAttribute('aria-pressed',chosen===g.key?'true':'false');b.append(pubNode('span','',g.label),pubNode('b','',ready?counts[g.key]:'—'));addProgressCountBar(b,ready?counts[g.key]:0,Math.max(1,...Object.values(counts)));
   b.onclick=()=>{filter.value=filter.value===g.key?'':g.key;renderSubmissionProgress()};return b
  }));
  const bands=ready&&records.length?groups.map(g=>{const b=pubNode('span');b.style.width=(counts[g.key]/records.length*100)+'%';b.style.background=g.color;b.title=g.label+'：'+counts[g.key]+' 项';return b}):[];
@@ -2440,7 +2483,25 @@ function mergePatentRecords(snapshot,base=PATENT_CV_RECORDS,extra=PATENT_INDEX_V
  return {verified:[...verified.values()].sort(sort),candidate:[...candidate.values()].sort(sort)};
 }
 let patentLoaded=false;
-let patentFetchBusy=false,patentCandidateExpanded=false;
+let patentFetchBusy=false,patentCategory='all';
+function patentCategoryFor(r){
+ if(!r.verified)return 'candidate';
+ const status=String(r.status||'');
+ if(/撤回|撤销|驳回|无效|失效|终止|过期|expired|withdrawn|abandoned|rejected|revoked/i.test(status))return 'other';
+ if(r.granted)return 'granted';
+ if(/审查|待授权|已公开|pending|submitted/i.test(status)||/A\d?$/.test(r.number))return 'pending';
+ return 'other';
+}
+function patentGroups(rows,candidates){
+ const groups=[
+  {key:'all',label:'全部已核对',ink:'#235a9b',tint:'#e4efff',rows},
+  {key:'granted',label:'已授权',ink:'#346d49',tint:'#e5f3e8',rows:rows.filter(r=>patentCategoryFor(r)==='granted')},
+  {key:'pending',label:'审查中 / 待授权',ink:'#8a5714',tint:'#fff1db',rows:rows.filter(r=>patentCategoryFor(r)==='pending')},
+  {key:'other',label:'其他状态',ink:'#65519b',tint:'#efebfc',rows:rows.filter(r=>patentCategoryFor(r)==='other')},
+  {key:'candidate',label:'同名候选',ink:'#64748b',tint:'#edf1f6',rows:candidates}
+ ];return groups
+}
+
 function patentCard(r){
  const card=pubNode('article','pub-paper');
  card.append(pubNode('h4','',r.title),pubNode('div','pub-meta',(r.application?'申请号/专利号 '+r.application+' · ':'')+'公开号 '+r.number+' · '+(r.verified?'已核对':'同名候选')),pubNode('div','pub-meta','申请人 '+r.assignee));
@@ -2464,11 +2525,16 @@ async function showPatents(){
   select.replaceChildren(new Option('全部成员',''),...PATENT_MEMBERS.map(n=>new Option(n,n)));select.value=PATENT_MEMBERS.includes(previous)?previous:'';
   const render=()=>{
    const filter=r=>!select.value||r.owners.includes(select.value),rows=merged.verified.filter(filter),pending=merged.candidate.filter(filter);
-   $('#patentStamp').textContent='已核对 '+rows.length+' 项 · 授权 '+rows.filter(r=>r.granted).length+' 项 · 同名候选 '+pending.length+' 项'+(data.stamp?' · 候选数据 '+pubLocalTime(data.stamp):' · 候选数据暂不可用');
+   const groups=patentGroups(rows,pending),max=Math.max(1,...groups.map(g=>g.rows.length)),chosen=groups.find(g=>g.key===patentCategory)||groups[0];
+   $('#patentTabs').replaceChildren(...groups.map(g=>{
+    const b=pubNode('button','',g.label);b.type='button';applyProgressCountColor(b,g.ink,g.tint);b.setAttribute('aria-pressed',String(chosen.key===g.key));b.append(pubNode('strong','',String(g.rows.length)));addProgressCountBar(b,g.rows.length,max);
+    b.onclick=()=>{patentCategory=g.key;render();$('#patentScroll').scrollTop=0};return b
+   }));
+   $('#patentStamp').textContent='已核对 '+rows.length+' 项 · 当前显示 '+chosen.rows.length+' 项'+(data.stamp?' · 候选数据 '+pubLocalTime(data.stamp):' · 候选数据暂不可用');
    box.replaceChildren();
-   for(const r of rows)box.append(patentCard(r));
-   if(!rows.length)box.append(pubNode('p','pub-meta','暂无已核对归属的公开发明专利，不代表该成员未申请。'));
-   if(pending.length){const details=pubNode('details','pub-paper'),summary=pubNode('summary','', '同名候选（'+pending.length+' 项，尚未核对，不计入成果统计）');details.append(summary);details.open=patentCandidateExpanded;details.ontoggle=()=>{patentCandidateExpanded=details.open};const nested=pubNode('div','pub-group-cards');for(const r of pending)nested.append(patentCard(r));details.append(nested);box.append(details)}
+   if(chosen.key==='candidate')box.append(pubNode('p','pub-meta','以下为同名候选，尚未核对归属，不计入成果统计。'));
+   for(const r of chosen.rows)box.append(patentCard(r));
+   if(!chosen.rows.length)box.append(pubNode('p','pub-meta',chosen.key==='candidate'?'暂无该成员的同名候选。':'暂无该分类已核对的公开发明专利，不代表未申请。'));
   };select.onchange=render;render()
  }catch(e){box.textContent='专利数据读取失败，点击刷新重试。'}finally{patentFetchBusy=false}
 }
