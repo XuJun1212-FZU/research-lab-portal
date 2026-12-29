@@ -770,7 +770,7 @@ body:not(.lock) .brand{font-size:16px}
 <section class="pub-section" aria-label="投稿阶段分布"><h3>投稿阶段分布</h3><div id="pubDistribution" class="pub-distribution" aria-label="按当前状态统计"></div><div id="pubStages" class="pub-stages"></div></section>
 <section class="pub-section" aria-label="论文跟进"><div class="pub-controls"><h3>论文跟进 · 按阶段分类</h3><small id="pubMatch"></small><select id="pubFilter" aria-label="按投稿阶段筛选"><option value="">全部阶段</option></select><input id="pubQuery" type="search" placeholder="搜索论文、期刊、负责人" aria-label="搜索论文记录"></div><div id="pubList" class="pub-list"></div></section>
 </div>
-<div id="progress-patents" hidden><div class="pub-hero"><div><h2>发明专利</h2><p id="patentStamp"></p></div><select id="patentOwner"><option value="">全部成员</option></select><button class="pub-btn" id="patentRefresh">刷新</button></div><p class="pub-meta">检索条件：申请人含福州大学，发明人匹配课题组成员姓名，仅收录中国公开发明专利。现有列表为谷歌专利候选数据（同名需核实），<strong>国知局实时同步暂未接通</strong>；授权、法律状态以国家知识产权局官方登记为准。</p><div class="pub-actions" style="margin:8px 0"><a class="pub-btn primary" href="https://cpquery.cponline.cnipa.gov.cn/chinesepatent/index" target="_blank" rel="noopener noreferrer" id="patentOfficialLink">国知局 · 官方审查信息查询 ↗</a></div><div id="patentList" class="pub-group-cards"></div><div id="patentQueries" class="pub-actions" style="margin-top:15px"></div></div>
+<div id="progress-patents" hidden><div class="pub-hero"><div><h2>发明专利</h2><p id="patentStamp"></p></div><select id="patentOwner"><option value="">全部成员</option></select><button class="pub-btn" id="patentRefresh">刷新</button></div><p class="pub-meta">沿用学术简历的 Google Patents 公开记录整理方式：申请人福州大学、发明人匹配课题组成员；同一申请的公开与授权合并。已核对与同名候选分开显示，法律状态以国知局登记为准。</p><div class="pub-actions" style="margin:8px 0"><a class="pub-btn primary" href="https://cpquery.cponline.cnipa.gov.cn/chinesepatent/index" target="_blank" rel="noopener noreferrer" id="patentOfficialLink">国知局 · 官方审查信息查询 ↗</a></div><div id="patentList" class="pub-group-cards"></div><div id="patentQueries" class="pub-actions" style="margin-top:15px"></div></div>
 <div id="progress-results" hidden></div></section>
 <section id="teamPanel" hidden aria-label="团队之家">
 <section aria-labelledby="advisorHeading"><div class="team-section-head"><h3 id="advisorHeading">指导老师</h3><small>学术指导与科研引领</small></div><div id="teamAdvisorCards" class="team-advisors"></div></section>
@@ -2409,27 +2409,68 @@ async function coverPresence(){
 }
 coverPresence();setInterval(coverPresence,45000);document.addEventListener('visibilitychange',coverPresence)
 
+const PATENT_MEMBERS=["徐浚","时佳琳","孔翁睿","施宇晋","许其旭","何震宇","孙辉","朱军"];
+const PATENT_CV_RECORDS=[{"number":"CN120942021B","application":"ZL202511492215.4","title":"重载车辆多轴多源制动协同控制方法","assignee":"福州大学","people":["魏凌涛","徐浚","彭友谊","蒋品","贾宏飞","肖宇辰","杜恒","林歆悠"],"owners":["徐浚"],"filed":"2025-10-20","granted":"2026-02-13","status":"有权","source":"徐浚学术简历·Google Patents"},{"number":"CN120863581B","application":"ZL202511365925.0","title":"模块化多轴冗余制动系统及其制动压力分布式计算分配方法","assignee":"福州大学","people":["魏凌涛","肖宇辰","徐浚","杜恒","蒋金","孙兆聪","林歆悠","刘钱源"],"owners":["徐浚"],"filed":"2025-09-24","granted":"2026-01-13","status":"有权","source":"徐浚学术简历·Google Patents"},{"number":"CN121019695A","application":"202511151020.3","title":"多齿轮安全冗余的方向盘转角传感器及其故障检测方法","assignee":"福州大学","people":["王浩杰","陈琰","杜恒","魏凌涛","蒋金","孙兆聪","肖宇辰","徐浚","李泽荣"],"owners":["徐浚"],"filed":"2025-08-18","granted":null,"status":"审查中","source":"徐浚学术简历·Google Patents"},{"number":"CN120840733A","application":"202510977978.1","title":"一种具备故障处理机制的转角信号安全冗余测量方法","assignee":"福州大学","people":["王浩杰","肖宇辰","魏凌涛","杜恒","蒋金","孙兆聪","陈琰","徐浚","李泽荣"],"owners":["徐浚"],"filed":"2025-07-16","granted":null,"status":"审查中","source":"徐浚学术简历·Google Patents"},{"number":"CN118457703B","application":"ZL202410601131.9","title":"一种容积调速式电液转向系统双目标超螺旋滑模控制方法","assignee":"福州大学","people":["杜恒","徐浚","张志忠","郑于蓝","李苏","林谢昭","郭堃","黄惠","李雨铮","章小龙"],"owners":["徐浚"],"filed":"2024-05-15","granted":"2025-10-28","status":"有权","source":"徐浚学术简历·Google Patents"},{"number":"CN117922679B","application":"ZL202410279049.9","title":"基于流量补偿控制的可调横拉杆闭式泵控转向系统及方法","assignee":"福州大学","people":["杜恒","郑于蓝","张志忠","徐浚","李苏","章小龙","黄惠","李雨铮"],"owners":["徐浚"],"filed":"2024-03-12","granted":"2026-09-01","status":"有权","source":"徐浚学术简历·Google Patents"},{"number":"CN117970803B","application":"ZL202410127026.6","title":"一种泵控电液转向系统的变速趋近与扰动补偿控制方法","assignee":"福州大学","people":["杜恒","李苏","张志忠","郑于蓝","徐浚","黄惠","章小龙","郭堃"],"owners":["徐浚"],"filed":"2024-01-30","granted":"2025-10-28","status":"有权","source":"徐浚学术简历·Google Patents"},{"number":"CN117369287B","application":"ZL202311676134.0","title":"一种用于多轴车辆的鲁棒超螺旋滑模控制方法","assignee":"福州大学","people":["章小龙","杜恒","万嘉伟","余亚津","庄娉婷","徐浚","程前","叶祺滨","谢真","陈沛扬"],"owners":["徐浚"],"filed":"2023-12-08","granted":"2024-03-12","status":"有权","source":"徐浚学术简历·Google Patents"},{"number":"CN117360486B","application":"ZL202311677370.4","title":"一种用于多轴线控底盘的抗干扰直接横摆力矩控制方法","assignee":"福州大学","people":["章小龙","余亚津","杜恒","庄娉婷","徐浚","刘祺慧","程前","万嘉伟","叶祺滨","谢真"],"owners":["徐浚"],"filed":"2023-12-08","granted":"2024-03-08","status":"有权","source":"徐浚学术简历·Google Patents"},{"number":"CN116890909B","application":"ZL202310853443.4","title":"一种容积/节流调速模式切换的电液转向系统及控制方法","assignee":"福州大学","people":["林谢昭","徐浚","杜恒","李苏","俞建超","丁凯毅","张志忠","郑于蓝","章小龙"],"owners":["徐浚"],"filed":"2023-07-12","granted":"2026-02-06","status":"有权","source":"徐浚学术简历·Google Patents"},{"number":"CN116331342B","application":"ZL202310469334.2","title":"泵控主驱横拉杆辅助阀控的电液转向系统及控制方法","assignee":"福州大学","people":["杜恒","李函锦","李苏","章小龙","徐浚","张志忠","黄惠","李雨铮"],"owners":["徐浚"],"filed":"2023-04-27","granted":"2026-03-17","status":"有权","source":"徐浚学术简历·Google Patents"}]; // PATENT_CV_END
+const PATENT_INDEX_VERIFIED=[]; // PATENT_INDEX_END
+const patentKey=n=>String(n||'').toUpperCase().match(/^CN(\d+)[AB]\d?$/)?.[1]||'';
+const patentApplicant=v=>String(v||'').split(/[、,;；|\n]/).some(x=>['福州大学','fuzhou university'].includes(x.trim().toLowerCase()));
+const patentDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:null;
+function mergePatentRecords(snapshot,base=PATENT_CV_RECORDS,extra=PATENT_INDEX_VERIFIED){
+ const verified=new Map(),candidate=new Map();
+ for(const r of [...base,...extra]){
+  const key=patentKey(r.number);if(!key||!patentApplicant(r.assignee)||!Array.isArray(r.people)||!r.people.some(n=>PATENT_MEMBERS.includes(n)))continue;
+  verified.set(key,{...r,owners:r.people.filter(n=>PATENT_MEMBERS.includes(n)),verified:true});
+ }
+ for(const r of Array.isArray(snapshot)?snapshot:[]){
+  const key=patentKey(r.number),owners=Array.isArray(r.owners)?r.owners.filter(n=>PATENT_MEMBERS.includes(n)):[];
+  if(!key||!patentApplicant(r.assignee)||!owners.length||typeof r.title!=='string')continue;
+  const prior=verified.get(key);
+  if(prior){
+   if(String(prior.title).trim()!==r.title.trim())continue;
+   const grant=patentDate(r.granted);
+   if(grant&&!prior.granted&&/B\d?$/.test(r.number)){prior.granted=grant;prior.number=r.number;prior.status='已记录授权';}
+   if(patentDate(r.published)&&(!prior.published||r.published<prior.published))prior.published=r.published;
+   continue;
+  }
+  const old=candidate.get(key),newer=!old||(!old.granted&&patentDate(r.granted))||(!/B\d?$/.test(old.number)&&/B\d?$/.test(r.number));
+  const selected=newer?r:old;
+  candidate.set(key,{...selected,published:[patentDate(old?.published),patentDate(r.published)].filter(Boolean).sort()[0]||null,owners:[...new Set([...(old?.owners||[]),...owners])],verified:false});
+ }
+ const sort=(a,b)=>(b.granted||b.filed||b.published||'').localeCompare(a.granted||a.filed||a.published||'');
+ return {verified:[...verified.values()].sort(sort),candidate:[...candidate.values()].sort(sort)};
+}
 let patentLoaded=false;
+let patentFetchBusy=false,patentCandidateExpanded=false;
+function patentCard(r){
+ const card=pubNode('article','pub-paper');
+ card.append(pubNode('h4','',r.title),pubNode('div','pub-meta',(r.application?'申请号/专利号 '+r.application+' · ':'')+'公开号 '+r.number+' · '+(r.verified?'已核对':'同名候选')),pubNode('div','pub-meta','申请人 '+r.assignee));
+ if(r.verified&&Array.isArray(r.people)){
+  const line=pubNode('div','pub-meta','发明人：');
+  r.people.forEach((name,i)=>{if(i)line.append('、');line.append(pubNode(PATENT_MEMBERS.includes(name)?'strong':'span','',name))});card.append(line);
+  card.append(pubNode('div','pub-meta','成员排序：'+r.owners.map(n=>n+'（第'+(r.people.indexOf(n)+1)+'发明人）').join('、')+' · '+(r.status||'公开记录')))
+ }else{card.append(pubNode('div','pub-meta','姓名匹配：'+r.owners.join('、')+'（尚未完成身份核对）'))}
+ const events=[['申请',r.filed],['公开',r.published],['授权',r.granted]].filter(e=>patentDate(e[1])).sort((a,b)=>a[1].localeCompare(b[1])).map(([label,date])=>({label,date,stage:label==='授权'?'accepted':'submitted',kind:'status'}));
+ if(events.length)card.append(pubTimeline(events));
+ const link=pubNode('a','pub-btn','查看 Google Patents');link.href='https://patents.google.com/patent/'+encodeURIComponent(r.number)+'/zh';link.target='_blank';link.rel='noopener noreferrer';card.append(link);return card;
+}
 async function showPatents(){
- const box=$('#patentList');box.textContent='正在读取现有专利候选数据…';
+ if(patentFetchBusy)return;patentFetchBusy=true;
+ const box=$('#patentList');if(!patentLoaded)box.textContent='正在读取专利公开记录…';
  try{
-  const data=await api('patent-progress');patentLoaded=true;
-  const owners=['徐浚','许其旭','孔翁睿','施宇晋','时佳琳','孙辉','何震宇','朱军'];
+  let data;
+  try{data=await api('patent-progress')}catch{data={records:[],stamp:null,failed:true}}
+  const merged=mergePatentRecords(data.records);patentLoaded=true;
   const select=$('#patentOwner'),previous=select.value;
-  select.replaceChildren(new Option('全部成员',''),...owners.map(n=>new Option(n,n)));select.value=owners.includes(previous)?previous:'';
+  select.replaceChildren(new Option('全部成员',''),...PATENT_MEMBERS.map(n=>new Option(n,n)));select.value=PATENT_MEMBERS.includes(previous)?previous:'';
   const render=()=>{
-   const rows=data.records.filter(r=>!select.value||r.owners.includes(select.value));
-   $('#patentStamp').textContent='谷歌候选 '+rows.length+' 项 · 显示授权日期 '+rows.filter(r=>r.granted).length+' 项'+(data.stamp?' · 数据更新时间 '+pubLocalTime(data.stamp):'');
+   const filter=r=>!select.value||r.owners.includes(select.value),rows=merged.verified.filter(filter),pending=merged.candidate.filter(filter);
+   $('#patentStamp').textContent='已核对 '+rows.length+' 项 · 授权 '+rows.filter(r=>r.granted).length+' 项 · 同名候选 '+pending.length+' 项'+(data.stamp?' · 候选数据 '+pubLocalTime(data.stamp):' · 候选数据暂不可用');
    box.replaceChildren();
-   for(const r of rows){
-    const card=pubNode('article','pub-paper');card.append(pubNode('h4','',r.title),pubNode('div','pub-meta',r.number+' · '+r.owners.join('、')),pubNode('div','pub-meta','申请人 '+r.assignee));
-    const events=[['申请',r.filed],['本版公开',r.published],['授权',r.granted]].filter(e=>e[1]).sort((a,b)=>a[1].localeCompare(b[1])).map(([label,date])=>({label,date,stage:r.granted?'accepted':'submitted',kind:'status'}));
-    card.append(pubTimeline(events));
-    const link=pubNode('a','pub-btn','查看谷歌专利详情');link.href='https://patents.google.com/patent/'+encodeURIComponent(r.number)+'/zh';link.target='_blank';link.rel='noopener noreferrer';card.append(link);box.append(card)
-   }
-   if(!rows.length)box.textContent=data.stamp?'本次候选数据暂无匹配记录，不代表官方无结果。':'尚无候选数据，可使用官方查询入口核实。'
+   for(const r of rows)box.append(patentCard(r));
+   if(!rows.length)box.append(pubNode('p','pub-meta','暂无已核对归属的公开发明专利，不代表该成员未申请。'));
+   if(pending.length){const details=pubNode('details','pub-paper'),summary=pubNode('summary','', '同名候选（'+pending.length+' 项，尚未核对，不计入成果统计）');details.append(summary);details.open=patentCandidateExpanded;details.ontoggle=()=>{patentCandidateExpanded=details.open};const nested=pubNode('div','pub-group-cards');for(const r of pending)nested.append(patentCard(r));details.append(nested);box.append(details)}
   };select.onchange=render;render()
- }catch(e){box.textContent='专利数据读取失败，点击刷新重试。'}
+ }catch(e){box.textContent='专利数据读取失败，点击刷新重试。'}finally{patentFetchBusy=false}
 }
 function showProgressTab(tab){
  for(const key of ['papers','patents','results'])$('#progress-'+key).hidden=tab!==key;
