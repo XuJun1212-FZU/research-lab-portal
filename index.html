@@ -1112,6 +1112,8 @@ function pubMilestones(record){
   if(event.kind==='submitted'){
    label=round?'第 '+round+' 次修回':record.history?'首次投稿':'投稿';
    raw='';
+  }else if(event.stage==='published'&&/^(在线发表|正式见刊)$/.test(raw)){
+   label=raw;
   }else if(/^(?:minor|major) revision\b/i.test(raw)){
    label=/^minor/i.test(raw)?'小修':'大修';
    if(record.history?.[round+1])raw=raw.replace(/\s*\/\s*a revision has been submitted$/i,'');
@@ -1123,7 +1125,7 @@ function pubMilestones(record){
 function pubTimeline(events){
  const box=pubNode('div','pub-journey'),head=pubNode('div','pub-journey-head');
  head.append(pubNode('strong','','投稿历程'),pubNode('span','',events.length+' 个节点'));
- const list=pubNode('ol','pub-timeline'+(events.length<=4?' short':''));
+ const list=pubNode('ol','pub-timeline'+(events.length<=6?' short':''));
  list.setAttribute('aria-label','投稿状态时间轴');
  for(const [i,e] of events.entries()){
   const step=pubNode('li','pub-step'),body=pubNode('div','pub-step-info');
