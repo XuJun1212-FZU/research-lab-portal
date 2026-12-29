@@ -683,7 +683,7 @@ body:not(.lock) .brand{font-size:16px}
 @media(max-width:999px){#desk #news{min-height:75vh}.notice-masthead{position:relative;padding:16px 18px}#posts{padding:0 15px}.notice-path{padding:9px 18px}}
 @media(max-width:600px){.notice-masthead{align-items:flex-start;flex-direction:column;gap:9px;padding:12px 13px}#desk .notice-masthead h2{font-size:22px}#posts{padding:0 10px}#posts .notice-document{padding:20px 3px 14px}#posts .notice-meta{gap:7px}#posts .notice-meta>span+span{padding-left:7px}#posts .notice-body{font-size:16px;line-height:1.85}#writer{padding:18px 14px}}
 
-</style></head>
+#progress-papers,#progress-patents,#progress-results{min-height:0}#progressTabs{position:sticky;top:0;background:#fff;z-index:2;padding:7px}#progressTabs [aria-pressed=true]{background:#245e98;color:white}#progress-results #results{min-height:350px}#progress-results #resultsList{max-height:65vh}#patentOwner{padding:8px;border-radius:9px;border:1px solid #d5e1ec}</style></head>
 <body class="lock"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -3 -3 -3 1 7.9"/></filter></defs></svg>
 <header><nav><div class="brand"><span class="marks"><img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" alt="福州大学"><img src="https://xujun1212-fzu.github.io/assets/academic/hydraulic-institute-logo.webp" alt="福州大学液压与气动技术研究所"><img src="https://xujun1212-fzu.github.io/assets/academic/zhixiao-heavy-load-logo.webp" alt="福州智效重载科技有限公司"><span><img src="https://xujun1212-fzu.github.io/assets/academic/dynamic-hydraulics-fz-lab.webp" alt="流体动力与电液智能控制团队"></span></span>分布式重载电液角单元系统与控制·课题小组</div><button id="account">成员登录</button></nav><div class="today"><time id="todayDate"></time><time id="todayTime" title="北京时间"></time><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="天气数据来自 Open-Meteo">福州闽侯　<span id="todayWeather">获取中…</span></a></div></header>
 <main id="cover"><h1><span>没有一辆多轴车不肩负使命，</span><span>它为工程而来，为国家而行！</span></h1><button class="pill" id="enter">科研小组门户登录</button><section id="glass" aria-label="任务概览">
@@ -764,11 +764,14 @@ body:not(.lock) .brand{font-size:16px}
  <div id="resultsList"></div>
 </section>
 <section id="submissionPanel" hidden aria-label="成果进度">
-<div class="pub-hero"><div><small>PUBLICATION PIPELINE</small><h2>成果进度</h2><p id="pubSource" role="status" aria-live="polite">论文投稿进度 · 正在读取</p></div><div class="pub-actions"><button id="pubRefresh" type="button" class="pub-btn" title="读取门户最新的投稿数据">刷新进度</button><button id="pubImport" type="button" class="pub-btn primary" hidden>导入投稿记录</button><input id="pubFile" type="file" accept=".md,.markdown,.json,.csv,.tsv,text/markdown,application/json,text/csv" hidden></div></div>
+<div class="pub-actions" id="progressTabs"><button class="pub-btn" data-progress-tab="papers" aria-pressed="true">论文投稿</button><button class="pub-btn" data-progress-tab="patents">发明专利</button><button class="pub-btn" data-progress-tab="results">课题小组成果</button></div>
+<div id="progress-papers"><div class="pub-hero"><div><small>PUBLICATION PIPELINE</small><h2>成果进度</h2><p id="pubSource" role="status" aria-live="polite">论文投稿进度 · 正在读取</p></div><div class="pub-actions"><button id="pubRefresh" type="button" class="pub-btn" title="读取门户最新的投稿数据">刷新进度</button><button id="pubImport" type="button" class="pub-btn primary" hidden>导入投稿记录</button><input id="pubFile" type="file" accept=".md,.markdown,.json,.csv,.tsv,text/markdown,application/json,text/csv" hidden></div></div>
 <div id="pubMetrics" class="pub-metrics" aria-label="论文进度概览"></div>
 <section class="pub-section" aria-label="投稿阶段分布"><h3>投稿阶段分布</h3><div id="pubDistribution" class="pub-distribution" aria-label="按当前状态统计"></div><div id="pubStages" class="pub-stages"></div></section>
 <section class="pub-section" aria-label="论文跟进"><div class="pub-controls"><h3>论文跟进 · 按阶段分类</h3><small id="pubMatch"></small><select id="pubFilter" aria-label="按投稿阶段筛选"><option value="">全部阶段</option></select><input id="pubQuery" type="search" placeholder="搜索论文、期刊、负责人" aria-label="搜索论文记录"></div><div id="pubList" class="pub-list"></div></section>
-</section>
+</div>
+<div id="progress-patents" hidden><div class="pub-hero"><div><h2>发明专利</h2><p id="patentStamp"></p></div><select id="patentOwner"><option value="">全部成员</option></select><button class="pub-btn" id="patentRefresh">刷新</button></div><p class="pub-meta">匹配福州大学与成员姓名的中国公开发明专利，同名结果需结合发明人核对。每 30 分钟尝试同步，未公开申请不在检索范围内。状态以官方登记为准。</p><div id="patentList" class="pub-group-cards"></div></div>
+<div id="progress-results" hidden></div></section>
 <section id="teamPanel" hidden aria-label="团队之家">
 <section aria-labelledby="advisorHeading"><div class="team-section-head"><h3 id="advisorHeading">指导老师</h3><small>学术指导与科研引领</small></div><div id="teamAdvisorCards" class="team-advisors"></div></section>
 <section aria-labelledby="studentHeading"><div class="team-section-head"><h3 id="studentHeading">团队成员</h3><small>携手成长 · 协同创新</small></div><div id="teamStudentCards" class="team-students"></div></section>
@@ -1784,7 +1787,7 @@ async function loadResults(){
    resultColor(card,index)
    card.title='查看'+group.name+'全部成果详情'
    card.append(growthElement('b',group.name),growthElement('strong',String(counts[index])))
-   card.onclick=()=>{document.querySelector('#categories button[data-route="2"]')?.click();setTimeout(()=>$('#resultsTabs').children[index]?.click())}
+   card.onclick=()=>{document.querySelector('#categories button[data-route="8"]')?.click();showProgressTab('results');setTimeout(()=>$('#resultsTabs').children[index]?.click())}
    return card
   }))
   const pending=resultItems.length-total
@@ -2328,8 +2331,8 @@ const panels=[$('#tasks'),$('.grid'),$('.rig'),$('.chassis-banner'),$('.layout-b
 categories.forEach(button=>button.onclick=()=>{
  const i=Number(button.dataset.route)
  $('#appClose').click()
- $('#results').hidden=i!==2
- if(i===2)loadResults()
+ $('#results').hidden=false
+ if(i===8)loadResults()
  $('#growthPanel').hidden=i!==7
  if(i===7)loadGrowth()
  $('#quickLinks').hidden=i!==6
@@ -2405,4 +2408,38 @@ async function coverPresence(){
  }catch{$('#coverToday').textContent=$('#coverTotal').textContent='—';$('#coverOnline').textContent='在线情况暂不可用';$('#coverPeople').replaceChildren()}
 }
 coverPresence();setInterval(coverPresence,45000);document.addEventListener('visibilitychange',coverPresence)
+
+let patentLoaded=false;
+async function showPatents(){
+ const box=$('#patentList');box.textContent='正在读取谷歌专利数据…';
+ try{
+  const data=await api('patent-progress');patentLoaded=true;
+  const owners=[...new Set(data.records.flatMap(r=>r.owners))];
+  const select=$('#patentOwner'),previous=select.value;
+  select.replaceChildren(new Option('全部成员',''),...owners.map(n=>new Option(n,n)));select.value=owners.includes(previous)?previous:'';
+  const render=()=>{
+   const rows=data.records.filter(r=>!select.value||r.owners.includes(select.value));
+   $('#patentStamp').textContent='共 '+rows.length+' 项 · 已授权 '+rows.filter(r=>r.granted).length+' 项'+(data.stamp?' · 最近同步 '+pubLocalTime(data.stamp):'');
+   box.replaceChildren();
+   for(const r of rows){
+    const card=pubNode('article','pub-paper');card.append(pubNode('h4','',r.title),pubNode('div','pub-meta',r.number+' · '+r.owners.join('、')),pubNode('div','pub-meta','申请人 '+r.assignee));
+    const events=[['申请',r.filed],['本版公开',r.published],['授权',r.granted]].filter(e=>e[1]).sort((a,b)=>a[1].localeCompare(b[1])).map(([label,date])=>({label,date,stage:r.granted?'accepted':'submitted',kind:'status'}));
+    card.append(pubTimeline(events));
+    const link=pubNode('a','pub-btn','查看谷歌专利详情');link.href='https://patents.google.com/patent/'+encodeURIComponent(r.number)+'/zh';link.target='_blank';link.rel='noopener noreferrer';card.append(link);box.append(card)
+   }
+   if(!rows.length)box.textContent='暂未检索到匹配的公开发明专利。'
+  };select.onchange=render;render()
+ }catch(e){box.textContent='专利数据读取失败，点击刷新重试。'}
+}
+function showProgressTab(tab){
+ for(const key of ['papers','patents','results'])$('#progress-'+key).hidden=tab!==key;
+ for(const b of document.querySelectorAll('[data-progress-tab]'))b.setAttribute('aria-pressed',String(b.dataset.progressTab===tab));
+ if(tab==='patents')showPatents();if(tab==='results')loadResults()
+}
+
+$('#progress-results').append($('#results'));
+$('#results').hidden=false;
+for(const b of document.querySelectorAll('[data-progress-tab]'))b.onclick=()=>showProgressTab(b.dataset.progressTab);
+$('#patentRefresh').onclick=showPatents;
+setInterval(()=>{if(token&&!document.hidden&&!$('#submissionPanel').hidden&&!$('#progress-patents').hidden)showPatents()},300000);
 </script></body></html>
