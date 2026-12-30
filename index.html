@@ -817,6 +817,13 @@ body:not(.lock) .brand{font-size:16px}
 #teamPanel .team-approval-actions .team-approval{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:12px 6px;font-size:15px;font-weight:750;justify-content:center;text-align:center}
 #teamPanel .team-approval-actions .team-approval svg{width:19px;height:19px}
 @media(max-width:600px){#teamPanel>.team-approval-actions{gap:5px}#teamPanel .team-approval-actions .team-approval{font-size:12px;min-height:39px;padding:8px 3px;gap:3px}#teamPanel .team-approval-actions .team-approval svg{width:15px;height:15px}}
+
+/* Quiet, refined team action palette. */
+#teamPanel .team-approval-actions .team-approval{background:linear-gradient(135deg,#f5f9fd,#e9f1fa);color:#315c82;border:1px solid #cbdceb;box-shadow:0 2px 4px rgba(46,74,104,.05);transition:background .18s,box-shadow .18s,transform .18s}
+#teamPanel .team-approval-actions .team-approval.leave{background:linear-gradient(135deg,#f4faf8,#e4f2ed);color:#2d6b60;border-color:#c6e1d7}
+#teamPanel .team-approval-actions button.team-approval.vacation{background:linear-gradient(135deg,#faf7fd,#eee7f8);color:#715394;border-color:#ded0ee}
+#teamPanel .team-approval-actions .team-approval:hover{filter:none;box-shadow:0 4px 10px rgba(49,75,103,.11);transform:translateY(-1px)}
+#teamPanel .team-approval-actions .team-approval svg{color:currentColor}
 </style></head>
 <body class="lock"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -3 -3 -3 1 7.9"/></filter></defs></svg>
 <header><nav><div class="brand"><span class="marks"><img src="https://xujun1212-fzu.github.io/assets/academic/fuzhou-university-logo.webp" alt="福州大学"><img src="https://xujun1212-fzu.github.io/assets/academic/hydraulic-institute-logo.webp" alt="福州大学液压与气动技术研究所"><img src="https://xujun1212-fzu.github.io/assets/academic/zhixiao-heavy-load-logo.webp" alt="福州智效重载科技有限公司"><span><img src="https://xujun1212-fzu.github.io/assets/academic/dynamic-hydraulics-fz-lab.webp" alt="流体动力与电液智能控制团队"></span></span>分布式重载电液角单元系统与控制·课题小组</div><button id="account">成员登录</button></nav><div class="today"><time id="todayDate"></time><time id="todayTime" title="北京时间"></time><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="天气数据来自 Open-Meteo">福州闽侯　<span id="todayWeather">获取中…</span></a></div></header>
@@ -1133,7 +1140,7 @@ let token='',me,avatar='',timer
 const settings=$('#settings'),profile=$('#profile'),login=modal.querySelector('form')
 const clock=(date,seconds=false)=>new Date(date).toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',second:seconds?'2-digit':undefined,hour12:false})
 async function api(op,data={}){
- const res=await fetch('https://research-lab-hub.fzdd85922.chatgpt.site/',{method:'POST',credentials:'omit',body:JSON.stringify({op,token,...data}),signal:AbortSignal.timeout(['progress-journal-save','progress-journal-file','publish','attachment','halfmonth-native-save','halfmonth-native-file','halfmonth-dingtalk-check','vacation-submit','vacation-file'].includes(op)?90000:18000)}).catch(()=>{throw Error('连接超时，请检查网络后重试')})
+ const res=await fetch('https://research-lab-hub.fzdd85922.chatgpt.site/',{method:'POST',credentials:'omit',body:JSON.stringify({op,token,...data}),signal:AbortSignal.timeout(['progress-journal-save','progress-journal-file','publish','attachment','halfmonth-native-save','halfmonth-native-file','halfmonth-dingtalk-check','vacation-submit','vacation-update','vacation-file'].includes(op)?90000:18000)}).catch(()=>{throw Error('连接超时，请检查网络后重试')})
  const info=await res.json().catch(()=>{throw Error('服务连接失败，请稍后重试')})
  if(!res.ok){if(res.status===401&&token)location.reload();throw Error(info.error||'请求失败')}
  return info
@@ -1743,7 +1750,7 @@ setInterval(()=>{if(token&&!document.hidden&&!$('#teamPanel').hidden)loadTeamDir
 
 
 const vacationDialog=$('#vacationDialog');
-let vacationDraftId='',vacationDraftFiles=[],vacationBusy=false,vacationAdmin=false,vacationLoadSeq=0;
+let vacationDraftId='',vacationDraftFiles=[],vacationBusy=false,vacationAdmin=false,vacationLoadSeq=0,vacationEditRecord=null,vacationKeepFiles=[];
 const vacationNow=()=>new Date().toLocaleString('sv-SE',{timeZone:'Asia/Shanghai',hour12:false});
 const vacationNewId=()=>crypto.randomUUID();
 const vacationError=(message)=>{$('#vacationError').textContent=message||''};
@@ -1754,6 +1761,7 @@ function vacationDuration(){
 }
 function vacationDraftRender(){
  const box=$('#vacationDraftFiles');box.replaceChildren();
+ for(const file of vacationKeepFiles){const row=teamNode('div','vacation-file-chip'),link=teamNode('button','vacation-file-btn','📎 '+file.name),remove=teamNode('button','','移除');link.type=remove.type='button';link.onclick=()=>vacationDownload(file);remove.onclick=()=>{if(vacationBusy)return;vacationKeepFiles=vacationKeepFiles.filter(x=>x.id!==file.id);vacationDraftRender()};row.append(link,remove);box.append(row)}
  vacationDraftFiles.forEach((item,index)=>{
   const row=teamNode('div','vacation-file-chip');
   if(item.url){const img=teamNode('img');img.src=item.url;img.alt=item.file.name;row.append(img)}
@@ -1763,14 +1771,14 @@ function vacationDraftRender(){
 }
 function vacationReset(){
  for(const item of vacationDraftFiles)if(item.url)URL.revokeObjectURL(item.url);
- vacationDraftFiles=[];$('#vacationForm').reset();vacationDraftId=vacationNewId();$('#vacationWhen').textContent=vacationNow();vacationDuration();vacationDraftRender();
+ vacationDraftFiles=[];vacationKeepFiles=[];vacationEditRecord=null;$('#vacationSubmit').textContent='提交审核';$('#vacationTitle').textContent='2027 年休假计划';$('#vacationForm').reset();vacationDraftId=vacationNewId();$('#vacationWhen').textContent=vacationNow();vacationDuration();vacationDraftRender();
 }
 function vacationAddFiles(files){
  if(vacationBusy)return;
  vacationError('');
  for(const file of Array.from(files)){
   if(vacationDraftFiles.some(x=>x.file.name===file.name&&x.file.size===file.size&&x.file.lastModified===file.lastModified))continue;
-  if(!file.size||file.size>8*1024*1024||file.name.length>180||vacationDraftFiles.length>=6||vacationDraftFiles.reduce((n,x)=>n+x.file.size,0)+file.size>20*1024*1024){vacationError('附件超出数量、名称或大小限制，未添加：'+file.name);continue}
+  if(!file.size||file.size>8*1024*1024||file.name.length>180||vacationDraftFiles.length+vacationKeepFiles.length>=6||vacationKeepFiles.reduce((n,x)=>n+x.size,0)+vacationDraftFiles.reduce((n,x)=>n+x.file.size,0)+file.size>20*1024*1024){vacationError('附件超出数量、名称或大小限制，未添加：'+file.name);continue}
   vacationDraftFiles.push({file,url:/^image\/(png|jpeg|gif|webp|bmp)$/i.test(file.type)?URL.createObjectURL(file):null});
  }
  vacationDraftRender()
@@ -1786,7 +1794,19 @@ async function vacationReview(record,decision){
  if(decision==='approved'){if(!confirm('确认审核通过 '+record.author+' 的休假计划？通过后按日期生效。'))return}
  else{const reason=prompt('填写驳回原因（可留空）','');if(reason===null)return;note=reason.slice(0,500)}
  vacationSetBusy(true);vacationError('');
- try{await api('vacation-review',{planId:record.id,decision,note});await vacationLoad();await loadTeamDirectory();vacationError(decision==='approved'?'已审核通过，计划按日期生效。':'已驳回。')}catch(e){vacationError(e.message)}finally{vacationSetBusy(false)}
+ try{await api('vacation-review',{planId:record.id,revision:record.revision,decision,note});await vacationLoad();await loadTeamDirectory();vacationError(decision==='approved'?'已审核通过，计划按日期生效。':'已驳回。')}catch(e){vacationError(e.message)}finally{vacationSetBusy(false)}
+}
+
+function vacationDirty(){return !!($('#vacationContent').value||$('#vacationStart').value||$('#vacationEnd').value||vacationDraftFiles.length||vacationEditRecord)}
+function vacationBeginEdit(record){
+ if(vacationBusy||!record.canEdit)return;
+ if(vacationDirty()&&!confirm('当前有未提交的填写内容，确定切换至这条记录？'))return;
+ vacationReset();vacationError('');vacationEditRecord=record;vacationKeepFiles=[...(record.files||[])];$('#vacationSeason').value=record.season;$('#vacationStart').value=record.start;$('#vacationEnd').value=record.end;$('#vacationContent').value=record.content||'';$('#vacationSubmit').textContent='重新提交审核';$('#vacationTitle').textContent='修改休假计划';vacationDuration();vacationDraftRender();vacationError('修改提交后，原审批状态失效，将重新等待徐浚审核。');vacationDialog.scrollTop=0;
+}
+async function vacationDelete(record){
+ if(vacationBusy||!record.canEdit||!confirm('确定删除这条休假计划吗？删除后该计划及附件将无法恢复，已通过的休假安排也将失效。'))return;
+ vacationSetBusy(true);vacationError('');
+ try{await api('vacation-delete',{planId:record.id,revision:record.revision});if(vacationEditRecord?.id===record.id)vacationReset();await vacationLoad();await loadTeamDirectory();vacationError('休假计划已删除。')}catch(e){vacationError(e.message)}finally{vacationSetBusy(false)}
 }
 function vacationRender(records){
  const box=$('#vacationList');box.replaceChildren();
@@ -1799,6 +1819,7 @@ function vacationRender(records){
   if(record.files?.length){const files=teamNode('div','vacation-files');for(const file of record.files){const b=teamNode('button','vacation-file-btn','📎 '+file.name);b.type='button';b.onclick=()=>vacationDownload(file);files.append(b)}article.append(files)}
   if(record.reviewedAt)article.append(teamNode('p','vacation-hint','审核人：'+(record.reviewer||'徐浚')+' · '+record.reviewedAt+(record.note?' · '+record.note:'')));
   if(vacationAdmin&&record.status==='pending'){const actions=teamNode('div','vacation-review');for(const [label,decision] of [['审核通过','approved'],['驳回','rejected']]){const b=teamNode('button',decision==='approved'?'approve':'reject',label);b.type='button';b.onclick=()=>vacationReview(record,decision);actions.append(b)}article.append(actions)}
+  if(record.canEdit){const actions=teamNode('div','vacation-review'),edit=teamNode('button','','修改'),del=teamNode('button','reject','删除');edit.type=del.type='button';edit.onclick=()=>vacationBeginEdit(record);del.onclick=()=>vacationDelete(record);actions.append(edit,del);article.append(actions)}
   box.append(article)
  }
 }
@@ -1808,7 +1829,7 @@ async function vacationLoad(){
 }
 function vacationClose(){
  if(vacationBusy)return;
- if(($('#vacationContent').value||$('#vacationStart').value||$('#vacationEnd').value||vacationDraftFiles.length)&&!confirm('尚有未提交的休假计划，确定关闭？'))return;
+ if(vacationDirty()&&!confirm('尚有未提交的休假计划，确定关闭？'))return;
  vacationDialog.close();vacationReset();vacationLoadSeq++;vacationAdmin=false;$('#vacationList').replaceChildren();
 }
 $('#vacationOpen').onclick=()=>{if(!token)return;vacationReset();vacationError('');$('#vacationAuthor').textContent='正在读取…';$('#vacationList').replaceChildren();vacationDialog.showModal();vacationLoad()};
@@ -1823,9 +1844,9 @@ $('#vacationForm').onsubmit=async e=>{
  e.preventDefault();if(vacationBusy)return;vacationError('');
  const season=$('#vacationSeason').value,start=$('#vacationStart').value,end=$('#vacationEnd').value,content=$('#vacationContent').value.trim();
  if(!start||!end||start<'2027-01-01'||end>'2027-12-31'||end<start){vacationError('请选择2027年内有效的起止日期。');return}
- if(!content&&!vacationDraftFiles.length){vacationError('请填写休假计划内容或上传附件。');return}
+ if(!content&&!vacationDraftFiles.length&&!vacationKeepFiles.length){vacationError('请填写休假计划内容或上传附件。');return}
  vacationSetBusy(true);
- try{const attachments=await Promise.all(vacationDraftFiles.map(x=>vacationEncode(x.file)));await api('vacation-submit',{planId:vacationDraftId,season,start,end,content,attachments});vacationReset();await vacationLoad();vacationError('提交成功，等待徐浚审核。审核通过后才正式生效。')}catch(e){vacationError(e.message)}finally{vacationSetBusy(false)}
+ try{const attachments=await Promise.all(vacationDraftFiles.map(x=>vacationEncode(x.file)));await api(vacationEditRecord?'vacation-update':'vacation-submit',{planId:vacationEditRecord?.id||vacationDraftId,revision:vacationEditRecord?.revision,season,start,end,content,attachments,keepFileIds:vacationKeepFiles.map(f=>f.id)});vacationReset();await vacationLoad();await loadTeamDirectory();vacationError('提交成功，等待徐浚审核。审核通过后才正式生效。')}catch(e){vacationError(e.message)}finally{vacationSetBusy(false)}
 };
 
 let growthRows=[],growthLoaded=false,growthMode='month',growthDate=new Date(),growthPending=false,growthSource='growth'
