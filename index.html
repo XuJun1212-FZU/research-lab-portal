@@ -733,6 +733,32 @@ body:not(.lock) .brand{font-size:16px}
 /* Highlight the mandatory meeting-minutes SOP separately from creation actions. */
 #meetingPanel .meeting-sop{padding:5px 8px;border:1px solid #ee9c8e;border-radius:10px;background:linear-gradient(105deg,#fff0ea,#fff8f4);box-shadow:0 1px 5px #bd342115;gap:6px}#meetingPanel .meeting-sop-label{display:inline-flex;align-items:center;gap:4px;color:#a7281d;font-weight:800;font-size:12px}#meetingPanel .meeting-sop-label strong{font-family:Arial,sans-serif;color:#d21b15;font-size:18px;font-weight:900;letter-spacing:.6px;text-shadow:0 1px 0 #fff,0 0 7px #f890694f;line-height:1.15}#meetingPanel .sop-flame{font-size:15px;line-height:1}#meetingPanel .meeting-sop a,#meetingPanel .meeting-sop a#meetingTencentSop{border-color:#efb3a8;background:#fff;color:#b22b20;font-weight:750}#meetingPanel .meeting-sop a:hover,#meetingPanel .meeting-sop a#meetingTencentSop:hover{border-color:#dc7662;background:#ffe3d9;color:#8e1a12}
 .meeting-create{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;padding:3px 0}#meetingPanel .meeting-create a{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid #1e6db4;border-radius:8px;background:#2469ab;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;line-height:1.4}#meetingPanel .meeting-create a:hover{background:#19548d}
+
+/* Keep meeting header actions aligned in one compact desktop row. */
+@media(min-width:900px){
+ #meetingPanel .meeting-head{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content max-content;gap:8px;align-items:center;padding:9px 12px;min-width:0;flex-shrink:0}
+ #meetingPanel .meeting-head>div:first-child{min-width:0}
+ #meetingPanel .meeting-head h2{font-size:20px;white-space:nowrap}
+ #meetingPanel .meeting-head p{margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #meetingPanel .meeting-head .meeting-tools{flex-wrap:nowrap;gap:5px;min-width:0}
+ #meetingPanel .meeting-head .meeting-tools select{width:clamp(80px,8.5vw,130px);min-width:0;padding:6px 5px;font-size:12px;overflow:hidden;text-overflow:ellipsis}
+ #meetingPanel .meeting-head .meeting-tools button{padding:6px 7px;font-size:12px;white-space:nowrap}
+ #meetingPanel .meeting-head .meeting-sop{flex-wrap:nowrap;gap:5px;padding:4px 6px;white-space:nowrap}
+ #meetingPanel .meeting-head .meeting-sop a,#meetingPanel .meeting-head .meeting-sop a#meetingTencentSop{padding:5px 7px;font-size:12px}
+ #meetingPanel .meeting-head .meeting-sop-label{gap:3px}
+ #meetingPanel .meeting-head .meeting-create{flex-wrap:nowrap;padding:0;white-space:nowrap;justify-self:end}
+ #meetingPanel .meeting-head .meeting-create a{padding:7px 8px}
+}
+@media(min-width:900px) and (max-width:1200px){
+ #meetingPanel .meeting-head{gap:6px;padding:7px 9px}
+ #meetingPanel .meeting-head .meeting-sop{gap:4px;padding:4px}
+ #meetingPanel .meeting-head .meeting-sop-label{font-size:11px}
+ #meetingPanel .meeting-head .meeting-sop-label strong{font-size:17px}
+ #meetingPanel .meeting-head .meeting-sop a,#meetingPanel .meeting-head .meeting-sop a#meetingTencentSop{font-size:11px;padding:4px 5px}
+ #meetingPanel .meeting-head .meeting-create a{font-size:11px;padding:6px}
+ #meetingPanel .meeting-head h2{font-size:18px}
+}
+
 .meeting-grid{display:grid;grid-template-columns:minmax(250px,.95fr) minmax(0,1.35fr);gap:14px;min-height:0;flex:1;overflow:hidden}
 .meeting-calendar,.meeting-right{min-width:0;border-radius:16px;background:#fff;border:1px solid #e1e9f2;padding:13px}
 .meeting-calendar{align-self:start}.meeting-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}.meeting-heading strong{font-size:16px}
