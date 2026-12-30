@@ -2514,7 +2514,7 @@ categories.forEach(button=>button.onclick=()=>{
  panels.forEach((node,j)=>node.classList.toggle('excluded',!!i&&[1,2,3,3,3,3,-1,0][j]!==i))
  $('#desk').dataset.category=i
 })
-const prefKey='lab-sidebar:'+login.elements[0].value.trim()
+const prefKey='lab-sidebar-2027:'+login.elements[0].value.trim()
 function chooseTone(i){
  tones.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
  const rail=$('.overview'), selected=tones[i];
@@ -2522,8 +2522,9 @@ function chooseTone(i){
  if(selected.dataset.festival)rail.dataset.festival=selected.dataset.festival;else delete rail.dataset.festival;
 }
 tones.forEach((b,i)=>b.onclick=()=>{chooseTone(i);try{localStorage.setItem(prefKey,i)}catch{}})
-let tone=0
-try{tone=Number(localStorage.getItem(prefKey))}catch{}
+const festivalDefault=tones.findIndex(b=>b.dataset.festival==='goat2027');
+let tone=festivalDefault>=0?festivalDefault:0;
+try{const stored=localStorage.getItem(prefKey);if(stored!==null&&stored!==''&&Number.isInteger(Number(stored))&&tones[Number(stored)])tone=Number(stored)}catch{}
 chooseTone(tones[tone]?tone:0)
 taskBoard(urls)
 film.pause();$('#cover').hidden=true
