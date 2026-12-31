@@ -1731,7 +1731,7 @@ function renderTeam(){
   if(member.photo){const img=teamNode('img');img.alt=member.name;img.loading='lazy';img.decoding='async';img.src=new URL(member.photo,teamPhotoBase).href;img.addEventListener('error',()=>img.remove());photo.append(img)}
   const info=teamNode('div','team-info'),heading=teamNode('h4','',member.name),degree=!isAdvisor?teamDegree[member.name]:null;
   if(degree)heading.append(teamNode('span','team-degree'+(degree==='博士'?' doctoral':''),degree));
-  if(!isAdvisor){const state=teamPresence.get(member.name)||'待同步',badge=teamNode('span','team-presence '+({'在岗中':'active','公出中':'outing','请假中':'leave','休假中':'holiday','待同步':'unknown'}[state]),state);badge.title='按已批准公出、请假、休假计划及放假日历推算，不代表实际位置'+(teamPresenceStamp?'；考勤同步：'+new Date(teamPresenceStamp).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'}):'');heading.append(badge)}
+  if(!isAdvisor){const observed=teamPresence.get(member.name),state=['公出中','请假中','休假中'].includes(observed)?observed:'在岗中',badge=teamNode('span','team-presence '+({'在岗中':'active','公出中':'outing','请假中':'leave','休假中':'holiday'}[state]),state);badge.title='依据已批准公出、请假、休假计划及放假日历推算，不代表实际位置'+(teamPresenceStamp?'；考勤数据时间：'+new Date(teamPresenceStamp).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'}):'；当前考勤数据尚未更新，未发现已同步的例外记录，按默认在岗状态显示');heading.append(badge)}
   info.append(heading,teamNode('span','team-role',member.role||'团队成员'));
   if(member.intro)info.append(teamNode('p','team-intro',member.intro));
   if(!isAdvisor){
